@@ -13,7 +13,7 @@ const R = (typeof Resources !== "undefined") ? Resources : global.window.Resourc
 
 const gameData = fs.readFileSync(path.join(ROOT, "out", "puzzlebitsy.txt"), "utf8");
 const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "out", "summary.json"), "utf8"));
-const SOL = summary.levels[0].trace.map(t => t.key); // solution keypresses
+const LEVELS = summary.levels.map(lv => ({ name: lv.name, start_room: lv.start_room, keys: lv.trace.map(t => t.key) }));
 const KEYCODE = { up: 38, down: 40, left: 37, right: 39 };
 
 function replaceMarker(t, marker, text) {
@@ -51,24 +51,35 @@ function press(code){
   document.dispatchEvent(d); step();
   var u = new Event('keyup'); u.keyCode = code; document.dispatchEvent(u); step();
 }
+function dismissTitle() { for (var i = 0; i < 100 && (isNarrating || (dialogBuffer && dialogBuffer.IsActive())); i++) press(32); return !isNarrating; }
+var KEYCODE = { up: 38, down: 40, left: 37, right: 39 };
 var log = [];
 try {
   step(); step();
   log.push('loaded=' + isGameLoaded + ' narrating=' + isNarrating);
-  press(32); press(32); press(32); press(32); // space: dismiss title
+  log.push('title dismissed=' + dismissTitle());
   log.push('after title: narrating=' + isNarrating + ' room=' + state.room + ' player=' + player().x + ',' + player().y);
-  // walk-by check: step next to crate (right), then walk away (up) -> no push
+  // walk-by check: step next to crate (right), then walk away (up) -> no push, still same room
   var START = ${JSON.stringify(summary.levels[0].start_room)};
   press(39); log.push('stand-next-to-crate: room=' + state.room + ' (start was ' + START + ') player=' + player().x + ',' + player().y);
   press(38); log.push('walked-away: room=' + state.room + ' player=' + player().x + ',' + player().y);
-  // reload to the start position, then play the solution (unrolled)
+  // reload to the start position, then play every level's solution (unrolled)
   loadGame(canvas, gameData, fontData); isGameLoaded = false; step(); step();
-  press(32); press(32); press(32); press(32);
+  dismissTitle();
   log.push('reloaded: narrating=' + isNarrating + ' room=' + state.room + ' player=' + player().x + ',' + player().y);
-  var KEYCODE = { up: 38, down: 40, left: 37, right: 39 };
-  ${SOL.map(k => "press(KEYCODE['" + k + "']); log.push('key " + k + ": room=' + state.room + ' player=' + player().x + ',' + player().y + ' ending=' + isEnding);").join("\n  ")}
-  press(32); press(32); press(32); press(32); press(32); press(32);
-  log.push('after win keys: narrating=' + isNarrating + ' ending=' + isEnding + ' room=' + state.room);
+  var LEVELS = ${JSON.stringify(LEVELS)};
+  for (var li = 0; li < LEVELS.length; li++) {
+    log.push('level ' + LEVELS[li].name + ' start room=' + state.room + ' (want ' + LEVELS[li].start_room + ')');
+    var keys = LEVELS[li].keys;
+    for (var ki = 0; ki < keys.length; ki++) {
+      press(KEYCODE[keys[ki]]);
+      if (ki === keys.length - 1) log.push('level ' + LEVELS[li].name + ' done: room=' + state.room + ' player=' + player().x + ',' + player().y + ' ending=' + isEnding + ' narrating=' + isNarrating);
+    }
+    if (li + 1 < LEVELS.length) dismissTitle();
+  }
+  press(32); press(32); press(32); // ending -> restart -> title
+  log.push('after ending: gameOver=' + isGameOver + ' ending=' + isEnding + ' narrating=' + isNarrating);
+  log.push('title again dismissed=' + dismissTitle() + ' room=' + state.room);
 } catch(e) { log.push('driver error: ' + e + '\\n' + (e.stack||'')); }
 log.push('errors=' + JSON.stringify(window.errors));
 document.getElementById('result').textContent = log.join('\\n');

@@ -77,31 +77,46 @@ for (const rid of roomIds) {
   const want = dump.sprites.map(c => c[0] + "," + c[1]).sort();
   eq(sprPos.join("|"), want.join("|"), "room " + rid + " sprite positions");
 }
-eq(tile["1"].isWall, true, "tile 1 is wall");
-ok(!tile["2"].isWall, "tile 2 (target) walkable");
-ok(!tile["4"].isWall && !tile["5"].isWall, "crate tiles 4/5 walkable");
-ok(room[summary.levels[0].start_room].tilemap[6][9] === "2", "'@' cell (6,2)->bitsy(9,6) is a walkable target tile");
-eq(palette["0"].colors.length, 8, "palette has 8 colors");
+const meta = summary.meta;
+const wallTile = meta.wall_tile;
+eq(tile[wallTile].isWall, true, "wall tile is wall");
+ok(!tile[meta.target_tile].isWall, "target tile walkable");
+ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
+if (meta.builtin)
+  ok(room[summary.levels[0].start_room].tilemap[6][9] === meta.target_tile, "'@' cell (6,2)->bitsy(9,6) is a walkable target tile");
+eq(palette["0"].colors.length, meta.palette_size, "palette size");
 ok(sprite["A"] && sprite["A"].room === summary.levels[0].start_room, "avatar in start room");
 
-console.log("== B) scripted solution playthrough ==");
+console.log("== B) scripted solution playthrough (all levels) ==");
 ok(dismissDialogs(), "title dismissed");
-const lvl = summary.levels[0];
-eq(state.room, lvl.start_room, "start room");
-eq(playerPos().join(","), lvl.player_b.join(","), "player start pos");
-for (const t of lvl.trace) {
-  pressKey(t.key);
-  if (t.ending) {
-    ok(isEnding === true, "after final key, ending triggered (isEnding)");
-    eq(state.room, t.room, "still in win room after final key");
-  } else {
-    eq(state.room, t.room, "after key " + t.key + " room");
-    eq(playerPos().join(","), t.player.join(","), "after key " + t.key + " player pos");
-    ok(isEnding === false, "not ending yet after " + t.key);
+const numLevels = summary.levels.length;
+for (let li = 0; li < numLevels; li++) {
+  const lvl = summary.levels[li];
+  eq(state.room, lvl.start_room, "level " + li + " start room");
+  eq(playerPos().join(","), lvl.player_b.join(","), "level " + li + " player start pos");
+  for (const t of lvl.trace) {
+    pressKey(t.key);
+    if (t.ending) {
+      if (li === numLevels - 1) {
+        ok(isEnding === true, "after final key of last level, ending triggered (isEnding)");
+        eq(state.room, t.room, "still in win room after final key");
+      } else {
+        // level-win link: exit to next level's start room
+        ok(isEnding === false, "link is an exit, not an ending");
+        eq(state.room, summary.levels[li + 1].start_room, "after winning level " + li + ", in level " + (li + 1) + " start room");
+        eq(playerPos().join(","), summary.levels[li + 1].player_b.join(","), "player at next level start pos");
+      }
+    } else {
+      eq(state.room, t.room, "L" + li + " after key " + t.key + " room");
+      eq(playerPos().join(","), t.player.join(","), "L" + li + " after key " + t.key + " player pos");
+      ok(isEnding === false, "not ending yet after " + t.key);
+    }
   }
 }
-ok(lvl.win_rooms.indexOf(state.room) !== -1, "ended in a win room (" + state.room + ")");
+const lastLvl = summary.levels[numLevels - 1];
+ok(lastLvl.win_rooms.indexOf(state.room) !== -1, "ended in a win room (" + state.room + ")");
 
+if (meta.builtin) {
 console.log("== B2) normal behaviour: stand next to crate, walk away / past, no push ==");
 freshGame(gameData);
 step(); dismissDialogs();
@@ -142,13 +157,19 @@ eq(playerPos().join(","), "9,6", "after pushing '@' down, player at its old tile
 const cratesAfter2 = summary.rooms[state.room].crates.map(c => c.join(",")).sort();
 eq(JSON.stringify(cratesAfter2), JSON.stringify(["7,7", "9,7"]),
    "'@' crate moved DOWN from (6,2) to (6,3)=bitsy(9,7); room " + state.room);
-ok(lvl.win_rooms.indexOf(state.room) === -1, "not a win room: target (6,2) is now uncovered");
+ok(lastLvl.win_rooms.indexOf(state.room) === -1, "not a win room: target (6,2) is now uncovered");
+}
+
+function playAllLevels() {
+  for (let li = 0; li < summary.levels.length; li++)
+    for (const t of summary.levels[li].trace) pressKey(t.key);
+}
 
 console.log("== win -> restart cycle ==");
 freshGame(gameData);
 step(); dismissDialogs();
-for (const t of lvl.trace) pressKey(t.key);
-ok(isEnding === true, "ending reached after full solution");
+playAllLevels();
+ok(isEnding === true, "ending reached after full solution (all levels)");
 let reloaded = false;
 for (let i = 0; i < 12; i++) {
   press(KEY.ok);
@@ -156,8 +177,8 @@ for (let i = 0; i < 12; i++) {
 }
 ok(reloaded, "game reloaded to title after win");
 ok(dismissDialogs(), "title dismissed again after restart");
-eq(state.room, lvl.start_room, "back at start room after restart");
-eq(playerPos().join(","), lvl.player_b.join(","), "player reset to start pos");
+eq(state.room, summary.levels[0].start_room, "back at start room after restart");
+eq(playerPos().join(","), summary.levels[0].player_b.join(","), "player reset to start pos");
 
 console.log("== C) random walk invariants (300 presses) ==");
 freshGame(gameData);
@@ -172,7 +193,7 @@ for (let i = 0; i < 300; i++) {
   ok(!!room[rid], "room exists after random step " + i);
   const px = player().x, py = player().y;
   const t = room[rid].tilemap[py][px];
-  ok(t !== "1", "player not inside a wall (room " + rid + " at " + px + "," + py + ")");
+  ok(t !== wallTile, "player not inside a wall (room " + rid + " at " + px + "," + py + ")");
   const spr = getSpriteAt(px, py, rid);
   ok(spr === "A" || spr === null, "player tile holds only the avatar (got " + spr + ")");
   for (const id in sprite) {
@@ -180,7 +201,7 @@ for (let i = 0; i < 300; i++) {
     const s = sprite[id];
     if (s.room !== rid) continue;
     const st = room[rid].tilemap[s.y][s.x];
-    ok(st !== "1", "crate sprite not inside wall (sprite " + id + ")");
+    ok(st !== wallTile, "crate sprite not inside wall (sprite " + id + ")");
   }
   if (failures > 5) break;
 }
@@ -195,12 +216,15 @@ const w2 = parseWorld(s2);
 eq(Object.keys(w2.room).length, Object.keys(room).length, "round-trip room count");
 freshGame(s2);
 step(); ok(dismissDialogs(), "round-tripped game title dismissed");
-eq(state.room, lvl.start_room, "round-tripped start room");
-eq(playerPos().join(","), lvl.player_b.join(","), "round-tripped player pos");
-for (const t of lvl.trace) {
-  pressKey(t.key);
-  if (t.ending) { ok(isEnding === true, "round-trip: ending triggered"); }
-  else { eq(state.room + "@" + playerPos(), t.room + "@" + t.player, "round-trip step " + t.key); }
+eq(state.room, summary.levels[0].start_room, "round-tripped start room");
+eq(playerPos().join(","), summary.levels[0].player_b.join(","), "round-tripped player pos");
+for (let li = 0; li < summary.levels.length; li++) {
+  const lvl = summary.levels[li];
+  for (const t of lvl.trace) {
+    pressKey(t.key);
+    if (t.ending && li === summary.levels.length - 1) { ok(isEnding === true, "round-trip: ending triggered"); }
+    else { eq(state.room + "@" + playerPos(), t.room + "@" + t.player, "round-trip L" + li + " step " + t.key); }
+  }
 }
 
 console.log("");

@@ -14,7 +14,12 @@ const R = (typeof Resources !== "undefined") ? Resources : global.window.Resourc
 if (!R) throw new Error("could not load Resources");
 
 const gameData = fs.readFileSync(path.join(ROOT, "out", "puzzlebitsy.txt"), "utf8");
-const title = "PuzzleScript Tutorial L1 - Bitsy";
+let title = "PuzzleScript in Bitsy";
+try {
+  const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "out", "summary.json"), "utf8")).meta;
+  if (meta && meta.title) title = String(meta.title) + " - Bitsy";
+} catch (e) {}
+title = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const pageColor = "#0b0b12";
 
 function replaceMarker(template, marker, text) {

@@ -97,7 +97,12 @@ module.exports = function loadEngine(ROOT) {
 
   // helpers attached to global for convenience
   global.fontData = R["ascii_small.bitsyfont"];
-  global.step = function () { prevTime = Date.now(); updateSystem(); };
+  global.step = function () {
+    // the stub AudioContext has no running clock, so a played blip would leave
+    // isBlipPlaying() true forever, which blocks dialog input/update -- force it off
+    if (typeof soundPlayer !== "undefined" && soundPlayer) soundPlayer.isBlipPlaying = function () { return false; };
+    prevTime = Date.now(); updateSystem();
+  };
   global.KEY = { up: 38, down: 40, left: 37, right: 39, ok: 32 };
   global.press = function (keyCode) {
     global.__dispatchKey("keydown", keyCode); global.step();
@@ -105,7 +110,7 @@ module.exports = function loadEngine(ROOT) {
   };
   global.pressKey = function (name) { global.press(global.KEY[name] !== undefined ? global.KEY[name] : global.KEY.ok); };
   global.dismissDialogs = function (max) {
-    for (let i = 0; i < (max || 12); i++) {
+    for (let i = 0; i < (max || 40); i++) {
       if (!isNarrating && !isEnding && !(dialogBuffer && dialogBuffer.IsActive())) return true;
       global.press(global.KEY.ok);
     }
@@ -115,7 +120,7 @@ module.exports = function loadEngine(ROOT) {
   global.freshGame = function (data) {
     const canvas = makeCanvas();
     loadGame(canvas, data, global.fontData);
-    isGameLoaded = false;
+    isGameLoaded = false; isGameOver = false; isEnding = false; isNarrating = false; isDialogMode = false;
     global.step(); global.step();
   };
   global.makeCanvas = makeCanvas;

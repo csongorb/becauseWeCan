@@ -30,12 +30,28 @@ GRID = [
     "######",
 ]
 
-parsed = [G.Level("collision", GRID)]
-data, level_info, room_dump, plans = G.emit(parsed)
+full = ["11111"] * 5
+objects = {
+    "Background": G.PSObject("Background", ["green"], ["....."] * 5),
+    "Wall": G.PSObject("Wall", ["brown"], full),
+    "Target": G.PSObject("Target", ["darkblue"], [".....", ".000.", ".0.0.", ".000.", "....."]),
+    "Player": G.PSObject("Player", ["blue"], ["..0..", ".000.", "00000", ".000.", "..0.."]),
+    "Crate": G.PSObject("Crate", ["orange"], ["00000", "0...0", "0.0.0", "0...0", "00000"]),
+}
+model = {
+    "title": "collision test", "author": "test", "homepage": "",
+    "objects": objects,
+    "levels": [GRID],
+    "bg_name": "Background", "wall_name": "Wall", "target_name": "Target",
+    "player_name": "Player", "crate_name": "Crate",
+    "crate_move_sound": False, "builtin": False,
+}
+
+data, level_info, room_dump, plans, meta = G.emit(model)
 out = os.path.join(ROOT, "out_collision")
 os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, "puzzlebitsy.txt"), "w") as f:
     f.write(data)
 with open(os.path.join(out, "summary.json"), "w") as f:
-    json.dump({"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump)}, f, indent=1)
+    json.dump({"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump), "meta": meta}, f, indent=1)
 print("collision test level: rooms=%d keys=%s" % (len(room_dump), level_info[0]["solution_keys"]))
