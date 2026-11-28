@@ -377,9 +377,16 @@ def build_assets(model):
     else:
         tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(ring := [".....", ".000.", ".0.0.", ".000.", "....."]), "col": idx((0, 0, 160)), "wall": False}
     crate_col = idx(ps_color_rgb(majority_color(crate))) if crate else idx((255, 140, 0))
-    crate_art = scale_art_5x5_to_8x8(crate.art) if crate else scale_art_5x5_to_8x8(["00000", "0...0", "0...0", "0...0", "00000"])
+    # Crates are SOLID blocks.  This matters: in STAND rooms the pushable
+    # crates must be walkable *tiles* (so each direction can carry its own
+    # exit), while in FREE rooms crates are sprites over the floor tile.
+    # A hollow crate art would show the flat room background through its
+    # middle in STAND rooms but the floor tile in FREE rooms -> the crate
+    # would visibly change sprite when you stand next to it.  Solid art
+    # looks identical in both room kinds (Bitsy tiles are single-color).
+    crate_art = ["11111111"] * 8
     tiles[T_CRATE] = {"art": crate_art, "col": crate_col, "wall": False}
-    # crate-on-target: crate art in a blend of crate + target colors
+    # crate-on-target: solid crate in a blend of crate + target colors
     if target:
         tc = ps_color_rgb(majority_color(target))
         cc = ps_color_rgb(majority_color(crate)) if crate else (255, 140, 0)

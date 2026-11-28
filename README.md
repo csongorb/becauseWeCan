@@ -24,7 +24,8 @@ text and returns to the title screen, like the original.
 | `input.txt` | the PuzzleScript source file the current build was generated from |
 | `generate.py` | generator: parses a PuzzleScript file (or the built-in tutorial-1 model) → Bitsy game data |
 | `build_html.js` | wraps the game data into the standalone HTML (like Bitsy's "export game") |
-| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 241 083 checks |
+| `journal.md` | the story of the project: each challenge, what was tried, what broke, what fixed it |
+| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 241 087 checks |
 | `test/collision_test.js` | regression test for the multi-crate push-from-tile collision (run `python3 test/gen_collision.py` first) |
 | `test/load_engine.js` | shared headless Bitsy-engine loader used by the tests |
 | `test/build_smoke.js` | builds a browser smoke-test page (verified in a real browser) |
@@ -38,8 +39,9 @@ text and returns to the title screen, like the original.
 - **Upload to Bitsy:** go to <https://bitsy.org> → open the editor → menu (☰)
   → **"import game data"** → either upload `puzzlebitsy.txt` or paste its
   whole contents into the text field → **Load**. Then press ▶ / "run" to play.
-  (The game data is ~5.5 MB because every crate combination gets its own
-  rooms — upload the `.txt` file rather than pasting if the dialog is slow.)
+  In the editor you can browse all 5176 rooms, edit art, etc. (The game data
+  is ~5.5 MB because every crate combination gets its own rooms — upload the
+  `.txt` file rather than pasting if the dialog is slow.)
 
 ## Usage
 
@@ -65,10 +67,16 @@ still a movable crate). Levels must fit in 16×16 (Bitsy's room size).
 ### Colors, figures, sound
 
 - **Colors:** the PuzzleScript palette (mastersystem) is mapped onto the
-  Bitsy palette; walls/floor/targets use solid tiles with the PS colors,
-  the player and crates use sprites drawn from the PS 5×5 object art
-  (scaled to 8×8), crate-on-target gets a blend of both. Background = PS
-  background color.
+  Bitsy palette; walls/floor/targets use tiles in the PS colors,
+  palette[0] = the PS background color = the screen background. The player
+  is a sprite in the PS player color.
+- **Figures:** PS objects are 5×5 two-or-more-color pixel art; Bitsy drawings
+  are 8×8 **single-color**, so each object is scaled 5×5 → 8×8 (nearest
+  neighbor) and drawn in its majority color. **Crates are deliberately solid
+  blocks** (see the note in "How the fake works" below — a hollow crate would
+  visibly change appearance between room kinds). A crate on a target is a
+  solid block in a blend of the crate + target colors, so you can see at a
+  glance that the target is covered.
 - **Sound:** the PS `sfx` crate-move blip is recreated as a Bitsy `BLIP`
   attached to crate sprites — it plays when you bump into a crate you can't
   push (Bitsy has no sound hook on exits, so the push itself is silent;
@@ -76,34 +84,119 @@ still a movable crate). Levels must fit in 16×16 (Bitsy's room size).
 
 ## How the crate push is faked (no scripting in Bitsy)
 
-Bitsy exits fire whenever a move *ends* on the exit tile, so a naive "exit on
-the tile behind the crate" would push the crate even when you merely walk past
-it. Instead, **each crate combination (sokoban state) gets several rooms**
-(5176 rooms for the 2-level input file), so crates can be accessed from all
-sides with normal sokoban behaviour:
+Bitsy has no scripting, and its one movement primitive is the **exit**: when a
+keypress moves you (or even *tries* to move you — a blocked move counts too)
+and the move **ends** on a tile that has an exit, you are teleported to the
+exit's destination room/tile. There is no notion of "push this object". So the
+whole sokoban is faked by giving **every crate configuration its own set of
+rooms**, chained together by exits. For the 2-level input file that's 5176
+rooms; every room looks exactly like the level, so the teleports are invisible.
 
-- a **FREE room** per crate state: you roam it freely; walking past or
-  standing next to a crate does nothing. Each tile next to a crate from
-  which a push is possible carries an exit to a STAND room.
-- a **STAND room** per (state, push-from tile): stepping onto that tile just
-  means "standing next to the crate" (the rooms look identical, so it's
-  seamless). In the STAND room, every crate adjacent to that tile whose push
-  is valid becomes a **walkable crate tile carrying its own push exit**:
-  pressing toward that crate moves you onto the crate tile and the exit
-  fires → you land in the new state's room at the crate's old tile while the
-  crate has moved one tile further. Because each crate tile has its own
-  exit, several crates around the same tile can each be pushed in their own
-  direction (no collisions). Pressing into a wall or an unpushable crate is a
-  blocked move with no exit → nothing happens. Walking away exits back to
-  the FREE room.
+### The sokoban state graph
 
-So: walk by a crate ✓, step next to it and go away again ✓, push only when
-walking into it, from the correct side ✓ (push direction matters, even when
-two crates share the same push-from tile — regression-tested in
-`test/collision_test.js`). Non-final win states link (exits on every floor
-tile) to the next level's start room; the last level's win states have an
-**ending** on every floor tile, so the game ends on the next keypress, like
-PuzzleScript's `all Target on Crate`.
+First the generator plays sokoban *in its head*: from the level grid it builds
+the graph of all reachable **states** = the set of crate positions
+(`frozenset`), with directed edges = pushes `(crate, direction, player-tile,
+new-state)`, and marks the **win states** (`all Target on Crate`, i.e. every
+target cell has a crate — note `@` counts as both). `out/summary.json` dumps
+this graph plus a BFS solution per level.
+
+### Two room kinds per state
+
+For each state `S` and each **push-from tile** `T` (a floor tile adjacent to a
+crate such that pushing from `T` is legal in `S`), the generator emits:
+
+- **one FREE room** `FREE(S)` — you roam the level here; every crate is a
+  solid sprite (sprites block movement);
+- **one STAND room** `STAND(S, T)` per push-from tile `T`.
+
+```
+FREE(S)  -- walk onto tile T -->  STAND(S,T)      (rooms look identical)
+```
+
+### What happens when you press a direction
+
+```
+                        FREE(S)
+   you are on tile T, crate C is next to T in direction d
+        │
+        │  press d  (move blocked by crate sprite, you stay on T,
+        │           but T carries an exit because a push from T exists)
+        ▼
+   STAND(S,T)   -- looks the same as FREE(S)
+        │
+        │  in STAND(S,T) every crate adjacent to T with a legal push
+        │  is a WALKABLE crate tile with its OWN exit:
+        │
+        │     press toward crate C  →  you step ONTO C's tile
+        │        → C's tile exit fires  →  you land in the room of the
+        │          NEW state S′ at C's old tile, and C has moved one
+        │          tile further (it's a sprite in S′'s FREE room)
+        │
+        │     press any other way    →  normal exit back to FREE(S)
+        │          (or to STAND(S,T′) if you walk onto another push-from tile)
+        │
+        │     press into a wall / unpushable crate  →  blocked move,
+        │          no exit on T  →  nothing happens
+        ▼
+   FREE(S′) or STAND(S,T′)
+```
+
+In ASCII, one concrete situation (state with crates at `C1` right of you and
+`C2` below you; you stand on `T`):
+
+```
+FREE(S):                     STAND(S,T):                  after pushing C1 right:
+                             (identical look)              FREE(S′):
+  ┌───┬───┬───┐               ┌───┬───┬───┐               ┌───┬───┬───┐
+  │   │   │   │               │   │   │   │               │   │   │   │
+  ├───┼───┼───┤               ├───┼───┼───┤               ├───┼───┼───┤
+  │   │ T │ C1│── you press →   │   │ T │ C1│── onto C1 →   │   │ C1'│   │
+  ├───┼───┼───┤   right         ├───┼───┼───┤               ├───┼───┼───┤
+  │   │ C2│   │               │   │ C2│   │               │   │ C2│   │
+  └───┴───┴───┘               └───┴───┴───┘               └───┴───┴───┘
+   crates are sprites          C1,C2 are walkable tiles     C1 moved, sprite again
+   (block you)                 (each with its own exit)
+```
+
+### Why the STAND rooms are needed (the two bugs they fix)
+
+1. **"Walk past a crate" must not push it.** If the exit sat on the tile
+   *behind* the crate, then merely *standing next to* the crate and pressing
+   toward it would teleport you — a push. Worse, a blocked move also fires
+   exits, so walking up to a crate from any side would already fire things.
+   With the two-room trick, stepping onto `T` only means "I'm standing next
+   to a crate"; nothing moves until you actually step *onto* the crate tile
+   inside the STAND room.
+2. **Several crates can share one push-from tile** (`xxpcx` / `xxcxx`). A
+   single exit on `T` cannot know which crate you meant, and the old design
+   pushed the wrong one (pressing right pushed the *bottom* crate down). In
+   `STAND(S,T)` each adjacent crate is its own walkable tile with its own
+   exit, so the direction you press selects the crate — regression-tested in
+   `test/collision_test.js`.
+
+### Winning and level flow
+
+- A **win state** gets no exits; instead every floor tile of its FREE room
+  carries an **ending** (`END`) on the last level, so the win screen appears
+  on the next keypress — like PuzzleScript's `all Target on Crate`. On
+  non-final levels the win room instead has exits on every floor tile
+  linking to the **next level's start room**, so winning level N drops you
+  into level N+1. Winning the last level shows the PS-style win dialog and
+  returns to the title screen.
+
+### Why crates are solid blocks (the sprite bug)
+
+In FREE rooms a crate is a **sprite** (it must block you), drawn over the
+floor tile; in STAND rooms the pushable crates must be **walkable tiles** (so
+the exit can fire when you step onto them). Bitsy rooms have a single tile
+layer and every drawing is one color, so a *hollow* crate tile showed the flat
+room background through its middle, while the sprite in the FREE room showed
+the floor tile through its middle — standing next to a crate made it visibly
+change into "another sprite with a light-green middle". Making the crate art
+**solid** (same 8×8 solid art + same color for the tile and the sprite, and
+alike for crate-on-target) makes both room kinds pixel-identical. The harness
+asserts this: crate tile art+col must equal crate sprite art+col.
 
 ## Add more levels
 
@@ -128,10 +221,13 @@ mode is the classic single tutorial level:
 ## Tests (all passing)
 
 `node test/harness.js` loads the generated game into the actual Bitsy v8.15
-engine (headless, DOM stubbed) and checks (241 083 checks, 0 failures):
+engine (headless, DOM stubbed) and checks (241 087 checks, 0 failures):
 
 - the parsed world matches the generator room-by-room (tilemaps, exits,
-  endings, walls, palette, sprites);
+  endings, walls, palette, sprite positions);
+- **visual consistency:** the walkable crate tiles (used in STAND rooms)
+  render identically to the crate sprites (used in FREE rooms) — same art and
+  color, so crates don't change appearance when you stand next to them;
 - a scripted playthrough of **all levels'** solutions, step by step —
   room/player/ending after every keypress, including the level-to-level
   links (winning level N lands you in level N+1's start room) and the final
