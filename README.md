@@ -7,13 +7,12 @@ file). The game starts with a small intro screen:
 
 ```
 Because we can.
-
-Puzzle Script Sokoban recreated in Bitsy.
 ```
 
 followed by the PuzzleScript-style title screen (title, `by author`,
-homepage, "start game"). Winning the last level shows the PuzzleScript win
-text and returns to the title screen, like the original.
+"recreated in Bitsy.", homepage, "start game"). Winning the last level shows
+the win screen (same title block plus "by a generator made by csongorb.") and
+returns to the title screen, like the original.
 
 ## Files
 
@@ -25,7 +24,7 @@ text and returns to the title screen, like the original.
 | `generate.py` | generator: parses a PuzzleScript file (or the built-in tutorial-1 model) → Bitsy game data |
 | `build_html.js` | wraps the game data into the standalone HTML (like Bitsy's "export game") |
 | `journal.md` | the story of the project: each challenge, what was tried, what broke, what fixed it |
-| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 241 087 checks |
+| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 241 091 checks |
 | `test/collision_test.js` | regression test for the multi-crate push-from-tile collision (run `python3 test/gen_collision.py` first) |
 | `test/load_engine.js` | shared headless Bitsy-engine loader used by the tests |
 | `test/build_smoke.js` | builds a browser smoke-test page (verified in a real browser) |
@@ -66,17 +65,19 @@ still a movable crate). Levels must fit in 16×16 (Bitsy's room size).
 
 ### Colors, figures, sound
 
-- **Colors:** the PuzzleScript palette (mastersystem) is mapped onto the
-  Bitsy palette; walls/floor/targets use tiles in the PS colors,
-  palette[0] = the PS background color = the screen background. The player
-  is a sprite in the PS player color.
-- **Figures:** PS objects are 5×5 two-or-more-color pixel art; Bitsy drawings
-  are 8×8 **single-color**, so each object is scaled 5×5 → 8×8 (nearest
-  neighbor) and drawn in its majority color. **Crates are deliberately solid
-  blocks** (see the note in "How the fake works" below — a hollow crate would
-  visibly change appearance between room kinds). A crate on a target is a
-  solid block in a blend of the crate + target colors, so you can see at a
-  glance that the target is covered.
+- **Colors:** the PuzzleScript palette (mastersystem) is mapped 1:1 onto the
+  Bitsy palette; palette[0] = the PS background color = the screen background.
+  The margin around the (≤16×16) level inside each room is a solid **black
+  void tile**, distinct from walls. Walls are exact **two-tone** PS art:
+  Bitsy tiles render `1`-pixels in `COL` and `0`-pixels in `BGC`, so a
+  2-color PS object (e.g. brown/darkbrown wall) is reproduced precisely.
+- **Figures:** PS objects are 5×5 pixel art scaled to 8×8 (nearest neighbor).
+  Targets are rings with transparent background (`BGC *`) — no colored plate
+  behind them. **Crates are hollow again** (PS crate outline, `BGC *`): the
+  floor is flat background color, so a crate renders pixel-identically whether
+  it's a sprite in a FREE room or a walkable tile in a STAND room (see the
+  note below). A crate on a target is a solid block in a blend of crate +
+  target colors, so you can see at a glance that the target is covered.
 - **Sound:** the PS `sfx` crate-move blip is recreated as a Bitsy `BLIP`
   attached to crate sprites — it plays when you bump into a crate you can't
   push (Bitsy has no sound hook on exits, so the push itself is silent;
@@ -185,18 +186,21 @@ FREE(S):                     STAND(S,T):                  after pushing C1 right
   into level N+1. Winning the last level shows the PS-style win dialog and
   returns to the title screen.
 
-### Why crates are solid blocks (the sprite bug)
+### Why the floor is flat and crates are hollow (the sprite bug, revisited)
 
 In FREE rooms a crate is a **sprite** (it must block you), drawn over the
 floor tile; in STAND rooms the pushable crates must be **walkable tiles** (so
 the exit can fire when you step onto them). Bitsy rooms have a single tile
-layer and every drawing is one color, so a *hollow* crate tile showed the flat
-room background through its middle, while the sprite in the FREE room showed
-the floor tile through its middle — standing next to a crate made it visibly
-change into "another sprite with a light-green middle". Making the crate art
-**solid** (same 8×8 solid art + same color for the tile and the sprite, and
-alike for crate-on-target) makes both room kinds pixel-identical. The harness
-asserts this: crate tile art+col must equal crate sprite art+col.
+layer, so a tile *replaces* the floor cell: a hollow crate **tile** showed the
+flat room background through its middle, while the hollow crate **sprite** in
+a FREE room showed the (then speckled) floor tile — standing next to a crate
+made it visibly change into "another sprite with a light-green middle".
+The fix keeps crates hollow but makes the two room kinds pixel-identical:
+the floor tile is **flat** background color and both the crate tile and the
+crate sprite use the **same hollow art + color with transparent background
+(`BGC *`)** — the middle shows the same flat color in both room kinds. The
+harness asserts this: crate tile art+col+bgc must equal crate sprite
+art+col+bgc (likewise for crate-on-target).
 
 ## Add more levels
 
@@ -221,13 +225,14 @@ mode is the classic single tutorial level:
 ## Tests (all passing)
 
 `node test/harness.js` loads the generated game into the actual Bitsy v8.15
-engine (headless, DOM stubbed) and checks (241 087 checks, 0 failures):
+engine (headless, DOM stubbed) and checks (241 091 checks, 0 failures):
 
 - the parsed world matches the generator room-by-room (tilemaps, exits,
   endings, walls, palette, sprite positions);
 - **visual consistency:** the walkable crate tiles (used in STAND rooms)
-  render identically to the crate sprites (used in FREE rooms) — same art and
-  color, so crates don't change appearance when you stand next to them;
+  render identically to the crate sprites (used in FREE rooms) — same art,
+  color and background, so crates don't change appearance when you stand next
+  to them; target/crate tiles have transparent backgrounds (`BGC *`);
 - a scripted playthrough of **all levels'** solutions, step by step —
   room/player/ending after every keypress, including the level-to-level
   links (winning level N lands you in level N+1's start room) and the final

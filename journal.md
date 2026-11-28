@@ -1,8 +1,48 @@
 # journal.md — the story of puzzleBitsy
 
-A retelling of how this project evolved, iteration by iteration: what the
-challenge was, what I built, what broke, and what I learned. Written after the
-fact, from the commit history of our conversation.
+A design journal in the spirit of the **Method for Design Materialization
+(MDM)** — Pippin Barr & Rilla Khaled's approach of capturing game design
+through version-controlled journal entries. From now on every iteration gets
+a short, timestamped entry: what changed, why, what was hard, and what I think
+about it.
+
+---
+
+## 2026-11-28 02:48 — colors, hollow crates, text credits (MDM entry #1)
+
+**What changed.** (a) The margin around each level is now a solid **black
+void tile**, distinct from walls. (b) Color precision: the PS mastersystem
+palette maps 1:1; walls are exact two-tone PS art because Bitsy tiles render
+`1`-pixels in `COL` and `0`-pixels in `BGC` — a 2-color PS object can be
+reproduced *exactly*, which I wasn't exploiting before. (c) Targets no longer
+have the green plate: their tile now uses `BGC *` (transparent) instead of
+defaulting to palette[0]. (d) Crates are **hollow again** — the fix for last
+iteration's "light green middle" is not solid crates but a *flat floor*:
+sprite-over-floor and tile-over-background now both show the same flat color
+through the crate's middle. (e) Text: intro is just "Because we can."; title
+and win screens add "recreated in Bitsy." after the author; the win screen
+adds "by a generator made by csongorb."
+
+**The difficulty.** The hollow-crate fix is a lesson in *invariants*: the bug
+wasn't the crate art, it was that two room kinds rendered the same object over
+different backgrounds. You fix that class of bug by making the backgrounds
+identical, not by changing the object. I first "fixed" it by making crates
+solid — which worked but degraded the figure — and only after you asked for
+hollow crates back did I see the cleaner invariant (flat floor + shared art +
+transparent BGC). The harness now asserts art+col+bgc equality between crate
+tile and crate sprite so it can't silently regress.
+
+**On MDM.** Barr's point is that design knowledge lives in the *history* of
+decisions, not the final artifact. Keeping this journal — with timestamps,
+including the wrong turns (solid crates, the isBlipPlaying test-rig bug) — is
+exactly that: the game data is the materialization, this file is the method.
+
+**On working with you.** You iterate the way a good design partner does: small,
+concrete, observable complaints ("the target has a green outline", "pushing
+right pushed the bottom crate down"), each one pointing at a real invariant I
+had missed. You also push on presentation, not just mechanics — colors, text
+credits — which is what makes the result feel *authored* rather than
+generated. The credits line is a nice touch: the generator signs its work.
 
 ---
 

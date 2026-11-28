@@ -80,8 +80,12 @@ for (const rid of roomIds) {
 const meta = summary.meta;
 const wallTile = meta.wall_tile;
 eq(tile[wallTile].isWall, true, "wall tile is wall");
+eq(tile[meta.void_tile].isWall, true, "void (margin) tile is wall");
 ok(!tile[meta.target_tile].isWall, "target tile walkable");
 ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
+eq(tile[meta.target_tile].bgc, -16, "target tile background transparent (no green plate behind ring)");
+eq(tile["d"].bgc, -16, "crate tile background transparent (hollow middle shows floor/bg)");
+eq(tile["e"].bgc, -16, "crate-on-target tile background transparent");
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a
 // crate never changes appearance when you stand next to it
@@ -91,8 +95,10 @@ ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
     const i = lines.findIndex(l => l === type + " " + id);
     if (i < 0) return null;
     const art = lines.slice(i + 1, i + 9).join("|");
-    const colLine = lines.slice(i + 9, i + 20).find(l => l.indexOf("COL ") === 0);
-    return art + "#" + (colLine ? colLine.slice(4) : "?");
+    const rest = lines.slice(i + 9, i + 20);
+    const colLine = rest.find(l => l.indexOf("COL ") === 0);
+    const bgcLine = rest.find(l => l.indexOf("BGC ") === 0);
+    return art + "#" + (colLine ? colLine.slice(4) : "?") + "#" + (bgcLine ? bgcLine.slice(4) : "?");
   }
   function firstSpriteArt(name) {
     for (let i = 0; i < lines.length; i++) {
@@ -100,8 +106,9 @@ ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
         const art = lines.slice(i + 1, i + 9).join("|");
         const rest = lines.slice(i + 9, i + 20);
         const colLine = rest.find(l => l.indexOf("COL ") === 0);
+        const bgcLine = rest.find(l => l.indexOf("BGC ") === 0);
         const nameLine = rest.find(l => l.indexOf("NAME ") === 0);
-        if (nameLine === "NAME " + name) return art + "#" + (colLine ? colLine.slice(4) : "?");
+        if (nameLine === "NAME " + name) return art + "#" + (colLine ? colLine.slice(4) : "?") + "#" + (bgcLine ? bgcLine.slice(4) : "?");
       }
     }
     return null;
@@ -110,8 +117,8 @@ ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
   const sprCrate = firstSpriteArt("crate"), sprOT = firstSpriteArt("crate on target");
   ok(!!tileD && !!sprCrate, "found crate tile + sprite definitions");
   ok(!!tileE && !!sprOT, "found crate-on-target tile + sprite definitions");
-  if (tileD && sprCrate) eq(tileD, sprCrate, "crate tile renders identically to crate sprite (art+col)");
-  if (tileE && sprOT) eq(tileE, sprOT, "crate-on-target tile renders identically to its sprite (art+col)");
+  if (tileD && sprCrate) eq(tileD, sprCrate, "crate tile renders identically to crate sprite (art+col+bgc)");
+  if (tileE && sprOT) eq(tileE, sprOT, "crate-on-target tile renders identically to its sprite (art+col+bgc)");
 }
 if (meta.builtin)
   ok(room[summary.levels[0].start_room].tilemap[6][9] === meta.target_tile, "'@' cell (6,2)->bitsy(9,6) is a walkable target tile");

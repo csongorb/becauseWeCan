@@ -63,8 +63,9 @@ T_WALL = "b"
 T_TARGET = "c"
 T_CRATE = "d"            # walkable crate tile (used in STAND rooms)
 T_CRATE_OT = "e"         # walkable crate-on-target tile
+T_VOID = "f"             # solid black margin around the level inside a 16x16 room
 
-INTRO_TEXT = "Because we can.\n\nPuzzle Script Sokoban recreated in Bitsy."
+INTRO_TEXT = "Because we can."
 
 # PuzzleScript default palette (mastersystem) from PuzzleScript's colors.js
 PS_COLORS = {
@@ -310,14 +311,16 @@ def builtin_model():
 # --------------------------------------------------------------------------
 # art + palette conversion (PS 5x5 objects -> Bitsy 8x8, PS colors -> palette)
 # --------------------------------------------------------------------------
-def scale_art_5x5_to_8x8(art, transparent_dot=True):
-    """nearest-neighbor scale 5x5 -> 8x8; digits -> '1', '.' -> '0'"""
+def scale_art_5x5_to_8x8(art, zero_digit_to_bgc=False):
+    """nearest-neighbor scale 5x5 -> 8x8.  '.' -> '0' (transparent/BGC pixel),
+    other digits -> '1' (COL pixel); with zero_digit_to_bgc=True a literal '0'
+    digit also maps to '0' so a 2-color PS object keeps its base color in BGC."""
     out = []
     for y in range(8):
         row = ""
         for x in range(8):
             ch = art[min(4, y * 5 // 8)][min(4, x * 5 // 8)]
-            if ch == ".":
+            if ch == "." or (zero_digit_to_bgc and ch == "0"):
                 row += "0"
             else:
                 row += "1"
@@ -367,38 +370,52 @@ def build_assets(model):
         return idx(cs[1]) if len(cs) > 1 else idx(cs[0])
 
     tiles = {}
-    tiles[T_FLOOR] = {"art": scale_art_5x5_to_8x8(bg.art), "col": tile_col(bg), "wall": False}
+    # floor: flat in the background base color.  It must be FLAT (not the PS
+    # speckle) so that a hollow crate looks the same in both room kinds:
+    # in FREE rooms the crate sprite (BGC *) shows the floor tile through its
+    # middle, in STAND rooms the crate tile (BGC *) shows the room background
+    # (palette[0] = same base color) through its middle.
+    tiles[T_FLOOR] = {"art": ["11111111"] * 8, "col": idx(bg_colors[0]), "wall": False}
+    # wall: exact two-tone PS art -- Bitsy tiles render '1' pixels in COL and
+    # '0' pixels in BGC, so a 2-color PS object can be reproduced exactly
     if wall:
-        tiles[T_WALL] = {"art": scale_art_5x5_to_8x8(wall.art), "col": tile_col(wall), "wall": True}
+        wcs = [ps_color_rgb(c) for c in wall.colors]
+        tiles[T_WALL] = {"art": scale_art_5x5_to_8x8(wall.art, zero_digit_to_bgc=True),
+                         "col": idx(wcs[1]) if len(wcs) > 1 else idx(wcs[0]),
+                         "bgc": idx(wcs[0]), "wall": True}
     else:
         tiles[T_WALL] = {"art": ["11111111"] * 8, "col": idx((0, 0, 0)), "wall": True}
+    # margin around the level: solid black, walled off
+    tiles[T_VOID] = {"art": ["11111111"] * 8, "col": idx((0, 0, 0)), "wall": True}
+    # target: ring in the target color, transparent background (BGC *) --
+    # without it the '0' pixels would render in palette[0] and the ring
+    # would sit on a green square
     if target:
-        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(target.art), "col": idx(ps_color_rgb(majority_color(target))), "wall": False}
+        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(target.art), "col": idx(ps_color_rgb(majority_color(target))), "bgc": "*", "wall": False}
     else:
-        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(ring := [".....", ".000.", ".0.0.", ".000.", "....."]), "col": idx((0, 0, 160)), "wall": False}
+        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(ring := [".....", ".000.", ".0.0.", ".000.", "....."]), "col": idx((0, 0, 160)), "bgc": "*", "wall": False}
     crate_col = idx(ps_color_rgb(majority_color(crate))) if crate else idx((255, 140, 0))
-    # Crates are SOLID blocks.  This matters: in STAND rooms the pushable
-    # crates must be walkable *tiles* (so each direction can carry its own
-    # exit), while in FREE rooms crates are sprites over the floor tile.
-    # A hollow crate art would show the flat room background through its
-    # middle in STAND rooms but the floor tile in FREE rooms -> the crate
-    # would visibly change sprite when you stand next to it.  Solid art
-    # looks identical in both room kinds (Bitsy tiles are single-color).
-    crate_art = ["11111111"] * 8
-    tiles[T_CRATE] = {"art": crate_art, "col": crate_col, "wall": False}
-    # crate-on-target: solid crate in a blend of crate + target colors
+    # crates are HOLLOW again (PS crate art): the crate tile (STAND rooms) and
+    # the crate sprite (FREE rooms) use the SAME hollow art + color with
+    # transparent background, and the floor is flat, so both room kinds render
+    # the crate pixel-identically (hollow middle = flat background color).
+    crate_art = scale_art_5x5_to_8x8(crate.art) if crate else scale_art_5x5_to_8x8(["00000", "0...0", "0...0", "0...0", "00000"])
+    tiles[T_CRATE] = {"art": crate_art, "col": crate_col, "bgc": "*", "wall": False}
+    # crate-on-target: crate art with the middle filled, in a blend of crate +
+    # target colors (identical for tile and sprite -> no visual jump)
     if target:
         tc = ps_color_rgb(majority_color(target))
         cc = ps_color_rgb(majority_color(crate)) if crate else (255, 140, 0)
         blend = tuple((a + b) // 2 for a, b in zip(cc, tc))
     else:
         blend = (255, 60, 60)
-    tiles[T_CRATE_OT] = {"art": crate_art, "col": idx(blend), "wall": False}
+    crate_ot_art = ["1" * 8] * 8
+    tiles[T_CRATE_OT] = {"art": crate_ot_art, "col": idx(blend), "bgc": "*", "wall": False}
 
     sprites = {
         "player": {"art": scale_art_5x5_to_8x8(player.art) if player else scale_art_5x5_to_8x8(["..0..", ".000.", "00000", ".000.", ".0.0."]), "col": idx(ps_color_rgb(majority_color(player))) if player else idx((48, 48, 255))},
         "crate": {"art": crate_art, "col": crate_col},
-        "crate_on_target": {"art": crate_art, "col": idx(blend)},
+        "crate_on_target": {"art": crate_ot_art, "col": idx(blend)},
     }
 
     return {
@@ -546,7 +563,7 @@ def plan_level(lv, li, num_levels, counter):
         for T in pushfrom[S]:
             room_of[("stand", S, T)] = nid()
 
-    base_tm = [[T_WALL] * MAP_SIZE for _ in range(MAP_SIZE)]
+    base_tm = [[T_VOID] * MAP_SIZE for _ in range(MAP_SIZE)]
     for y in range(lv.h):
         for x in range(lv.w):
             ch = lv.grid[y][x]
@@ -598,7 +615,7 @@ def plan_level(lv, li, num_levels, counter):
                     U = (x, y)
                     if U == Tb or U in crate_tiles or U in room["sprites"]:
                         continue
-                    if room["tm"][y][x] == T_WALL:
+                    if room["tm"][y][x] in (T_WALL, T_VOID):
                         continue
                     lu = (x - ox, y - oy)
                     if lu in pushfrom[S]:
@@ -625,7 +642,7 @@ def simulate_level(plan, max_keys=400):
         dx, dy = DIRS[dname]
         room = rooms[rid]
         t = (pos[0] + dx, pos[1] + dy)
-        blocked = room["tm"][t[1]][t[0]] == T_WALL or t in room["sprites"]
+        blocked = room["tm"][t[1]][t[0]] in (T_WALL, T_VOID) or t in room["sprites"]
         newpos = pos if blocked else t
         if room["ending"]:
             return (rid, newpos, True)
@@ -679,6 +696,7 @@ def start_screen_text(model):
     lines.append(model["title"])
     if model.get("author"):
         lines.append("by " + model["author"])
+    lines.append("recreated in Bitsy.")
     if model.get("homepage"):
         lines.append(model["homepage"])
     lines += ["", "arrow keys to move", "press any key to start"]
@@ -690,6 +708,8 @@ def win_screen_text(model):
     lines.append(model["title"])
     if model.get("author"):
         lines.append("by " + model["author"])
+    lines.append("recreated in Bitsy.")
+    lines.append("by a generator made by csongorb.")
     lines += ["", "press any key to play again"]
     return "\n".join(lines)
 
@@ -712,7 +732,7 @@ def emit(model):
                     drid, dpos = room["link"]
                     for y in range(MAP_SIZE):
                         for x in range(MAP_SIZE):
-                            if room["tm"][y][x] != T_WALL:
+                            if room["tm"][y][x] not in (T_WALL, T_VOID):
                                 room["exits"][(x, y)] = (drid, dpos)
 
     sprite_counter = [0]
@@ -754,7 +774,7 @@ def emit(model):
             if room["ending"]:
                 for y in range(MAP_SIZE):
                     for x in range(MAP_SIZE):
-                        if room["tm"][y][x] != T_WALL:
+                        if room["tm"][y][x] not in (T_WALL, T_VOID):
                             props.append("END win %d,%d" % (x, y))
             else:
                 for (x, y), (drid, (dx, dy)) in room["exits"].items():
@@ -775,14 +795,16 @@ def emit(model):
             out.append("")
 
     # tiles
-    names = {T_FLOOR: "floor", T_WALL: "wall", T_TARGET: "target", T_CRATE: "crate", T_CRATE_OT: "crate on target"}
-    for tid in [T_WALL, T_FLOOR, T_TARGET, T_CRATE, T_CRATE_OT]:
+    names = {T_FLOOR: "floor", T_WALL: "wall", T_VOID: "void (margin)", T_TARGET: "target", T_CRATE: "crate", T_CRATE_OT: "crate on target"}
+    for tid in [T_VOID, T_WALL, T_FLOOR, T_TARGET, T_CRATE, T_CRATE_OT]:
         t = assets["tiles"][tid]
         out.append("TIL %s" % tid)
         out += t["art"]
         if t["wall"]:
             out.append("WAL true")
         out.append("COL %d" % t["col"])
+        if "bgc" in t:
+            out.append("BGC %s" % t["bgc"])
         out.append("NAME %s" % names[tid])
         out.append("")
 
@@ -849,7 +871,7 @@ def emit(model):
 
     meta = {
         "title": model["title"], "author": model.get("author", ""),
-        "wall_tile": T_WALL, "floor_tile": T_FLOOR, "target_tile": T_TARGET,
+        "wall_tile": T_WALL, "floor_tile": T_FLOOR, "target_tile": T_TARGET, "void_tile": T_VOID,
         "palette_size": len(assets["palette"]),
         "builtin": model.get("builtin", False),
         "num_levels": num_levels,
