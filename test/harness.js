@@ -4,111 +4,23 @@
 // Verifies, against the actual engine:
 //  A) the parsed world matches the generator room-by-room (tilemaps, exits,
 //     endings, sprites, walls, palette)
-//  B) the scripted solution plays through key-by-key (stand next to crate,
-//     push, push, win), matching room/player/ending after every keypress
-//  B2) "normal behaviour": step next to a crate and walk away again -> no push
-//  C) 300 random keypresses, invariants hold (no crashes, player never inside
-//     a wall/crate, valid rooms)
+//  B) the scripted solution plays through key-by-key, matching
+//     room/player/ending after every keypress
+//  B2) "normal behaviour": step next to a crate and walk away / past it -> no push
+//  B3) push direction: standing on the right of a crate + pressing left moves it left
+//  B4) the '@' crate is movable too (push it down off its target)
+//  C) 300 random keypresses, invariants hold
 //  D) serializeWorld() -> parseWorld() -> reload round-trip, still solvable
 //  E) game data is safe to embed in HTML (no "</script>")
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
-const RES = path.join(ROOT, "research", "bitsy", "editor", "script", "generated", "resources.js");
-
-// ---------------------------------------------------------------- stubs ---
-function makeAudioNode() {
-  return {
-    connect() {}, disconnect() {}, start() {}, stop() {},
-    gain: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} },
-    frequency: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {} },
-    detune: { value: 0 }, type: "", playbackRate: { value: 1 },
-  };
-}
-global.AudioContext = class {
-  constructor() {
-    const self = this;
-    this.destination = makeAudioNode();
-    this.currentTime = 0; this.sampleRate = 44100; this.state = "running";
-    return new Proxy(this, {
-      get(t, p) {
-        if (p in t) return t[p];
-        if (p === "createBuffer") return (ch, len) => ({ getChannelData() { return new Float32Array(len); }, length: len, numberOfChannels: ch });
-        if (p === "resume" || p === "suspend") return () => Promise.resolve();
-        return (...a) => makeAudioNode();
-      },
-      set(t, p, v) { t[p] = v; return true; },
-    });
-  }
-};
-
-function makeCtx(canvas) {
-  const target = { canvas: canvas || null };
-  return new Proxy(target, {
-    get(t, p) {
-      if (p in t) return t[p];
-      if (p === "createImageData" || p === "getImageData") {
-        return (a, b) => {
-          let w, h;
-          if (typeof a === "number") { w = a; h = b; } else { w = a.width; h = a.height; }
-          return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h };
-        };
-      }
-      if (p === "measureText") return () => ({ width: 8 });
-      return () => {};
-    },
-    set(t, p, v) { t[p] = v; return true; },
-  });
-}
-
-function makeCanvas() {
-  const c = {
-    width: 128, height: 128, style: {},
-    getContext() { if (!c._ctx) c._ctx = makeCtx(c); return c._ctx; },
-    addEventListener() {}, removeEventListener() {},
-    getBoundingClientRect() { return { left: 0, top: 0, scrollLeft: 0, scrollTop: 0, width: 128, height: 128 }; },
-    focus() {}, setAttribute() {},
-  };
-  return c;
-}
-
-global.window = global;
-global.navigator = { userAgent: "node-harness" };
-const docHandlers = {};
-global.document = {
-  createElement: () => makeCanvas(),
-  addEventListener(type, fn) { docHandlers[type] = fn; },
-  removeEventListener() {},
-  getElementById: () => null,
-  querySelector: () => null,
-  body: { appendChild() {}, removeChild() {} }, documentElement: {},
-};
-global.location = { href: "http://localhost/", hash: "" };
-global.Image = class {};
-
-function dispatchKey(type, keyCode) {
-  const h = docHandlers[type];
-  if (!h) throw new Error("no " + type + " handler registered");
-  h({ keyCode, preventDefault() {}, stopPropagation() {}, getModifierState() { return false; } });
-}
-
-// ------------------------------------------------- load engine + resources
-vm.runInThisContext(fs.readFileSync(RES, "utf8"), { filename: "resources.js" });
-const R = global.Resources;
-const engineFiles = ["input.js", "soundchip.js", "graphics.js", "system.js",
-  "world.js", "sound.js", "font.js", "transition.js", "script.js",
-  "dialog.js", "renderer.js", "bitsy.js"];
-for (const f of engineFiles) {
-  if (!R[f]) throw new Error("missing resource " + f);
-  vm.runInThisContext(R[f], { filename: f });
-}
+require("./load_engine")(ROOT);   // sets up stubs + engine globals + step/pressKey/...
 
 // ------------------------------------------------------------- game data ---
 const gameData = fs.readFileSync(path.join(ROOT, "out", "puzzlebitsy.txt"), "utf8");
 const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "out", "summary.json"), "utf8"));
-const fontData = R["ascii_small.bitsyfont"];
 
 // ------------------------------------------------------------- helpers -----
 let failures = 0;
@@ -118,28 +30,6 @@ function ok(cond, msg) {
   if (!cond) { failures++; console.log("FAIL: " + msg); }
 }
 function eq(a, b, msg) { ok(a === b, msg + " (got " + JSON.stringify(a) + ", want " + JSON.stringify(b) + ")"); }
-
-function step() { prevTime = Date.now(); updateSystem(); }
-const KEY = { up: 38, down: 40, left: 37, right: 39, ok: 32 };
-function press(keyCode) {
-  dispatchKey("keydown", keyCode); step();
-  dispatchKey("keyup", keyCode); step();
-}
-function pressKey(name) { press(KEY[name] !== undefined ? KEY[name] : KEY.ok); }
-function dismissDialogs(max) {
-  for (let i = 0; i < (max || 12); i++) {
-    if (!isNarrating && !isEnding && !(dialogBuffer && dialogBuffer.IsActive())) return true;
-    press(KEY.ok);
-  }
-  return !isNarrating && !isEnding;
-}
-function playerPos() { return [player().x, player().y]; }
-function freshGame(data) {
-  const canvas = makeCanvas();
-  loadGame(canvas, data, fontData);
-  isGameLoaded = false;
-  step(); step();
-}
 
 // =================================================================== tests ==
 console.log("== E) embed safety ==");
@@ -154,11 +44,11 @@ ok(isNarrating === true, "title screen narrating at start");
 console.log("== A) parsed world matches generator dump ==");
 const roomIds = Object.keys(room);
 eq(roomIds.length, summary.num_rooms, "room count");
-let totalCrateSprites = 0;
-for (const id in sprite) if (id !== "A") totalCrateSprites++;
+let totalSprites = 0;
+for (const id in sprite) if (id !== "A") totalSprites++;
 let expectedSprites = 0;
-for (const rid of Object.keys(summary.rooms)) expectedSprites += summary.rooms[rid].crates.length;
-eq(totalCrateSprites, expectedSprites, "one crate sprite per room per crate");
+for (const rid of Object.keys(summary.rooms)) expectedSprites += summary.rooms[rid].sprites.length;
+eq(totalSprites, expectedSprites, "sprite count = sum of per-room sprites");
 for (const rid of roomIds) {
   const dump = summary.rooms[rid];
   ok(!!dump, "room " + rid + " known to generator");
@@ -178,20 +68,20 @@ for (const rid of roomIds) {
       eq(e.dest.x + "," + e.dest.y, m[4] + "," + m[5], "room " + rid + " exit dest pos");
     }
   }
-  // crate sprites in this room match the dump
   const sprPos = [];
   for (const id in sprite) {
     if (id === "A") continue;
     if (sprite[id].room === rid) sprPos.push(sprite[id].x + "," + sprite[id].y);
   }
   sprPos.sort();
-  const want = dump.crates.map(c => c[0] + "," + c[1]).sort();
-  eq(sprPos.join("|"), want.join("|"), "room " + rid + " crate sprite positions");
+  const want = dump.sprites.map(c => c[0] + "," + c[1]).sort();
+  eq(sprPos.join("|"), want.join("|"), "room " + rid + " sprite positions");
 }
 eq(tile["1"].isWall, true, "tile 1 is wall");
-eq(tile["3"].isWall, true, "tile 3 (crate on target) is wall");
 ok(!tile["2"].isWall, "tile 2 (target) walkable");
-eq(palette["0"].colors.length, 7, "palette has 7 colors");
+ok(!tile["4"].isWall && !tile["5"].isWall, "crate tiles 4/5 walkable");
+ok(room[summary.levels[0].start_room].tilemap[6][9] === "2", "'@' cell (6,2)->bitsy(9,6) is a walkable target tile");
+eq(palette["0"].colors.length, 8, "palette has 8 colors");
 ok(sprite["A"] && sprite["A"].room === summary.levels[0].start_room, "avatar in start room");
 
 console.log("== B) scripted solution playthrough ==");
@@ -212,49 +102,49 @@ for (const t of lvl.trace) {
 }
 ok(lvl.win_rooms.indexOf(state.room) !== -1, "ended in a win room (" + state.room + ")");
 
-console.log("== B2) normal behaviour: stand next to crate, walk away, no push ==");
+console.log("== B2) normal behaviour: stand next to crate, walk away / past, no push ==");
 freshGame(gameData);
 step(); dismissDialogs();
 const freeStart = summary.levels[0].start_room;
-// step next to the crate on its left side (one step right from start)
-pressKey("right");
-ok(state.room !== freeStart, "stepping next to crate enters the STAND room (" + state.room + ")");
-ok(lvl.win_rooms.indexOf(state.room) === -1, "not a win room");
-// crate must NOT have moved: the STAND room's crates belong to the same state
-ok(summary.rooms[state.room].crates.length === summary.rooms[freeStart].crates.length &&
-   JSON.stringify(summary.rooms[state.room].crates) === JSON.stringify(summary.rooms[freeStart].crates),
+pressKey("right"); // step next to the crate on its left side
+ok(state.room !== freeStart, "stepping next to crate enters STAND room (" + state.room + ")");
+ok(JSON.stringify(summary.rooms[state.room].crates) === JSON.stringify(summary.rooms[freeStart].crates),
    "crate unmoved after stepping next to it");
-// walk away again (up) -> back in the free room, still same crate state
-pressKey("up");
-eq(state.room, freeStart, "walked away -> back in FREE room, crate still unmoved");
-// walk BY the crate: step onto the tile next to it (STAND room), then past it
-pressKey("down"); // onto the tile beside the crate
-ok(state.room !== freeStart, "stepped next to crate -> STAND room (" + state.room + ")");
-pressKey("down"); // continue past it
- eq(state.room, freeStart, "walked past the crate -> FREE room, no push");
-// now actually push: step next to crate again, then press INTO it
-pressKey("up"); // back onto the tile left of the crate
+pressKey("up");    // walk away
+eq(state.room, freeStart, "walked away -> back in FREE room");
+pressKey("down");  // back onto the tile beside the crate
+ok(state.room !== freeStart, "stepped next to crate again (" + state.room + ")");
+pressKey("down");  // walk past it
+eq(state.room, freeStart, "walked past the crate -> FREE room, no push");
+pressKey("up");    // back next to the crate
 ok(state.room !== freeStart, "standing next to crate again (" + state.room + ")");
 pressKey("right"); // press INTO the crate -> push!
-ok(state.room !== freeStart && state.room !== undefined, "push changed room to " + state.room);
-ok(summary.rooms[state.room].crates.join("|") !== summary.rooms[freeStart].crates.join("|"),
-   "crate moved after pressing into it");
+ok(JSON.stringify(summary.rooms[state.room].crates) !== JSON.stringify(summary.rooms[freeStart].crates),
+   "crate moved after pressing into it (room " + state.room + ")");
 
-console.log("== B3) push direction: stand on the RIGHT of the crate, push LEFT ==");
+console.log("== B3) push direction: stand RIGHT of the crate, push LEFT ==");
 freshGame(gameData);
 step(); dismissDialogs();
-// walk around to the right side of the crate without pushing:
-// up, right, right (now below-left area), right, down -> standing right of crate
 for (const k of ["up", "right", "right", "right", "down"]) pressKey(k);
-ok(state.room !== freeStart, "standing right of crate (STAND room " + state.room + ")");
+ok(state.room !== freeStart, "standing right of crate (room " + state.room + ")");
 pressKey("left"); // press INTO the crate from the right -> crate must move LEFT
 eq(playerPos().join(","), "7,7", "after left push player at crate's old tile (7,7)");
-eq(JSON.stringify(summary.rooms[state.room].crates), JSON.stringify([[6, 7]]),
-   "crate moved LEFT to level (3,3) = bitsy (6,7), room " + state.room);
+const cratesAfter = summary.rooms[state.room].crates.map(c => c.join(",")).sort();
+eq(JSON.stringify(cratesAfter), JSON.stringify(["6,7", "9,6"]),
+   "crate moved LEFT to level (3,3)=bitsy(6,7); '@' crate still at (6,2)=bitsy(9,6); room " + state.room);
+
+console.log("== B4) the '@' crate is movable too (push it DOWN off its target) ==");
+freshGame(gameData);
+step(); dismissDialogs();
+for (const k of ["up", "up", "right", "right", "right", "right"]) pressKey(k);
+pressKey("down"); // press INTO the '@' crate -> push it down onto the O target
+eq(playerPos().join(","), "9,6", "after pushing '@' down, player at its old tile (9,6)");
+const cratesAfter2 = summary.rooms[state.room].crates.map(c => c.join(",")).sort();
+eq(JSON.stringify(cratesAfter2), JSON.stringify(["7,7", "9,7"]),
+   "'@' crate moved DOWN from (6,2) to (6,3)=bitsy(9,7); room " + state.room);
+ok(lvl.win_rooms.indexOf(state.room) === -1, "not a win room: target (6,2) is now uncovered");
 
 console.log("== win -> restart cycle ==");
-// finish the solution from the current position is complex; just reload and
-// play the full solution again to reach the ending
 freshGame(gameData);
 step(); dismissDialogs();
 for (const t of lvl.trace) pressKey(t.key);
@@ -264,7 +154,7 @@ for (let i = 0; i < 12; i++) {
   press(KEY.ok);
   if (isNarrating && !isEnding) { reloaded = true; break; }
 }
-ok(reloaded, "game reloaded to title after win (isGameOver/reset cycle works)");
+ok(reloaded, "game reloaded to title after win");
 ok(dismissDialogs(), "title dismissed again after restart");
 eq(state.room, lvl.start_room, "back at start room after restart");
 eq(playerPos().join(","), lvl.player_b.join(","), "player reset to start pos");
@@ -282,7 +172,7 @@ for (let i = 0; i < 300; i++) {
   ok(!!room[rid], "room exists after random step " + i);
   const px = player().x, py = player().y;
   const t = room[rid].tilemap[py][px];
-  ok(t !== "1" && t !== "3", "player not inside a wall (room " + rid + " at " + px + "," + py + ")");
+  ok(t !== "1", "player not inside a wall (room " + rid + " at " + px + "," + py + ")");
   const spr = getSpriteAt(px, py, rid);
   ok(spr === "A" || spr === null, "player tile holds only the avatar (got " + spr + ")");
   for (const id in sprite) {
@@ -290,7 +180,7 @@ for (let i = 0; i < 300; i++) {
     const s = sprite[id];
     if (s.room !== rid) continue;
     const st = room[rid].tilemap[s.y][s.x];
-    ok(st !== "1" && st !== "3", "crate sprite not inside wall (sprite " + id + ")");
+    ok(st !== "1", "crate sprite not inside wall (sprite " + id + ")");
   }
   if (failures > 5) break;
 }

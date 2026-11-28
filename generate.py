@@ -3,25 +3,28 @@
 generate.py -- Recreate PuzzleScript tutorial levels as a Bitsy game.
 
 How crate-pushing is faked in Bitsy (which has no scripting), using several
-rooms per crate position so the crate can be accessed from all sides:
+rooms per crate combination so crates can be accessed from all sides:
 
 For every reachable sokoban STATE S (set of crate positions) there is a
-FREE room: the player roams it freely; nothing happens when walking past or
-standing next to a crate.  Each tile T next to a crate from which a push is
-possible carries an exit to a STAND room (S,T) -- stepping onto T just means
-"standing next to the crate" (the rooms look identical).  In the STAND room
-the tile T itself carries the push exit: pressing INTO the crate is a blocked
-move, the player stays on T, and the exit fires -> the player lands in the
-room of the new state S' at the crate's old tile, while the crate sprite there
-has moved one tile further.  Walking away from T in a STAND room exits back
-to the FREE room, so normal sokoban behaviour (walk by / stand / leave /
-push only when walking into the crate, from the correct side) is preserved.
-Win states (all targets covered) get an ending on every floor tile, so the
-level ends on the next keypress, like PuzzleScript's "all Target on Crate".
+FREE room: the player roams it freely; crates are solid sprites, so walking
+past or standing next to a crate does nothing.  Each floor tile T next to a
+crate from which a push is possible carries an exit to a STAND room (S,T) --
+stepping onto T just means "standing next to the crate" (the rooms look
+identical).  In the STAND room, every crate adjacent to T whose push is valid
+is a WALKABLE crate tile carrying its own push exit: pressing toward that
+crate moves the player onto the crate tile and the exit fires -> the player
+lands in the new state S' at the crate's old tile while the crate has moved one
+tile further.  Because each crate tile has its own exit, several crates around
+the same tile T can each be pushed in their own direction (no collisions).
+Pressing into a wall or an unpushable crate is a blocked move with no exit, so
+nothing happens -- exactly like sokoban.  Win states (all targets covered) get
+an ending on every floor tile, so the level ends on the next keypress, like
+PuzzleScript's "all Target on Crate".
 
 ADD MORE LEVELS: append PuzzleScript-style ASCII grids to LEVELS below and
 re-run:  python3 generate.py && node build_html.js && node test/harness.js
 Legend:  # wall   . floor   P player   * crate   O target   @ crate on target
+         (@ is a movable crate that starts on a target)
 """
 
 import json
@@ -72,16 +75,6 @@ ART = {
         "00000000",
         "00000000",
     ],
-    "crate_on_target": [  # wall tile: parked crate on a target (blocks like a crate)
-        "01111110",
-        "11111111",
-        "11011011",
-        "11000011",
-        "11011011",
-        "11111111",
-        "01111110",
-        "00000000",
-    ],
     "player": [
         "00111000",
         "01111100",
@@ -102,10 +95,20 @@ ART = {
         "01111110",
         "00000000",
     ],
+    "crate_on_target": [
+        "01111110",
+        "11111111",
+        "11011011",
+        "11000011",
+        "11011011",
+        "11111111",
+        "01111110",
+        "00000000",
+    ],
 }
 
 # Bitsy palette (PuzzleScript-ish): 0 bg, 1 tile fg, 2 sprite fg,
-# 3 wall, 4 player, 5 crate, 6 target
+# 3 wall, 4 player, 5 crate, 6 target, 7 crate on target
 PALETTE = [
     (0, 176, 80),      # 0 background green
     (255, 255, 255),   # 1
@@ -114,11 +117,13 @@ PALETTE = [
     (48, 48, 255),     # 4 player blue
     (255, 140, 0),     # 5 crate orange
     (0, 0, 160),       # 6 target dark blue
+    (255, 60, 60),     # 7 crate on target red
 ]
 
 TILE_WALL = "1"
 TILE_TARGET = "2"
-TILE_CRATE_ON_TARGET = "3"
+TILE_CRATE = "4"            # walkable crate tile (used in STAND rooms)
+TILE_CRATE_ON_TARGET = "5"  # walkable crate-on-target tile
 
 
 # --------------------------------------------------------------------------
@@ -135,8 +140,7 @@ class Level:
                 raise ValueError("ragged level grid in %s" % name)
         self.walls = set()
         self.targets = set()      # 'O' and '@' cells
-        self.parked = set()       # '@' cells: static crates on targets
-        self.crates = []          # '*' cells: movable crates
+        self.crates = []          # '*' and '@' cells: movable crates
         self.player = None
         for y, row in enumerate(grid):
             for x, ch in enumerate(row):
@@ -153,8 +157,9 @@ class Level:
                 elif ch == "O":
                     self.targets.add((x, y))
                 elif ch == "@":
+                    # crate ON a target: still a (movable) crate AND a target
                     self.targets.add((x, y))
-                    self.parked.add((x, y))
+                    self.crates.append((x, y))
                 else:
                     raise ValueError("bad char %r in %s" % (ch, name))
         if not self.player:
@@ -169,7 +174,7 @@ class Level:
 
     def blocked(self, p, state):
         """tiles a crate may not enter / a player may not stand on"""
-        return (not self.in_bounds(p)) or p in self.walls or p in state or p in self.parked
+        return (not self.in_bounds(p)) or p in self.walls or p in state
 
     def pushes(self, state):
         """all valid pushes from a state: (crate, dir, push_from_tile, new_state)"""
@@ -186,7 +191,7 @@ class Level:
         return out
 
     def is_win(self, state):
-        return self.targets <= (set(state) | self.parked)
+        return self.targets <= set(state)
 
     def build_graph(self):
         """BFS over push states; returns states, transitions, wins, solution"""
@@ -225,7 +230,7 @@ class Level:
 
 
 # --------------------------------------------------------------------------
-# room planning: FREE room per state + STAND room per push side
+# room planning: FREE room per state + STAND room per push-from tile
 # --------------------------------------------------------------------------
 def letters(n):
     """0->b, 1->c, ... 24->z, 25->aa ... (sprite ids; 'A' is the avatar)"""
@@ -237,14 +242,12 @@ def letters(n):
     return out
 
 
-def plan_level(lv, li, num_levels):
-    """Build the room registry for one level.
+def plan_level(lv, li, num_levels, counter):
+    """Build the room registry for one level.  `counter` is a shared [n] list so
+    room ids are unique across ALL levels.
 
-    Returns dict with:
-      states, transitions, wins, solution, push_options, room_of, rooms,
-      ox, oy, player_b, start_room
-    rooms[rid] = {kind: 'free'|'stand', S, T, exits: {(x,y): (rid2, (x,y))},
-                  ending: bool, link: (rid, (x,y))|None, crates: [bitsy pos]}
+    rooms[rid] = {kind, S, T, tm (16x16), exits {(x,y): (rid, (x,y))},
+                  sprites [bitsy pos], ending, link, crates [bitsy pos]}
     """
     states, transitions, wins, solution = lv.build_graph()
     win_set = set(wins)
@@ -254,22 +257,17 @@ def plan_level(lv, li, num_levels):
     def B(p):
         return (ox + p[0], oy + p[1])
 
-    # push options per state (win states have none): push-from tile -> (crate, dir, newstate)
-    push_options = {}
+    # push-from tile -> all valid pushes from it:  pushfrom[S][T] = [(c, dname, ns)]
+    pushfrom = {}
     for S in states:
-        opts = {}
+        m = {}
         if S not in win_set:
             for (c, dname, p, ns) in transitions[S]:
-                if p not in opts:
-                    opts[p] = (c, dname, ns)
-                else:
-                    print("warning: two pushes share push-from tile %s in %s; keeping first"
-                          % (p, lv.name), file=sys.stderr)
-        push_options[S] = opts
+                m.setdefault(p, []).append((c, dname, ns))
+        pushfrom[S] = m
 
-    # assign room ids
+    # assign room ids (globally unique across levels)
     room_of = {}
-    counter = [0]
 
     def nid():
         r = str(counter[0])
@@ -277,86 +275,93 @@ def plan_level(lv, li, num_levels):
         return r
 
     for S in states:
-        room_of[("free", S, None)] = nid()
-        for T in push_options[S]:
+        room_of[("free", S)] = nid()
+        for T in pushfrom[S]:
             room_of[("stand", S, T)] = nid()
 
-    # shared tilemap for the whole level (crates are sprites, not tiles)
-    tm = [[TILE_WALL] * MAP_SIZE for _ in range(MAP_SIZE)]
+    # base tilemap shared by all rooms of this level (crates are sprites/tiles on top)
+    base_tm = [[TILE_WALL] * MAP_SIZE for _ in range(MAP_SIZE)]
     for y in range(lv.h):
         for x in range(lv.w):
             ch = lv.grid_ch(x, y)
             bx, by = B((x, y))
             if ch == "#":
-                tm[by][bx] = TILE_WALL
-            elif ch == "O":
-                tm[by][bx] = TILE_TARGET
-            elif ch == "@":
-                tm[by][bx] = TILE_CRATE_ON_TARGET
-            else:  # '.', 'P', '*'
-                tm[by][bx] = "0"
-
-    def floor_tiles(S):
-        """walkable, non-crate tiles (bitsy coords)"""
-        out = []
-        for y in range(MAP_SIZE):
-            for x in range(MAP_SIZE):
-                if tm[y][x] == TILE_WALL:
-                    continue
-                lp = (x - ox, y - oy)
-                if lp in S:      # crate sprite sits here
-                    continue
-                out.append((x, y))
-        return out
+                base_tm[by][bx] = TILE_WALL
+            elif ch in "O@":
+                base_tm[by][bx] = TILE_TARGET
+            else:
+                base_tm[by][bx] = "0"
 
     rooms = {}
 
-    def add_room(rid, kind, S, T):
-        rooms[rid] = {"kind": kind, "S": S, "T": T, "exits": {},
-                      "ending": False, "link": None, "crates": [B(c) for c in S]}
+    def base_room(rid, kind, S, T):
+        tm = [row[:] for row in base_tm]
+        return {"id": rid, "kind": kind, "S": S, "T": T, "tm": tm,
+                "exits": {}, "sprites": [], "ending": False, "link": None,
+                "crates": [B(c) for c in S]}
 
     for S in states:
-        # ---- FREE room ----
-        rid = room_of[("free", S, None)]
-        add_room(rid, "free", S, None)
+        # ---- FREE room: crates are solid sprites, push-from tiles exit to STAND rooms
+        rid = room_of[("free", S)]
+        room = base_room(rid, "free", S, None)
+        room["sprites"] = [B(c) for c in S]
         if S in win_set:
             if li == num_levels - 1:
-                rooms[rid]["ending"] = True
+                room["ending"] = True
             else:
-                rooms[rid]["link"] = "NEXT"  # resolved after all levels planned
+                room["link"] = "NEXT"  # resolved after all levels are planned
         else:
-            for T, (c, dname, ns) in push_options[S].items():
-                rooms[rid]["exits"][B(T)] = (room_of[("stand", S, T)], B(T))
-        # ---- STAND rooms ----
-        for T, (c, dname, ns) in push_options[S].items():
+            for T in pushfrom[S]:
+                room["exits"][B(T)] = (room_of[("stand", S, T)], B(T))
+        rooms[rid] = room
+
+        # ---- STAND rooms: crates adjacent to T with a valid push become
+        #      walkable crate tiles, each with its own push exit
+        for T, plist in pushfrom[S].items():
             rid = room_of[("stand", S, T)]
-            add_room(rid, "stand", S, T)
-            # the push itself: exit on T -> new state room at the crate's old tile c
-            # (if c is itself a push-from tile in the new state, land in that STAND
-            # room so chained pushes work; otherwise land in the new FREE room)
-            dest_tile = B(c)
-            if any(B(t) == dest_tile for t in push_options.get(ns, {})):
-                dest_room = room_of[("stand", ns, c)]
-            else:
-                dest_room = room_of[("free", ns, None)]
-            rooms[rid]["exits"][B(T)] = (dest_room, dest_tile)
-            # every other walkable tile routes back out (to STAND of that side, or FREE)
-            for U in floor_tiles(S):
-                if U == B(T):
-                    continue
-                lu = (U[0] - ox, U[1] - oy)
-                if lu in push_options[S]:
-                    rooms[rid]["exits"][U] = (room_of[("stand", S, lu)], U)
+            room = base_room(rid, "stand", S, T)
+            Tb = B(T)
+            crate_tiles = {}  # bitsy pos -> (c_level, dname, ns)
+            for (c, dname, ns) in plist:
+                cb = B(c)  # crate tile adjacent to T (c == T + d)
+                tile = TILE_CRATE_ON_TARGET if c in lv.targets else TILE_CRATE
+                room["tm"][cb[1]][cb[0]] = tile
+                crate_tiles[cb] = (c, dname, ns)
+                # push exit on the crate tile -> land at the crate's old tile,
+                # in the new state's STAND room (chain pushes) or FREE room
+                if c in pushfrom.get(ns, {}):
+                    dest_room = room_of[("stand", ns, c)]
                 else:
-                    rooms[rid]["exits"][U] = (room_of[("free", S, None)], U)
+                    dest_room = room_of[("free", ns)]
+                room["exits"][cb] = (dest_room, cb)
+            # other crates stay solid sprites
+            for c in S:
+                cb = B(c)
+                if cb not in crate_tiles:
+                    room["sprites"].append(cb)
+            # every other floor tile routes out: push-from tiles -> their STAND
+            # room, everything else -> the FREE room (T itself gets no exit)
+            for y in range(MAP_SIZE):
+                for x in range(MAP_SIZE):
+                    U = (x, y)
+                    if U == Tb or U in crate_tiles or U in room["sprites"]:
+                        continue
+                    if room["tm"][y][x] == TILE_WALL:
+                        continue
+                    lu = (x - ox, y - oy)
+                    if lu in pushfrom[S]:
+                        room["exits"][U] = (room_of[("stand", S, lu)], U)
+                    else:
+                        room["exits"][U] = (room_of[("free", S)], U)
+            rooms[rid] = room
 
     return {
         "lv": lv, "li": li, "states": states, "transitions": transitions,
-        "wins": wins, "solution": solution, "push_options": push_options,
-        "room_of": room_of, "rooms": rooms, "tm": tm, "ox": ox, "oy": oy,
-        "B": B, "player_b": B(lv.player),
-        "start_room": room_of[("free", lv.start_state, None)],
-        "win_rooms": [room_of[("free", S, None)] for S in wins],
+        "wins": wins, "solution": solution, "pushfrom": pushfrom,
+        "room_of": room_of, "rooms": rooms, "ox": ox, "oy": oy, "B": B,
+        "player_b": B(lv.player),
+        "start_room": room_of[("free", lv.start_state)],
+        "win_rooms": [room_of[("free", S)] for S in wins],
     }
 
 
@@ -365,33 +370,22 @@ def simulate_level(plan, max_keys=400):
     Returns (keys, trace) where trace[i] = {key, room, player, ending}."""
     lv = plan["lv"]
     rooms = plan["rooms"]
-    B = plan["B"]
-    ox, oy = plan["ox"], plan["oy"]
-
-    def state_of(rid):
-        return rooms[rid]["S"]
-
-    def walkable(p, S):
-        lp = (p[0] - ox, p[1] - oy)
-        return (0 <= lp[0] < lv.w and 0 <= lp[1] < lv.h and lp not in lv.walls
-                and lp not in S and lp not in lv.parked)
 
     def press(rid, pos, dname):
-        """returns (new_rid, new_pos, ended)"""
         dx, dy = DIRS[dname]
-        S = state_of(rid)
-        t = (pos[0] + dx, pos[1] + dy)
-        newpos = pos if not walkable(t, S) else t
         room = rooms[rid]
+        t = (pos[0] + dx, pos[1] + dy)
+        # engine: blocked by wall tiles or by sprites; exit check at post-move pos
+        blocked = room["tm"][t[1]][t[0]] == TILE_WALL or t in room["sprites"]
+        newpos = pos if blocked else t
         if room["ending"] or room["link"]:
-            return (rid, newpos, True)   # win room: any keypress ends the level
+            return (rid, newpos, True)  # win room: any keypress ends the level
         ext = room["exits"].get(newpos)
         if ext is not None:
             return (ext[0], ext[1], False)
         return (rid, newpos, False)
 
     start = (plan["start_room"], plan["player_b"])
-    # BFS
     prev = {start: None}
     q = deque([start])
     goal = None
@@ -399,7 +393,6 @@ def simulate_level(plan, max_keys=400):
         cur = q.popleft()
         rid, pos = cur
         if rooms[rid]["ending"] or rooms[rid]["link"]:
-            # any keypress from here ends the level
             goal = cur
             break
         for dname in DIRS:
@@ -418,17 +411,13 @@ def simulate_level(plan, max_keys=400):
     keys = keys[::-1]
     if len(keys) > max_keys:
         return None, None
-    # replay for the trace
     trace = []
     rid, pos = start
     for k in keys:
         rid, pos, ended = press(rid, pos, k)
-        trace.append({"key": k, "room": rid, "player": [pos[0], pos[1]],
-                      "ending": ended})
-    # final keypress triggers the ending in the win room
+        trace.append({"key": k, "room": rid, "player": [pos[0], pos[1]], "ending": ended})
     rid, pos, ended = press(rid, pos, "up")
-    trace.append({"key": "up", "room": rid, "player": [pos[0], pos[1]],
-                  "ending": ended})
+    trace.append({"key": "up", "room": rid, "player": [pos[0], pos[1]], "ending": ended})
     return keys, trace
 
 
@@ -437,7 +426,8 @@ def simulate_level(plan, max_keys=400):
 # --------------------------------------------------------------------------
 def emit(parsed):
     num_levels = len(parsed)
-    plans = [plan_level(lv, li, num_levels) for li, lv in enumerate(parsed)]
+    counter = [0]
+    plans = [plan_level(lv, li, num_levels, counter) for li, lv in enumerate(parsed)]
 
     # resolve win-room links to the next level's start room
     for li, plan in enumerate(plans):
@@ -447,7 +437,6 @@ def emit(parsed):
                 if room["link"] == "NEXT":
                     room["link"] = (nxt["start_room"], nxt["player_b"])
 
-    # sprite ids
     sprite_counter = [0]
 
     def next_sprite_id():
@@ -475,7 +464,6 @@ def emit(parsed):
     room_dump = {}
     for plan in plans:
         lv = plan["lv"]
-        tm = plan["tm"]
         for rid, room in plan["rooms"].items():
             S = room["S"]
             props = []
@@ -488,29 +476,28 @@ def emit(parsed):
             if room["ending"]:
                 for y in range(MAP_SIZE):
                     for x in range(MAP_SIZE):
-                        if tm[y][x] != TILE_WALL:
+                        if room["tm"][y][x] != TILE_WALL:
                             props.append("END win %d,%d" % (x, y))
             elif room["link"]:
                 drid, (dx, dy) = room["link"]
                 for y in range(MAP_SIZE):
                     for x in range(MAP_SIZE):
-                        if tm[y][x] != TILE_WALL:
+                        if room["tm"][y][x] != TILE_WALL:
                             props.append("EXT %d,%d %s %d,%d" % (x, y, drid, dx, dy))
             else:
                 for (x, y), (drid, (dx, dy)) in room["exits"].items():
                     props.append("EXT %d,%d %s %d,%d" % (x, y, drid, dx, dy))
             props.append("PAL 0")
             room_dump[rid] = {
-                "kind": room["kind"], "T": room["T"],
-                "level": plan["li"],
+                "kind": room["kind"], "T": room["T"], "level": plan["li"],
                 "crates": [list(c) for c in room["crates"]],
+                "sprites": [list(s) for s in room["sprites"]],
                 "ending": room["ending"],
                 "props": props,
-                "tm_rows": ["".join(row) for row in tm],
+                "tm_rows": ["".join(row) for row in room["tm"]],
             }
-            # emit the ROOM block
             out.append("ROOM %s" % rid)
-            for row in tm:
+            for row in room["tm"]:
                 out.append(",".join(row))
             out.extend(props)
             out.append("")
@@ -527,10 +514,14 @@ def emit(parsed):
     out.append("COL 6")
     out.append("NAME target")
     out.append("")
+    out.append("TIL %s" % TILE_CRATE)
+    out += ART["crate"]
+    out.append("COL 5")
+    out.append("NAME crate")
+    out.append("")
     out.append("TIL %s" % TILE_CRATE_ON_TARGET)
     out += ART["crate_on_target"]
-    out.append("WAL true")
-    out.append("COL 5")
+    out.append("COL 7")
     out.append("NAME crate on target")
     out.append("")
 
@@ -544,16 +535,21 @@ def emit(parsed):
     out.append("NAME player")
     out.append("")
 
-    # one crate sprite per room per crate
+    # crate sprites: only for crates that are solid in that room (FREE rooms and
+    # non-adjacent crates in STAND rooms); crates sitting on a target get the
+    # special look (PuzzleScript's '@')
     for plan in plans:
+        lv = plan["lv"]
         for rid, room in plan["rooms"].items():
-            for c in room["crates"]:
+            for sp in room["sprites"]:
+                lc = (sp[0] - plan["ox"], sp[1] - plan["oy"])
+                on_target = lc in lv.targets
                 sid = next_sprite_id()
                 out.append("SPR %s" % sid)
-                out += ART["crate"]
-                out.append("POS %s %d,%d" % (rid, c[0], c[1]))
-                out.append("COL 5")
-                out.append("NAME crate")
+                out += ART["crate_on_target" if on_target else "crate"]
+                out.append("POS %s %d,%d" % (rid, sp[0], sp[1]))
+                out.append("COL %d" % (7 if on_target else 5))
+                out.append("NAME %s" % ("crate on target" if on_target else "crate"))
                 out.append("")
 
     out.append("DLG win")
@@ -593,11 +589,7 @@ def main():
     with open(txt_path, "w") as f:
         f.write(data)
 
-    summary = {
-        "rooms": room_dump,
-        "levels": level_info,
-        "num_rooms": len(room_dump),
-    }
+    summary = {"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump)}
     with open(os.path.join(OUT_DIR, "summary.json"), "w") as f:
         json.dump(summary, f, indent=1)
 
@@ -608,7 +600,7 @@ def main():
                  li["solution_pushes"], li["solution_keys"]))
         if li["trace"]:
             for t in li["trace"]:
-                print("    key=%-5s room=%-3s player=%s ending=%s"
+                print("    key=%-5s room=%-4s player=%s ending=%s"
                       % (t["key"], t["room"], t["player"], t.get("ending", False)))
 
 
