@@ -46,6 +46,52 @@ generated. The credits line is a nice touch: the generator signs its work.
 
 ---
 
+## 2026-11-28 03:03 — push sound, two-tone on-target crate, final credits (MDM entry #2)
+
+**What changed.** (a) Homepage line removed from the title screen. (b)
+Crate-on-target is now **two-colored**: hollow crate outline in the crate
+color over a solid target-colored middle — the same `COL`/`BGC` trick as the
+two-tone wall. (c) **Sound moved from bump to push**: crate sprites no longer
+carry a blip; instead every walkable crate tile in every STAND room carries an
+*in invisible item* with `BLIP 1`. Bitsy plays an item's blip when you step on
+it **and still fires the exit**, so the sound coincides exactly with the push.
+Verified by counting `playBlip` calls while replaying the solution: blips fire
+only on push steps, never on plain walking or blocked bumps. (d) Credits on
+title and win screens now read "recreated in Bitsy. / by a generator that was
+generated / by Mistral Large 4 and csongorb."
+
+**On materiality — how the medium shapes the ideas.** This iteration is a good
+MDM case study: every solution here is a *consequence of Bitsy's material*,
+not of sokoban. Bitsy has no scripting, one tile layer, exits that fire on
+blocked moves, sprites that block and blip when bumped, and items that blip
+when picked up. The FREE/STAND room split exists because exits fire on the
+tile a move *ends* on; the walkable crate *tiles* exist because direction must
+be encoded in tile-space; the flat floor + shared hollow art exists because a
+tile replaces its cell while a sprite layers over it; the push sound exists
+because items — not exits — are Bitsy's only "on enter, make noise" hook. Even
+the black void margin is Bitsy's 16×16 room forcing a frame around the level.
+None of these were in PuzzleScript; all of them are in the Bitsy material. The
+game we ended up with is sokoban *as Bitsy can physically express it* — which
+is exactly what MDM would predict: the design is the negotiation between the
+source material (PuzzleScript rules) and the target material (Bitsy engine).
+
+**The difficulty.** The sound was the interesting one: "play a sound when the
+player pushes" sounds trivial but Bitsy has no exit-sound hook. The item
+trick works because of a subtle engine ordering ("you can pick up an item AND
+go through a door") that I only found by reading `movePlayer` in the engine
+source. Its cost: a picked-up item is gone for that room instance, so
+re-pushing from the same STAND room is silent the second time — a small,
+honest limitation of the material, now documented in the README.
+
+**On working with you.** You keep catching the seams between *systems* —
+where the fake leaks into perception (sprite change, wrong sound, missing
+credit). That's the right instinct for materialization: the artifact is judged
+at its seams. And asking for the generator's signature ("by Mistral Large 4
+and csongorb") is a lovely MDM gesture — the tool leaves a mark on the work,
+and the journal records who made the tool. We're almost there indeed.
+
+---
+
 ## Iteration 1 — "recreate PuzzleScript's first tutorial level in Bitsy"
 
 **The challenge.** Take the level that the PuzzleScript editor greets every

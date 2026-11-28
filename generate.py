@@ -401,21 +401,20 @@ def build_assets(model):
     # the crate pixel-identically (hollow middle = flat background color).
     crate_art = scale_art_5x5_to_8x8(crate.art) if crate else scale_art_5x5_to_8x8(["00000", "0...0", "0...0", "0...0", "00000"])
     tiles[T_CRATE] = {"art": crate_art, "col": crate_col, "bgc": "*", "wall": False}
-    # crate-on-target: crate art with the middle filled, in a blend of crate +
-    # target colors (identical for tile and sprite -> no visual jump)
+    # crate-on-target in TWO colors: hollow crate outline in the crate color
+    # over a solid target-colored middle (BGC fills the art's '0' pixels).
+    # Tile and sprite use identical art+col+bgc -> no visual jump between
+    # FREE and STAND rooms.
     if target:
-        tc = ps_color_rgb(majority_color(target))
-        cc = ps_color_rgb(majority_color(crate)) if crate else (255, 140, 0)
-        blend = tuple((a + b) // 2 for a, b in zip(cc, tc))
+        target_col = idx(ps_color_rgb(majority_color(target)))
     else:
-        blend = (255, 60, 60)
-    crate_ot_art = ["1" * 8] * 8
-    tiles[T_CRATE_OT] = {"art": crate_ot_art, "col": idx(blend), "bgc": "*", "wall": False}
+        target_col = idx((255, 60, 60))
+    tiles[T_CRATE_OT] = {"art": crate_art, "col": crate_col, "bgc": target_col, "wall": False}
 
     sprites = {
-        "player": {"art": scale_art_5x5_to_8x8(player.art) if player else scale_art_5x5_to_8x8(["..0..", ".000.", "00000", ".000.", ".0.0."]), "col": idx(ps_color_rgb(majority_color(player))) if player else idx((48, 48, 255))},
-        "crate": {"art": crate_art, "col": crate_col},
-        "crate_on_target": {"art": crate_ot_art, "col": idx(blend)},
+        "player": {"art": scale_art_5x5_to_8x8(player.art) if player else scale_art_5x5_to_8x8(["..0..", ".000.", "00000", ".000.", ".0.0."]), "col": idx(ps_color_rgb(majority_color(player))) if player else idx((48, 48, 255)), "bgc": "*"},
+        "crate": {"art": crate_art, "col": crate_col, "bgc": "*"},
+        "crate_on_target": {"art": crate_art, "col": crate_col, "bgc": target_col},
     }
 
     return {
@@ -579,7 +578,7 @@ def plan_level(lv, li, num_levels, counter):
 
     def base_room(rid, kind, S, T):
         return {"id": rid, "kind": kind, "S": S, "T": T, "tm": [row[:] for row in base_tm],
-                "exits": {}, "sprites": [], "ending": False, "link": None,
+                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None,
                 "crates": [B(c) for c in S]}
 
     for S in states:
@@ -606,6 +605,9 @@ def plan_level(lv, li, num_levels, counter):
                 crate_tiles[cb] = (c, dname, ns)
                 dest_room = room_of[("stand", ns, c)] if c in pushfrom.get(ns, {}) else room_of[("free", ns)]
                 room["exits"][cb] = (dest_room, cb)
+                # invisible item with the push blip: stepping onto the crate
+                # tile picks it up (plays the sound) AND fires the exit
+                room["items"].append(cb)
             for c in S:
                 cb = B(c)
                 if cb not in crate_tiles:
@@ -691,14 +693,19 @@ def simulate_level(plan, max_keys=400):
 # --------------------------------------------------------------------------
 # emission
 # --------------------------------------------------------------------------
+CREDIT_LINES = [
+    "recreated in Bitsy.",
+    "by a generator that was generated",
+    "by Mistral Large 4 and csongorb.",
+]
+
+
 def start_screen_text(model):
     lines = [INTRO_TEXT, ""]
     lines.append(model["title"])
     if model.get("author"):
         lines.append("by " + model["author"])
-    lines.append("recreated in Bitsy.")
-    if model.get("homepage"):
-        lines.append(model["homepage"])
+    lines += CREDIT_LINES
     lines += ["", "arrow keys to move", "press any key to start"]
     return "\n".join(lines)
 
@@ -708,8 +715,7 @@ def win_screen_text(model):
     lines.append(model["title"])
     if model.get("author"):
         lines.append("by " + model["author"])
-    lines.append("recreated in Bitsy.")
-    lines.append("by a generator made by csongorb.")
+    lines += CREDIT_LINES
     lines += ["", "press any key to play again"]
     return "\n".join(lines)
 
@@ -779,6 +785,9 @@ def emit(model):
             else:
                 for (x, y), (drid, (dx, dy)) in room["exits"].items():
                     props.append("EXT %d,%d %s %d,%d" % (x, y, drid, dx, dy))
+            if assets["blip"]:
+                for (ix, iy) in room["items"]:
+                    props.append("ITM P %d,%d" % (ix, iy))
             props.append("PAL 0")
             room_dump[rid] = {
                 "kind": room["kind"], "T": room["T"], "level": plan["li"],
@@ -814,12 +823,14 @@ def emit(model):
     out.append("SPR A")
     out += assets["sprites"]["player"]["art"]
     out.append("POS %s %d,%d" % (plan0["start_room"], px, py))
-    out.append("BGC *")
+    out.append("BGC %s" % assets["sprites"]["player"]["bgc"])
     out.append("COL %d" % assets["sprites"]["player"]["col"])
     out.append("NAME player")
     out.append("")
 
-    # crate sprites (solid crates in FREE rooms / non-adjacent crates in STAND rooms)
+    # crate sprites (crates in FREE rooms / non-adjacent crates in STAND rooms)
+    # no BLIP here: bumping a crate is silent now, the push sound comes from
+    # the invisible item on the walkable crate tile (see ITM P below)
     for plan in plans:
         lv = plan["lv"]
         for rid, room in plan["rooms"].items():
@@ -831,12 +842,21 @@ def emit(model):
                 out.append("SPR %s" % sid)
                 out += assets["sprites"][key]["art"]
                 out.append("POS %s %d,%d" % (rid, sp[0], sp[1]))
-                out.append("BGC *")
-                if assets["blip"]:
-                    out.append("BLIP 1")
+                out.append("BGC %s" % assets["sprites"][key]["bgc"])
                 out.append("COL %d" % assets["sprites"][key]["col"])
                 out.append("NAME %s" % key.replace("_", " "))
                 out.append("")
+
+    # invisible item carrying the push sound: placed on every walkable crate
+    # tile of every STAND room; stepping onto the tile = the push -> pickup
+    # plays the blip and the exit still fires
+    if assets["blip"]:
+        out.append("ITM P")
+        out += ["00000000"] * 8
+        out.append("BGC *")
+        out.append("BLIP 1")
+        out.append("NAME push sound")
+        out.append("")
 
     # sound: one simple blip (plays when bumping an unpushable-side crate)
     if assets["blip"]:
@@ -873,6 +893,7 @@ def emit(model):
         "title": model["title"], "author": model.get("author", ""),
         "wall_tile": T_WALL, "floor_tile": T_FLOOR, "target_tile": T_TARGET, "void_tile": T_VOID,
         "palette_size": len(assets["palette"]),
+        "push_sound": bool(assets["blip"]),
         "builtin": model.get("builtin", False),
         "num_levels": num_levels,
     }

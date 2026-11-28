@@ -10,9 +10,10 @@ Because we can.
 ```
 
 followed by the PuzzleScript-style title screen (title, `by author`,
-"recreated in Bitsy.", homepage, "start game"). Winning the last level shows
-the win screen (same title block plus "by a generator made by csongorb.") and
-returns to the title screen, like the original.
+"recreated in Bitsy." / "by a generator that was generated" / "by Mistral
+Large 4 and csongorb.", "start game"). Winning the last level shows the same
+credit block on the win screen and returns to the title screen, like the
+original.
 
 ## Files
 
@@ -24,7 +25,7 @@ returns to the title screen, like the original.
 | `generate.py` | generator: parses a PuzzleScript file (or the built-in tutorial-1 model) → Bitsy game data |
 | `build_html.js` | wraps the game data into the standalone HTML (like Bitsy's "export game") |
 | `journal.md` | the story of the project: each challenge, what was tried, what broke, what fixed it |
-| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 241 091 checks |
+| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 250 702 checks |
 | `test/collision_test.js` | regression test for the multi-crate push-from-tile collision (run `python3 test/gen_collision.py` first) |
 | `test/load_engine.js` | shared headless Bitsy-engine loader used by the tests |
 | `test/build_smoke.js` | builds a browser smoke-test page (verified in a real browser) |
@@ -73,15 +74,19 @@ still a movable crate). Levels must fit in 16×16 (Bitsy's room size).
   2-color PS object (e.g. brown/darkbrown wall) is reproduced precisely.
 - **Figures:** PS objects are 5×5 pixel art scaled to 8×8 (nearest neighbor).
   Targets are rings with transparent background (`BGC *`) — no colored plate
-  behind them. **Crates are hollow again** (PS crate outline, `BGC *`): the
-  floor is flat background color, so a crate renders pixel-identically whether
-  it's a sprite in a FREE room or a walkable tile in a STAND room (see the
-  note below). A crate on a target is a solid block in a blend of crate +
-  target colors, so you can see at a glance that the target is covered.
-- **Sound:** the PS `sfx` crate-move blip is recreated as a Bitsy `BLIP`
-  attached to crate sprites — it plays when you bump into a crate you can't
-  push (Bitsy has no sound hook on exits, so the push itself is silent;
-  that's a Bitsy limitation).
+  behind them. **Crates are hollow** (PS crate outline, `BGC *`): the floor is
+  flat background color, so a crate renders pixel-identically whether it's a
+  sprite in a FREE room or a walkable tile in a STAND room (see the note
+  below). A **crate on a target is two-colored**: hollow crate outline in the
+  crate color over a solid target-colored middle (`BGC` fills the art's `0`
+  pixels) — same trick as the two-tone wall.
+- **Sound:** the PS `Crate move` sfx is a Bitsy `BLIP` on an **invisible item**
+  placed on every walkable crate tile of every STAND room. Stepping onto the
+  crate tile (i.e. performing the push) picks the item up — Bitsy plays the
+  item's blip *and* still fires the tile's exit, so the sound coincides with
+  the push. Bumping into a crate is silent (crate sprites carry no blip).
+  Caveat: a picked-up item stays gone for that room instance, so re-pushing
+  from the exact same STAND room is silent the second time.
 
 ## How the crate push is faked (no scripting in Bitsy)
 
@@ -225,14 +230,18 @@ mode is the classic single tutorial level:
 ## Tests (all passing)
 
 `node test/harness.js` loads the generated game into the actual Bitsy v8.15
-engine (headless, DOM stubbed) and checks (241 091 checks, 0 failures):
+engine (headless, DOM stubbed) and checks (250 702 checks, 0 failures):
 
 - the parsed world matches the generator room-by-room (tilemaps, exits,
   endings, walls, palette, sprite positions);
 - **visual consistency:** the walkable crate tiles (used in STAND rooms)
   render identically to the crate sprites (used in FREE rooms) — same art,
   color and background, so crates don't change appearance when you stand next
-  to them; target/crate tiles have transparent backgrounds (`BGC *`);
+  to them; target/crate tiles have transparent backgrounds (`BGC *`), the
+  crate-on-target tile is two-tone (crate outline over target color);
+- **sound placement:** crate sprites carry no blip (bumping is silent), the
+  invisible push-sound item exists with `BLIP 1`, and every STAND room's item
+  count matches the generator;
 - a scripted playthrough of **all levels'** solutions, step by step —
   room/player/ending after every keypress, including the level-to-level
   links (winning level N lands you in level N+1's start room) and the final

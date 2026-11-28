@@ -27724,7 +27724,8 @@
   "floor_tile": "a",
   "target_tile": "c",
   "void_tile": "f",
-  "palette_size": 7,
+  "palette_size": 6,
+  "push_sound": false,
   "builtin": false,
   "num_levels": 1
  }

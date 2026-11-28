@@ -76,6 +76,13 @@ for (const rid of roomIds) {
   sprPos.sort();
   const want = dump.sprites.map(c => c[0] + "," + c[1]).sort();
   eq(sprPos.join("|"), want.join("|"), "room " + rid + " sprite positions");
+  const itmProps = dump.props.filter(p => p.indexOf("ITM ") === 0);
+  eq(room[rid].items.length, itmProps.length, "room " + rid + " item count");
+  for (const p of itmProps) {
+    const m = p.match(/^ITM (\S+) (\d+),(\d+)$/);
+    const it = room[rid].items.find(i => i.x === +m[2] && i.y === +m[3]);
+    ok(!!it && it.id === m[1], "room " + rid + " has item " + m[1] + " at " + m[2] + "," + m[3]);
+  }
 }
 const meta = summary.meta;
 const wallTile = meta.wall_tile;
@@ -85,7 +92,15 @@ ok(!tile[meta.target_tile].isWall, "target tile walkable");
 ok(!tile["d"].isWall && !tile["e"].isWall, "crate tiles d/e walkable");
 eq(tile[meta.target_tile].bgc, -16, "target tile background transparent (no green plate behind ring)");
 eq(tile["d"].bgc, -16, "crate tile background transparent (hollow middle shows floor/bg)");
-eq(tile["e"].bgc, -16, "crate-on-target tile background transparent");
+// crate-on-target is two-color: hollow crate in crate color over target-colored middle
+ok(tile["e"].bgc >= 0 && tile["e"].bgc !== -16, "crate-on-target tile middle uses the target color (two-tone)");
+eq(tile["e"].col, tile["d"].col, "crate-on-target outline uses the crate color");
+if (meta.push_sound) {
+  ok(item["P"] && item["P"].blip === "1", "push-sound item exists with BLIP 1");
+  let crateSpritesWithBlip = 0;
+  for (const id in sprite) if (id !== "A" && sprite[id].blip != null) crateSpritesWithBlip++;
+  eq(crateSpritesWithBlip, 0, "crate sprites have NO blip (bump is silent, only the push sounds)");
+}
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a
 // crate never changes appearance when you stand next to it
