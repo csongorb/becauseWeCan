@@ -224,7 +224,7 @@ step(); dismissDialogs();
 playAllLevels();
 ok(isEnding === true, "ending reached after full solution (all levels)");
 let reloaded = false;
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 60; i++) {
   press(KEY.ok);
   if (isNarrating && !isEnding) { reloaded = true; break; }
 }

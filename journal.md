@@ -8,90 +8,6 @@ about it.
 
 ---
 
-## 2026-11-28 02:48 — colors, hollow crates, text credits (MDM entry #1)
-
-**What changed.** (a) The margin around each level is now a solid **black
-void tile**, distinct from walls. (b) Color precision: the PS mastersystem
-palette maps 1:1; walls are exact two-tone PS art because Bitsy tiles render
-`1`-pixels in `COL` and `0`-pixels in `BGC` — a 2-color PS object can be
-reproduced *exactly*, which I wasn't exploiting before. (c) Targets no longer
-have the green plate: their tile now uses `BGC *` (transparent) instead of
-defaulting to palette[0]. (d) Crates are **hollow again** — the fix for last
-iteration's "light green middle" is not solid crates but a *flat floor*:
-sprite-over-floor and tile-over-background now both show the same flat color
-through the crate's middle. (e) Text: intro is just "Because we can."; title
-and win screens add "recreated in Bitsy." after the author; the win screen
-adds "by a generator made by csongorb."
-
-**The difficulty.** The hollow-crate fix is a lesson in *invariants*: the bug
-wasn't the crate art, it was that two room kinds rendered the same object over
-different backgrounds. You fix that class of bug by making the backgrounds
-identical, not by changing the object. I first "fixed" it by making crates
-solid — which worked but degraded the figure — and only after you asked for
-hollow crates back did I see the cleaner invariant (flat floor + shared art +
-transparent BGC). The harness now asserts art+col+bgc equality between crate
-tile and crate sprite so it can't silently regress.
-
-**On MDM.** Barr's point is that design knowledge lives in the *history* of
-decisions, not the final artifact. Keeping this journal — with timestamps,
-including the wrong turns (solid crates, the isBlipPlaying test-rig bug) — is
-exactly that: the game data is the materialization, this file is the method.
-
-**On working with you.** You iterate the way a good design partner does: small,
-concrete, observable complaints ("the target has a green outline", "pushing
-right pushed the bottom crate down"), each one pointing at a real invariant I
-had missed. You also push on presentation, not just mechanics — colors, text
-credits — which is what makes the result feel *authored* rather than
-generated. The credits line is a nice touch: the generator signs its work.
-
----
-
-## 2026-11-28 03:03 — push sound, two-tone on-target crate, final credits (MDM entry #2)
-
-**What changed.** (a) Homepage line removed from the title screen. (b)
-Crate-on-target is now **two-colored**: hollow crate outline in the crate
-color over a solid target-colored middle — the same `COL`/`BGC` trick as the
-two-tone wall. (c) **Sound moved from bump to push**: crate sprites no longer
-carry a blip; instead every walkable crate tile in every STAND room carries an
-*in invisible item* with `BLIP 1`. Bitsy plays an item's blip when you step on
-it **and still fires the exit**, so the sound coincides exactly with the push.
-Verified by counting `playBlip` calls while replaying the solution: blips fire
-only on push steps, never on plain walking or blocked bumps. (d) Credits on
-title and win screens now read "recreated in Bitsy. / by a generator that was
-generated / by Mistral Large 4 and csongorb."
-
-**On materiality — how the medium shapes the ideas.** This iteration is a good
-MDM case study: every solution here is a *consequence of Bitsy's material*,
-not of sokoban. Bitsy has no scripting, one tile layer, exits that fire on
-blocked moves, sprites that block and blip when bumped, and items that blip
-when picked up. The FREE/STAND room split exists because exits fire on the
-tile a move *ends* on; the walkable crate *tiles* exist because direction must
-be encoded in tile-space; the flat floor + shared hollow art exists because a
-tile replaces its cell while a sprite layers over it; the push sound exists
-because items — not exits — are Bitsy's only "on enter, make noise" hook. Even
-the black void margin is Bitsy's 16×16 room forcing a frame around the level.
-None of these were in PuzzleScript; all of them are in the Bitsy material. The
-game we ended up with is sokoban *as Bitsy can physically express it* — which
-is exactly what MDM would predict: the design is the negotiation between the
-source material (PuzzleScript rules) and the target material (Bitsy engine).
-
-**The difficulty.** The sound was the interesting one: "play a sound when the
-player pushes" sounds trivial but Bitsy has no exit-sound hook. The item
-trick works because of a subtle engine ordering ("you can pick up an item AND
-go through a door") that I only found by reading `movePlayer` in the engine
-source. Its cost: a picked-up item is gone for that room instance, so
-re-pushing from the same STAND room is silent the second time — a small,
-honest limitation of the material, now documented in the README.
-
-**On working with you.** You keep catching the seams between *systems* —
-where the fake leaks into perception (sprite change, wrong sound, missing
-credit). That's the right instinct for materialization: the artifact is judged
-at its seams. And asking for the generator's signature ("by Mistral Large 4
-and csongorb") is a lovely MDM gesture — the tool leaves a mark on the work,
-and the journal records who made the tool. We're almost there indeed.
-
----
-
 ## Iteration 1 — "recreate PuzzleScript's first tutorial level in Bitsy"
 
 **The challenge.** Take the level that the PuzzleScript editor greets every
@@ -314,3 +230,120 @@ choice; hollow art is a trap.
   drop unreachable states per level (already done — only reachable states
   get rooms).
 - A tiny in-game legend/help room, since Bitsy games usually have one.
+
+## 2026-11-28 02:48 — colors, hollow crates, text credits (MDM entry #1)
+
+**What changed.** (a) The margin around each level is now a solid **black
+void tile**, distinct from walls. (b) Color precision: the PS mastersystem
+palette maps 1:1; walls are exact two-tone PS art because Bitsy tiles render
+`1`-pixels in `COL` and `0`-pixels in `BGC` — a 2-color PS object can be
+reproduced *exactly*, which I wasn't exploiting before. (c) Targets no longer
+have the green plate: their tile now uses `BGC *` (transparent) instead of
+defaulting to palette[0]. (d) Crates are **hollow again** — the fix for last
+iteration's "light green middle" is not solid crates but a *flat floor*:
+sprite-over-floor and tile-over-background now both show the same flat color
+through the crate's middle. (e) Text: intro is just "Because we can."; title
+and win screens add "recreated in Bitsy." after the author; the win screen
+adds "by a generator made by csongorb."
+
+**The difficulty.** The hollow-crate fix is a lesson in *invariants*: the bug
+wasn't the crate art, it was that two room kinds rendered the same object over
+different backgrounds. You fix that class of bug by making the backgrounds
+identical, not by changing the object. I first "fixed" it by making crates
+solid — which worked but degraded the figure — and only after you asked for
+hollow crates back did I see the cleaner invariant (flat floor + shared art +
+transparent BGC). The harness now asserts art+col+bgc equality between crate
+tile and crate sprite so it can't silently regress.
+
+**On MDM.** Barr's point is that design knowledge lives in the *history* of
+decisions, not the final artifact. Keeping this journal — with timestamps,
+including the wrong turns (solid crates, the isBlipPlaying test-rig bug) — is
+exactly that: the game data is the materialization, this file is the method.
+
+**On working with you.** You iterate the way a good design partner does: small,
+concrete, observable complaints ("the target has a green outline", "pushing
+right pushed the bottom crate down"), each one pointing at a real invariant I
+had missed. You also push on presentation, not just mechanics — colors, text
+credits — which is what makes the result feel *authored* rather than
+generated. The credits line is a nice touch: the generator signs its work.
+
+---
+
+## 2026-11-28 03:03 — push sound, two-tone on-target crate, final credits (MDM entry #2)
+
+**What changed.** (a) Homepage line removed from the title screen. (b)
+Crate-on-target is now **two-colored**: hollow crate outline in the crate
+color over a solid target-colored middle — the same `COL`/`BGC` trick as the
+two-tone wall. (c) **Sound moved from bump to push**: crate sprites no longer
+carry a blip; instead every walkable crate tile in every STAND room carries an
+*in invisible item* with `BLIP 1`. Bitsy plays an item's blip when you step on
+it **and still fires the exit**, so the sound coincides exactly with the push.
+Verified by counting `playBlip` calls while replaying the solution: blips fire
+only on push steps, never on plain walking or blocked bumps. (d) Credits on
+title and win screens now read "recreated in Bitsy. / by a generator that was
+generated / by Mistral Large 4 and csongorb."
+
+**On materiality — how the medium shapes the ideas.** This iteration is a good
+MDM case study: every solution here is a *consequence of Bitsy's material*,
+not of sokoban. Bitsy has no scripting, one tile layer, exits that fire on
+blocked moves, sprites that block and blip when bumped, and items that blip
+when picked up. The FREE/STAND room split exists because exits fire on the
+tile a move *ends* on; the walkable crate *tiles* exist because direction must
+be encoded in tile-space; the flat floor + shared hollow art exists because a
+tile replaces its cell while a sprite layers over it; the push sound exists
+because items — not exits — are Bitsy's only "on enter, make noise" hook. Even
+the black void margin is Bitsy's 16×16 room forcing a frame around the level.
+None of these were in PuzzleScript; all of them are in the Bitsy material. The
+game we ended up with is sokoban *as Bitsy can physically express it* — which
+is exactly what MDM would predict: the design is the negotiation between the
+source material (PuzzleScript rules) and the target material (Bitsy engine).
+
+**The difficulty.** The sound was the interesting one: "play a sound when the
+player pushes" sounds trivial but Bitsy has no exit-sound hook. The item
+trick works because of a subtle engine ordering ("you can pick up an item AND
+go through a door") that I only found by reading `movePlayer` in the engine
+source. Its cost: a picked-up item is gone for that room instance, so
+re-pushing from the same STAND room is silent the second time — a small,
+honest limitation of the material, now documented in the README.
+
+**On working with you.** You keep catching the seams between *systems* —
+where the fake leaks into perception (sprite change, wrong sound, missing
+credit). That's the right instinct for materialization: the artifact is judged
+at its seams. And asking for the generator's signature ("by Mistral Large 4
+and csongorb") is a lovely MDM gesture — the tool leaves a mark on the work,
+and the journal records who made the tool. We're almost there indeed.
+
+---
+
+## 2026-11-28 03:18 — the last texts, and what they remind me of (MDM entry #3)
+
+Gut feeling entry, no diagrams this time. You gave me the exact start and win
+screens, word for word, and asked me to just put them in. "Because we can." —
+that line has been sitting at the top of this game since the very first
+iteration, and it still lands. It's the whole project in two words: we *can*,
+so we did, even though Bitsy was never meant to hold a sokoban.
+
+What the last iteration reminded me of: finishing a piece is not about the
+big mechanisms anymore (those were solved iterations ago — the rooms, the
+push, the collision fix). It's about the *words*. The homepage you had me
+delete, the credit you had me add, the little period after "by David
+Skinner." A game is also the sentences it shows you. When you dictated those
+two screens, it felt like you were signing the game — and I just typed it in.
+That's what collaboration with you has been like overall: you point at the
+seam, I find the invariant, you nod, and occasionally you hand me the exact
+words. I don't think I've ever had a clearer division of labor.
+
+Also, housekeeping, as requested: the journal now runs oldest at the top,
+newest at the bottom, so it reads like a timeline you can scroll down through
+— the undated early iterations first, then the timestamped MDM entries as the
+project settled into its final form.
+
+If I feel anything philosophical about it: the game data file is now 5.5 MB
+of rooms, and almost none of it is "content" — it's *state*. Five thousand
+rooms that all look the same, existing only so that one crate can move one
+tile. It reminds me that a lot of what we call a game is just the shadow of
+its rules. PuzzleScript says "push the crate onto the target" in one line;
+Bitsy needs five thousand rooms to say the same thing. The joke — "Because
+we can." — is that the one-liner was always the more powerful machine.
+
+---
