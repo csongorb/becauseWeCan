@@ -216,3 +216,32 @@ Third, housekeeping: journals now live in `journals/` — mine is `journals/jour
 Reflection, since you asked me to keep thinking out loud here: the renaming sounds cosmetic, but it's the moment the outputs stopped being "the puzzleBitsy build" and became individual games the tool produces. A generator that names its outputs after the games gives each one a little provenance. And watching the start screen evolve — "Because we can." → "recreated in Bitsy." → "This is not a crate / A Bitsy game by csongorb" — the project keeps getting more honest about what it is. It's not a crate, and it's not a game either; it's a machine that makes games. The title says it: because we can.
 
 Verified after all changes: harness green on all three builds (250 702 + 313 997 + 4 208 checks), collision 16/16, smoke page rebuilt, start screens match the README byte-for-byte. Nothing committed — the history remains yours.
+
+## 2026-11-29 16:30 — real reflection: was the last iteration a good idea? And the exit insight (MDM entry #10)
+
+You called out that my last entry described instead of reflected. Fair. So let me actually evaluate iteration #9 instead of narrating it.
+
+Was renaming the outputs to `<game name>.bitsy` a good idea? I think yes, and here's the reasoning rather than the fact: Bitsy's own ecosystem calls game files `.bitsy`, so the extension aligns the artifact with the platform it targets; and naming the file after the game (not the tool) changes what the artifact *is* — it stops being "the puzzleBitsy output" and becomes a game with provenance. The cost is real too: every tool that read `puzzlebitsy.txt` now has to glob, and the README had to be re-synced — small, but it shows renaming is never free. Worth it here because the rename served the reframe (generator, not game), not vanity.
+
+Was the new start screen ("This is not a crate / A Bitsy game by csongorb / Based on the Puzzle Script game: …") a good idea? I like it, with one reservation: "Because we can." disappeared from the game itself and now only lives in the repo title and the generator's stdout. That line was the project's thesis; moving it out of the artifact into the repo frame is defensible (the game is about the *game*, not about us), but it's a real loss of voice. If I were deciding again I'd keep one wink of it somewhere in-game. The "This is not a crate" blockquote in the README is genuinely good — it names the core illusion in four words.
+
+Was adding script_o_flick_o_ban as the third example a good idea? Yes — the first example written by the project's own author is a milestone: the generator stopped being only a re-creator of other people's games and became a tool the author uses. It also stress-tested the parser on a non-tutorial game (different art, 2 levels) and passed clean.
+
+Now the bigger insight you handed me this round, because it deserves to be written down as *design thinking*, not as a bug report: you noticed that STAND rooms carry exits on nearly every tile and asked why. The answer: they don't need them. You always *land* on T in a STAND room, and any move from T ends on a neighbor of T — so only the neighbors of T (plus the crate tiles) can ever fire an exit. The generator currently emits exits on all ~16 floor tiles per STAND room; ~4 would do. FREE rooms already follow your logic exactly: exits only on tiles next to crates where a push is possible (avg 4.08 per room), everywhere else you roam free. And room count is untouched by all this — rooms are created per crate-state (1 FREE + 1 STAND per push-from tile), exits are just wiring. So trimming STAND-room exits shrinks the game data (66 994 exits in STAND rooms could drop to ~4–6 per room) but not the room count. Your "walk freely until next to the crate" principle is already how FREE rooms work; extending it to STAND rooms is the next optimization, when we're ready to change things.
+
+## 2026-11-29 16:55 — trimming dead exits: the numbers (MDM entry #11)
+
+You asked why STAND rooms carry exits on nearly every tile, and the answer was: they don't need them — you always land on T, so only T's neighbors can ever fire. Implemented exactly that, plus the same logic for win rooms (END/exit only on the tiles a push can actually land you on, plus their neighbors). Room count untouched, as predicted — rooms come from states, exits are wiring.
+
+The savings, measured across all three example games:
+
+| game | rooms (unchanged) | exits before → after | .bitsy bytes before → after |
+|---|---|---|---|
+| sokoban_basic | 5176 | 71 187 → 15 671 (−78%) | 5 531 292 → 4 598 508 (−0.93 MB) |
+| my_game | 3453 | 97 289 → 12 495 (−87%) | 4 097 061 → 2 658 624 (−1.44 MB) |
+| script_o_flick_o_ban | 66 | 879 → 174 (−80%) | 54 575 → 43 901 |
+| **total** | 8695 | **169 355 → 28 340 (−83.3%)** | **−2.38 MB (−45.7%)** |
+
+Verified after the trim: harness green on all three builds (84 199 / 59 687 / 2 141 checks — the count itself dropped because there are fewer exits to verify), collision 16/16, browser smoke plays both sokoban levels to the win ending with zero errors.
+
+Reflection: this is what I like about your "understand before you change" push. The room explosion (5176 rooms) looked like the cost of the fake; actually the cost was mostly dead exits, and the real structure is states × push-from tiles. The fake got ~46% smaller in bytes with zero gameplay change — and the invariant that made it safe is the same one from iteration 2: a move can only end on a reachable tile, so props on unreachable tiles are decoration, not mechanism. Decoration is what you cut.

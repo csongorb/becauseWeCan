@@ -77,3 +77,9 @@ Is it a perfect match?
 Bitsy has an iconic cat, even in its tutorial. But also: [The Matrix - Déjà Vu (YouTube)](https://www.youtube.com/watch?v=z_KmNZNT5xw).
 
 Is this too good? Or too simple?
+
+## 2026-11-29c: Deep Blue?
+
+Was I really needed to tell you how you could improve your algorithm? I get it, raw power seemed to be enough here, but isn't this also about: thinking?
+
+Is this still Garry Kasparov vs. Deep Blue?

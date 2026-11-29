@@ -577,11 +577,23 @@ def plan_level(lv, li, num_levels, counter):
             else:
                 base_tm[by][bx] = T_FLOOR
 
+    # landing tiles of each win state: the crate's old tile of every incoming
+    # push -- the only tiles the player can ever arrive on in a win room
+    win_landings = {}
+    for S in states:
+        if S in win_set:
+            land = set()
+            for S2 in states:
+                for (c, dname, p, ns) in transitions[S2]:
+                    if ns == S:
+                        land.add(B(c))
+            win_landings[S] = land
+
     rooms = {}
 
     def base_room(rid, kind, S, T):
         return {"id": rid, "kind": kind, "S": S, "T": T, "tm": [row[:] for row in base_tm],
-                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None,
+                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None, "landing": set(),
                 "crates": [B(c) for c in S]}
 
     for S in states:
@@ -589,6 +601,7 @@ def plan_level(lv, li, num_levels, counter):
         room = base_room(rid, "free", S, None)
         room["sprites"] = [B(c) for c in S]
         if S in win_set:
+            room["landing"] = win_landings[S]
             room["ending"] = (li == num_levels - 1)
             if li < num_levels - 1:
                 room["link"] = "NEXT"
@@ -615,18 +628,22 @@ def plan_level(lv, li, num_levels, counter):
                 cb = B(c)
                 if cb not in crate_tiles:
                     room["sprites"].append(cb)
-            for y in range(MAP_SIZE):
-                for x in range(MAP_SIZE):
-                    U = (x, y)
-                    if U == Tb or U in crate_tiles or U in room["sprites"]:
-                        continue
-                    if room["tm"][y][x] in (T_WALL, T_VOID):
-                        continue
-                    lu = (x - ox, y - oy)
-                    if lu in pushfrom[S]:
-                        room["exits"][U] = (room_of[("stand", S, lu)], U)
-                    else:
-                        room["exits"][U] = (room_of[("free", S)], U)
+            # Exits only on the neighbors of T: you always LAND on T in a STAND
+            # room, and any move from T ends on a neighbor of T, so only those
+            # tiles can ever fire an exit. (Tiles further away are unreachable.)
+            for (dx, dy) in DIRS.values():
+                U = (Tb[0] + dx, Tb[1] + dy)
+                if not (0 <= U[0] < MAP_SIZE and 0 <= U[1] < MAP_SIZE):
+                    continue
+                if U in crate_tiles or U in room["sprites"]:
+                    continue
+                if room["tm"][U[1]][U[0]] in (T_WALL, T_VOID):
+                    continue
+                lu = (U[0] - ox, U[1] - oy)
+                if lu in pushfrom[S]:
+                    room["exits"][U] = (room_of[("stand", S, lu)], U)
+                else:
+                    room["exits"][U] = (room_of[("free", S)], U)
             rooms[rid] = room
 
     return {
@@ -719,6 +736,24 @@ def win_screen_text(model):
     return "\n".join(lines)
 
 
+def win_prop_tiles(room):
+    """Tiles that need an END/exit in a win room: the landing tiles (where a
+    push can drop you) plus their non-wall neighbors (any move from a landing
+    tile ends there; blocked moves end on the landing tile itself)."""
+    tiles = set(room.get("landing") or set())
+    for (x, y) in list(tiles):
+        for dx, dy in DIRS.values():
+            U = (x + dx, y + dy)
+            if 0 <= U[0] < MAP_SIZE and 0 <= U[1] < MAP_SIZE and room["tm"][U[1]][U[0]] not in (T_WALL, T_VOID):
+                tiles.add(U)
+    if not tiles:  # fallback: win-at-start edge case -> whole floor
+        for y in range(MAP_SIZE):
+            for x in range(MAP_SIZE):
+                if room["tm"][y][x] not in (T_WALL, T_VOID):
+                    tiles.add((x, y))
+    return tiles
+
+
 def emit(model):
     parsed = [Level("Level %d" % (i + 1), g) for i, g in enumerate(model["levels"])]
     assets = build_assets(model)
@@ -735,10 +770,8 @@ def emit(model):
                 if room["link"] == "NEXT":
                     room["link"] = (nxt["start_room"], nxt["player_b"])
                     drid, dpos = room["link"]
-                    for y in range(MAP_SIZE):
-                        for x in range(MAP_SIZE):
-                            if room["tm"][y][x] not in (T_WALL, T_VOID):
-                                room["exits"][(x, y)] = (drid, dpos)
+                    for (x, y) in win_prop_tiles(room):
+                        room["exits"][(x, y)] = (drid, dpos)
 
     sprite_counter = [0]
 
@@ -777,10 +810,8 @@ def emit(model):
             crate_desc = ",".join("(%d,%d)" % c for c in sorted(S))
             props.append("NAME %s %s crates %s" % (lv.name, label, crate_desc))
             if room["ending"]:
-                for y in range(MAP_SIZE):
-                    for x in range(MAP_SIZE):
-                        if room["tm"][y][x] not in (T_WALL, T_VOID):
-                            props.append("END win %d,%d" % (x, y))
+                for (x, y) in sorted(win_prop_tiles(room)):
+                    props.append("END win %d,%d" % (x, y))
             else:
                 for (x, y), (drid, (dx, dy)) in room["exits"].items():
                     props.append("EXT %d,%d %s %d,%d" % (x, y, drid, dx, dy))

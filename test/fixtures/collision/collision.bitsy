@@ -73,19 +73,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(3,2)
 EXT 7,8 10 7,8
-EXT 6,6 0 6,6
-EXT 7,6 0 7,6
-EXT 8,6 5 8,6
-EXT 9,6 0 9,6
-EXT 6,7 0 6,7
-EXT 7,7 2 7,7
-EXT 9,7 6 9,7
-EXT 6,8 4 6,8
-EXT 8,8 3 8,8
-EXT 9,8 0 9,8
 EXT 6,9 0 6,9
 EXT 8,9 0 8,9
-EXT 9,9 0 9,9
 PAL 0
 
 ROOM 2
@@ -108,19 +97,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(3,2)
 EXT 7,8 12 7,8
 EXT 8,7 48 8,7
-EXT 6,6 0 6,6
 EXT 7,6 0 7,6
-EXT 8,6 5 8,6
-EXT 9,6 0 9,6
 EXT 6,7 0 6,7
-EXT 9,7 6 9,7
-EXT 6,8 4 6,8
-EXT 8,8 3 8,8
-EXT 9,8 0 9,8
-EXT 6,9 0 6,9
-EXT 7,9 1 7,9
-EXT 8,9 0 8,9
-EXT 9,9 0 9,9
 PAL 0
 
 ROOM 3
@@ -143,19 +121,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(3,2)
 EXT 7,8 19 7,8
 EXT 8,7 31 8,7
-EXT 6,6 0 6,6
-EXT 7,6 0 7,6
-EXT 8,6 5 8,6
-EXT 9,6 0 9,6
-EXT 6,7 0 6,7
-EXT 7,7 2 7,7
-EXT 9,7 6 9,7
-EXT 6,8 4 6,8
-EXT 9,8 0 9,8
-EXT 6,9 0 6,9
-EXT 7,9 1 7,9
 EXT 8,9 0 8,9
-EXT 9,9 0 9,9
+EXT 9,8 0 9,8
 PAL 0
 
 ROOM 4
@@ -177,19 +144,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(3,2)
 EXT 7,8 30 7,8
-EXT 6,6 0 6,6
-EXT 7,6 0 7,6
-EXT 8,6 5 8,6
-EXT 9,6 0 9,6
 EXT 6,7 0 6,7
-EXT 7,7 2 7,7
-EXT 9,7 6 9,7
-EXT 8,8 3 8,8
-EXT 9,8 0 9,8
 EXT 6,9 0 6,9
-EXT 7,9 1 7,9
-EXT 8,9 0 8,9
-EXT 9,9 0 9,9
 PAL 0
 
 ROOM 5
@@ -211,19 +167,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,3),(3,2)
 EXT 8,7 42 8,7
-EXT 6,6 0 6,6
 EXT 7,6 0 7,6
 EXT 9,6 0 9,6
-EXT 6,7 0 6,7
-EXT 7,7 2 7,7
-EXT 9,7 6 9,7
-EXT 6,8 4 6,8
-EXT 8,8 3 8,8
-EXT 9,8 0 9,8
-EXT 6,9 0 6,9
-EXT 7,9 1 7,9
-EXT 8,9 0 8,9
-EXT 9,9 0 9,9
 PAL 0
 
 ROOM 6
@@ -245,19 +190,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,3),(3,2)
 EXT 8,7 46 8,7
-EXT 6,6 0 6,6
-EXT 7,6 0 7,6
-EXT 8,6 5 8,6
 EXT 9,6 0 9,6
-EXT 6,7 0 6,7
-EXT 7,7 2 7,7
-EXT 6,8 4 6,8
-EXT 8,8 3 8,8
 EXT 9,8 0 9,8
-EXT 6,9 0 6,9
-EXT 7,9 1 7,9
-EXT 8,9 0 8,9
-EXT 9,9 0 9,9
 PAL 0
 
 ROOM 7
@@ -303,19 +237,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,2),(3,2)
 EXT 8,7 53 8,7
-EXT 6,6 7 6,6
-EXT 7,6 11 7,6
-EXT 8,6 9 8,6
-EXT 9,6 7 9,6
-EXT 6,7 7 6,7
-EXT 9,7 7 9,7
-EXT 6,8 7 6,8
+EXT 8,9 7 8,9
 EXT 7,8 10 7,8
 EXT 9,8 7 9,8
-EXT 6,9 7 6,9
-EXT 7,9 7 7,9
-EXT 8,9 7 8,9
-EXT 9,9 7 9,9
 PAL 0
 
 ROOM 9
@@ -337,19 +261,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,2),(3,2)
 EXT 8,7 57 8,7
-EXT 6,6 7 6,6
 EXT 7,6 11 7,6
 EXT 9,6 7 9,6
-EXT 6,7 7 6,7
-EXT 9,7 7 9,7
-EXT 6,8 7 6,8
-EXT 7,8 10 7,8
-EXT 8,8 8 8,8
-EXT 9,8 7 9,8
-EXT 6,9 7 6,9
-EXT 7,9 7 7,9
-EXT 8,9 7 8,9
-EXT 9,9 7 9,9
 PAL 0
 
 ROOM 10
@@ -371,19 +284,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(3,2)
 EXT 7,7 66 7,7
-EXT 6,6 7 6,6
-EXT 7,6 11 7,6
-EXT 8,6 9 8,6
-EXT 9,6 7 9,6
-EXT 6,7 7 6,7
-EXT 9,7 7 9,7
+EXT 7,9 7 7,9
 EXT 6,8 7 6,8
 EXT 8,8 8 8,8
-EXT 9,8 7 9,8
-EXT 6,9 7 6,9
-EXT 7,9 7 7,9
-EXT 8,9 7 8,9
-EXT 9,9 7 9,9
 PAL 0
 
 ROOM 11
@@ -407,17 +310,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(3,2)
 EXT 7,7 2 7,7
 EXT 6,6 7 6,6
 EXT 8,6 9 8,6
-EXT 9,6 7 9,6
-EXT 6,7 7 6,7
-EXT 9,7 7 9,7
-EXT 6,8 7 6,8
-EXT 7,8 10 7,8
-EXT 8,8 8 8,8
-EXT 9,8 7 9,8
-EXT 6,9 7 6,9
-EXT 7,9 7 7,9
-EXT 8,9 7 8,9
-EXT 9,9 7 9,9
 PAL 0
 
 ROOM 12
@@ -465,19 +357,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,4),(3,2)
 EXT 8,7 68 8,7
-EXT 6,6 12 6,6
-EXT 7,6 12 7,6
-EXT 8,6 14 8,6
-EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 7,7 16 7,7
-EXT 9,7 15 9,7
-EXT 6,8 12 6,8
+EXT 8,9 17 8,9
 EXT 7,8 12 7,8
 EXT 9,8 12 9,8
-EXT 6,9 18 6,9
-EXT 8,9 17 8,9
-EXT 9,9 12 9,9
 PAL 0
 
 ROOM 14
@@ -499,19 +381,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,4),(3,2)
 EXT 8,7 76 8,7
-EXT 6,6 12 6,6
 EXT 7,6 12 7,6
 EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 7,7 16 7,7
-EXT 9,7 15 9,7
-EXT 6,8 12 6,8
-EXT 7,8 12 7,8
-EXT 8,8 13 8,8
-EXT 9,8 12 9,8
-EXT 6,9 18 6,9
-EXT 8,9 17 8,9
-EXT 9,9 12 9,9
 PAL 0
 
 ROOM 15
@@ -533,19 +404,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,4),(3,2)
 EXT 8,7 84 8,7
-EXT 6,6 12 6,6
-EXT 7,6 12 7,6
-EXT 8,6 14 8,6
 EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 7,7 16 7,7
-EXT 6,8 12 6,8
-EXT 7,8 12 7,8
-EXT 8,8 13 8,8
 EXT 9,8 12 9,8
-EXT 6,9 18 6,9
-EXT 8,9 17 8,9
-EXT 9,9 12 9,9
 PAL 0
 
 ROOM 16
@@ -567,19 +427,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,4),(3,2)
 EXT 8,7 86 8,7
-EXT 6,6 12 6,6
 EXT 7,6 12 7,6
-EXT 8,6 14 8,6
-EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 9,7 15 9,7
-EXT 6,8 12 6,8
 EXT 7,8 12 7,8
-EXT 8,8 13 8,8
-EXT 9,8 12 9,8
-EXT 6,9 18 6,9
-EXT 8,9 17 8,9
-EXT 9,9 12 9,9
+EXT 6,7 12 6,7
 PAL 0
 
 ROOM 17
@@ -601,18 +451,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(3,2)
 EXT 7,9 87 7,9
-EXT 6,6 12 6,6
-EXT 7,6 12 7,6
-EXT 8,6 14 8,6
-EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 7,7 16 7,7
-EXT 9,7 15 9,7
-EXT 6,8 12 6,8
-EXT 7,8 12 7,8
 EXT 8,8 13 8,8
-EXT 9,8 12 9,8
-EXT 6,9 18 6,9
 EXT 9,9 12 9,9
 PAL 0
 
@@ -635,19 +474,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(3,2)
 EXT 7,9 98 7,9
-EXT 6,6 12 6,6
-EXT 7,6 12 7,6
-EXT 8,6 14 8,6
-EXT 9,6 12 9,6
-EXT 6,7 12 6,7
-EXT 7,7 16 7,7
-EXT 9,7 15 9,7
 EXT 6,8 12 6,8
-EXT 7,8 12 7,8
-EXT 8,8 13 8,8
-EXT 9,8 12 9,8
-EXT 8,9 17 8,9
-EXT 9,9 12 9,9
 PAL 0
 
 ROOM 19
@@ -695,19 +522,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,3),(3,2)
 EXT 8,7 99 8,7
-EXT 6,6 19 6,6
-EXT 7,6 19 7,6
-EXT 8,6 21 8,6
-EXT 9,6 19 9,6
-EXT 6,7 25 6,7
-EXT 7,7 23 7,7
-EXT 9,7 22 9,7
+EXT 8,9 19 8,9
 EXT 7,8 19 7,8
 EXT 9,8 19 9,8
-EXT 6,9 24 6,9
-EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
 PAL 0
 
 ROOM 21
@@ -729,19 +546,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,3),(3,2)
 EXT 8,7 106 8,7
-EXT 6,6 19 6,6
 EXT 7,6 19 7,6
 EXT 9,6 19 9,6
-EXT 6,7 25 6,7
-EXT 7,7 23 7,7
-EXT 9,7 22 9,7
-EXT 7,8 19 7,8
-EXT 8,8 20 8,8
-EXT 9,8 19 9,8
-EXT 6,9 24 6,9
-EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
 PAL 0
 
 ROOM 22
@@ -763,19 +569,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,3),(3,2)
 EXT 8,7 116 8,7
-EXT 6,6 19 6,6
-EXT 7,6 19 7,6
-EXT 8,6 21 8,6
 EXT 9,6 19 9,6
-EXT 6,7 25 6,7
-EXT 7,7 23 7,7
-EXT 7,8 19 7,8
-EXT 8,8 20 8,8
 EXT 9,8 19 9,8
-EXT 6,9 24 6,9
-EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
 PAL 0
 
 ROOM 23
@@ -797,19 +592,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,3),(3,2)
 EXT 8,7 117 8,7
-EXT 6,6 19 6,6
 EXT 7,6 19 7,6
-EXT 8,6 21 8,6
-EXT 9,6 19 9,6
-EXT 6,7 25 6,7
-EXT 9,7 22 9,7
 EXT 7,8 19 7,8
-EXT 8,8 20 8,8
-EXT 9,8 19 9,8
-EXT 6,9 24 6,9
-EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
+EXT 6,7 25 6,7
 PAL 0
 
 ROOM 24
@@ -831,19 +616,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(3,2)
 EXT 6,8 123 6,8
-EXT 6,6 19 6,6
-EXT 7,6 19 7,6
-EXT 8,6 21 8,6
-EXT 9,6 19 9,6
-EXT 6,7 25 6,7
-EXT 7,7 23 7,7
-EXT 9,7 22 9,7
-EXT 7,8 19 7,8
-EXT 8,8 20 8,8
-EXT 9,8 19 9,8
 EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
 PAL 0
 
 ROOM 25
@@ -866,18 +639,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(3,2)
 EXT 6,8 87 6,8
 EXT 6,6 19 6,6
-EXT 7,6 19 7,6
-EXT 8,6 21 8,6
-EXT 9,6 19 9,6
 EXT 7,7 23 7,7
-EXT 9,7 22 9,7
-EXT 7,8 19 7,8
-EXT 8,8 20 8,8
-EXT 9,8 19 9,8
-EXT 6,9 24 6,9
-EXT 7,9 19 7,9
-EXT 8,9 19 8,9
-EXT 9,9 19 9,9
 PAL 0
 
 ROOM 26
@@ -923,19 +685,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,2),(3,3)
 EXT 8,7 57 8,7
-EXT 6,6 26 6,6
-EXT 7,6 26 7,6
-EXT 8,6 26 8,6
 EXT 9,6 26 9,6
-EXT 6,7 26 6,7
-EXT 7,7 28 7,7
-EXT 6,8 26 6,8
-EXT 7,8 30 7,8
 EXT 9,8 29 9,8
-EXT 6,9 26 6,9
-EXT 7,9 26 7,9
-EXT 8,9 26 8,9
-EXT 9,9 26 9,9
 PAL 0
 
 ROOM 28
@@ -957,19 +708,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,2),(3,3)
 EXT 8,7 125 8,7
-EXT 6,6 26 6,6
 EXT 7,6 26 7,6
-EXT 8,6 26 8,6
-EXT 9,6 26 9,6
-EXT 6,7 26 6,7
-EXT 9,7 27 9,7
-EXT 6,8 26 6,8
 EXT 7,8 30 7,8
-EXT 9,8 29 9,8
-EXT 6,9 26 6,9
-EXT 7,9 26 7,9
-EXT 8,9 26 8,9
-EXT 9,9 26 9,9
+EXT 6,7 26 6,7
 PAL 0
 
 ROOM 29
@@ -991,18 +732,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (3,2),(3,3)
 EXT 8,8 3 8,8
-EXT 6,6 26 6,6
-EXT 7,6 26 7,6
-EXT 8,6 26 8,6
-EXT 9,6 26 9,6
-EXT 6,7 26 6,7
-EXT 7,7 28 7,7
 EXT 9,7 27 9,7
-EXT 6,8 26 6,8
-EXT 7,8 30 7,8
-EXT 6,9 26 6,9
-EXT 7,9 26 7,9
-EXT 8,9 26 8,9
 EXT 9,9 26 9,9
 PAL 0
 
@@ -1025,19 +755,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (3,2),(3,3)
 EXT 8,8 127 8,8
-EXT 6,6 26 6,6
-EXT 7,6 26 7,6
-EXT 8,6 26 8,6
-EXT 9,6 26 9,6
-EXT 6,7 26 6,7
 EXT 7,7 28 7,7
-EXT 9,7 27 9,7
-EXT 6,8 26 6,8
-EXT 9,8 29 9,8
-EXT 6,9 26 6,9
 EXT 7,9 26 7,9
-EXT 8,9 26 8,9
-EXT 9,9 26 9,9
+EXT 6,8 26 6,8
 PAL 0
 
 ROOM 31
@@ -1085,19 +805,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(3,1)
 EXT 7,8 52 7,8
-EXT 6,6 31 6,6
-EXT 7,6 37 7,6
-EXT 9,6 36 9,6
-EXT 6,7 31 6,7
-EXT 7,7 33 7,7
-EXT 8,7 31 8,7
-EXT 9,7 31 9,7
-EXT 6,8 35 6,8
-EXT 8,8 34 8,8
-EXT 9,8 31 9,8
 EXT 6,9 31 6,9
 EXT 8,9 31 8,9
-EXT 9,9 31 9,9
 PAL 0
 
 ROOM 33
@@ -1119,19 +828,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(3,1)
 EXT 7,8 68 7,8
-EXT 6,6 31 6,6
 EXT 7,6 37 7,6
-EXT 9,6 36 9,6
 EXT 6,7 31 6,7
 EXT 8,7 31 8,7
-EXT 9,7 31 9,7
-EXT 6,8 35 6,8
-EXT 8,8 34 8,8
-EXT 9,8 31 9,8
-EXT 6,9 31 6,9
-EXT 7,9 32 7,9
-EXT 8,9 31 8,9
-EXT 9,9 31 9,9
 PAL 0
 
 ROOM 34
@@ -1153,19 +852,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(3,1)
 EXT 7,8 99 7,8
-EXT 6,6 31 6,6
-EXT 7,6 37 7,6
-EXT 9,6 36 9,6
-EXT 6,7 31 6,7
-EXT 7,7 33 7,7
 EXT 8,7 31 8,7
-EXT 9,7 31 9,7
-EXT 6,8 35 6,8
-EXT 9,8 31 9,8
-EXT 6,9 31 6,9
-EXT 7,9 32 7,9
 EXT 8,9 31 8,9
-EXT 9,9 31 9,9
+EXT 9,8 31 9,8
 PAL 0
 
 ROOM 35
@@ -1187,19 +876,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(3,1)
 EXT 7,8 138 7,8
-EXT 6,6 31 6,6
-EXT 7,6 37 7,6
-EXT 9,6 36 9,6
 EXT 6,7 31 6,7
-EXT 7,7 33 7,7
-EXT 8,7 31 8,7
-EXT 9,7 31 9,7
-EXT 8,8 34 8,8
-EXT 9,8 31 9,8
 EXT 6,9 31 6,9
-EXT 7,9 32 7,9
-EXT 8,9 31 8,9
-EXT 9,9 31 9,9
 PAL 0
 
 ROOM 36
@@ -1221,19 +899,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (2,3),(3,1)
 EXT 8,6 144 8,6
-EXT 6,6 31 6,6
-EXT 7,6 37 7,6
-EXT 6,7 31 6,7
-EXT 7,7 33 7,7
-EXT 8,7 31 8,7
 EXT 9,7 31 9,7
-EXT 6,8 35 6,8
-EXT 8,8 34 8,8
-EXT 9,8 31 9,8
-EXT 6,9 31 6,9
-EXT 7,9 32 7,9
-EXT 8,9 31 8,9
-EXT 9,9 31 9,9
 PAL 0
 
 ROOM 37
@@ -1255,19 +921,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (2,3),(3,1)
 EXT 8,6 146 8,6
-EXT 6,6 31 6,6
-EXT 9,6 36 9,6
-EXT 6,7 31 6,7
 EXT 7,7 33 7,7
-EXT 8,7 31 8,7
-EXT 9,7 31 9,7
-EXT 6,8 35 6,8
-EXT 8,8 34 8,8
-EXT 9,8 31 9,8
-EXT 6,9 31 6,9
-EXT 7,9 32 7,9
-EXT 8,9 31 8,9
-EXT 9,9 31 9,9
+EXT 6,6 31 6,6
 PAL 0
 
 ROOM 38
@@ -1313,19 +968,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(3,3)
 EXT 7,8 59 7,8
-EXT 6,6 38 6,6
-EXT 7,6 38 7,6
-EXT 8,6 38 8,6
-EXT 9,6 38 9,6
-EXT 6,7 38 6,7
-EXT 7,7 40 7,7
-EXT 8,7 42 8,7
-EXT 9,7 38 9,7
-EXT 6,8 38 6,8
-EXT 9,8 38 9,8
 EXT 6,9 38 6,9
 EXT 8,9 41 8,9
-EXT 9,9 38 9,9
 PAL 0
 
 ROOM 40
@@ -1347,19 +991,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(3,3)
 EXT 7,8 78 7,8
-EXT 6,6 38 6,6
 EXT 7,6 38 7,6
-EXT 8,6 38 8,6
-EXT 9,6 38 9,6
 EXT 6,7 38 6,7
 EXT 8,7 42 8,7
-EXT 9,7 38 9,7
-EXT 6,8 38 6,8
-EXT 9,8 38 9,8
-EXT 6,9 38 6,9
-EXT 7,9 39 7,9
-EXT 8,9 41 8,9
-EXT 9,9 38 9,9
 PAL 0
 
 ROOM 41
@@ -1381,17 +1015,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,3),(3,3)
 EXT 8,8 3 8,8
-EXT 6,6 38 6,6
-EXT 7,6 38 7,6
-EXT 8,6 38 8,6
-EXT 9,6 38 9,6
-EXT 6,7 38 6,7
-EXT 7,7 40 7,7
-EXT 8,7 42 8,7
-EXT 9,7 38 9,7
-EXT 6,8 38 6,8
-EXT 9,8 38 9,8
-EXT 6,9 38 6,9
 EXT 7,9 39 7,9
 EXT 9,9 38 9,9
 PAL 0
@@ -1415,19 +1038,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,3),(3,3)
 EXT 8,8 154 8,8
-EXT 6,6 38 6,6
-EXT 7,6 38 7,6
 EXT 8,6 38 8,6
-EXT 9,6 38 9,6
-EXT 6,7 38 6,7
 EXT 7,7 40 7,7
 EXT 9,7 38 9,7
-EXT 6,8 38 6,8
-EXT 9,8 38 9,8
-EXT 6,9 38 6,9
-EXT 7,9 39 7,9
-EXT 8,9 41 8,9
-EXT 9,9 38 9,9
 PAL 0
 
 ROOM 43
@@ -1473,19 +1086,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,2),(2,3)
 EXT 7,8 114 7,8
-EXT 6,6 43 6,6
-EXT 7,6 43 7,6
-EXT 8,6 43 8,6
-EXT 9,6 43 9,6
-EXT 6,7 47 6,7
 EXT 8,7 46 8,7
-EXT 9,7 43 9,7
-EXT 6,8 45 6,8
-EXT 9,8 43 9,8
-EXT 6,9 43 6,9
-EXT 7,9 43 7,9
 EXT 8,9 43 8,9
-EXT 9,9 43 9,9
+EXT 9,8 43 9,8
 PAL 0
 
 ROOM 45
@@ -1507,19 +1110,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,2),(2,3)
 EXT 7,8 59 7,8
-EXT 6,6 43 6,6
-EXT 7,6 43 7,6
-EXT 8,6 43 8,6
-EXT 9,6 43 9,6
 EXT 6,7 47 6,7
-EXT 8,7 46 8,7
-EXT 9,7 43 9,7
-EXT 8,8 44 8,8
-EXT 9,8 43 9,8
 EXT 6,9 43 6,9
-EXT 7,9 43 7,9
-EXT 8,9 43 8,9
-EXT 9,9 43 9,9
 PAL 0
 
 ROOM 46
@@ -1541,19 +1133,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(2,3)
 EXT 7,7 159 7,7
-EXT 6,6 43 6,6
-EXT 7,6 43 7,6
 EXT 8,6 43 8,6
-EXT 9,6 43 9,6
-EXT 6,7 47 6,7
-EXT 9,7 43 9,7
-EXT 6,8 45 6,8
 EXT 8,8 44 8,8
-EXT 9,8 43 9,8
-EXT 6,9 43 6,9
-EXT 7,9 43 7,9
-EXT 8,9 43 8,9
-EXT 9,9 43 9,9
+EXT 9,7 43 9,7
 PAL 0
 
 ROOM 47
@@ -1576,18 +1158,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(2,3)
 EXT 7,7 2 7,7
 EXT 6,6 43 6,6
-EXT 7,6 43 7,6
-EXT 8,6 43 8,6
-EXT 9,6 43 9,6
-EXT 8,7 46 8,7
-EXT 9,7 43 9,7
 EXT 6,8 45 6,8
-EXT 8,8 44 8,8
-EXT 9,8 43 9,8
-EXT 6,9 43 6,9
-EXT 7,9 43 7,9
-EXT 8,9 43 8,9
-EXT 9,9 43 9,9
 PAL 0
 
 ROOM 48
@@ -1608,21 +1179,16 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (2,3),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
+END win 7,6
 END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
 END win 7,8
+END win 8,6
+END win 8,7
 END win 8,8
-END win 9,8
-END win 6,9
-END win 7,9
 END win 8,9
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -1670,19 +1236,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (2,2),(3,1)
 EXT 8,6 172 8,6
-EXT 6,6 49 6,6
-EXT 7,6 51 7,6
-EXT 6,7 54 6,7
-EXT 8,7 53 8,7
 EXT 9,7 49 9,7
-EXT 6,8 49 6,8
-EXT 7,8 52 7,8
-EXT 8,8 49 8,8
-EXT 9,8 49 9,8
-EXT 6,9 49 6,9
-EXT 7,9 49 7,9
-EXT 8,9 49 8,9
-EXT 9,9 49 9,9
 PAL 0
 
 ROOM 51
@@ -1706,18 +1260,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(3,1)
 EXT 8,6 176 8,6
 EXT 7,7 33 7,7
 EXT 6,6 49 6,6
-EXT 9,6 50 9,6
-EXT 6,7 54 6,7
-EXT 8,7 53 8,7
-EXT 9,7 49 9,7
-EXT 6,8 49 6,8
-EXT 7,8 52 7,8
-EXT 8,8 49 8,8
-EXT 9,8 49 9,8
-EXT 6,9 49 6,9
-EXT 7,9 49 7,9
-EXT 8,9 49 8,9
-EXT 9,9 49 9,9
 PAL 0
 
 ROOM 52
@@ -1739,19 +1281,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(3,1)
 EXT 7,7 181 7,7
-EXT 6,6 49 6,6
-EXT 7,6 51 7,6
-EXT 9,6 50 9,6
-EXT 6,7 54 6,7
-EXT 8,7 53 8,7
-EXT 9,7 49 9,7
+EXT 7,9 49 7,9
 EXT 6,8 49 6,8
 EXT 8,8 49 8,8
-EXT 9,8 49 9,8
-EXT 6,9 49 6,9
-EXT 7,9 49 7,9
-EXT 8,9 49 8,9
-EXT 9,9 49 9,9
 PAL 0
 
 ROOM 53
@@ -1773,19 +1305,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(3,1)
 EXT 7,7 182 7,7
-EXT 6,6 49 6,6
-EXT 7,6 51 7,6
-EXT 9,6 50 9,6
-EXT 6,7 54 6,7
-EXT 9,7 49 9,7
-EXT 6,8 49 6,8
-EXT 7,8 52 7,8
 EXT 8,8 49 8,8
-EXT 9,8 49 9,8
-EXT 6,9 49 6,9
-EXT 7,9 49 7,9
-EXT 8,9 49 8,9
-EXT 9,9 49 9,9
+EXT 9,7 49 9,7
 PAL 0
 
 ROOM 54
@@ -1808,18 +1329,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(3,1)
 EXT 7,7 191 7,7
 EXT 6,6 49 6,6
-EXT 7,6 51 7,6
-EXT 9,6 50 9,6
-EXT 8,7 53 8,7
-EXT 9,7 49 9,7
 EXT 6,8 49 6,8
-EXT 7,8 52 7,8
-EXT 8,8 49 8,8
-EXT 9,8 49 9,8
-EXT 6,9 49 6,9
-EXT 7,9 49 7,9
-EXT 8,9 49 8,9
-EXT 9,9 49 9,9
 PAL 0
 
 ROOM 55
@@ -1867,17 +1377,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,2),(3,3)
 EXT 8,8 8 8,8
-EXT 6,6 55 6,6
-EXT 7,6 60 7,6
-EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 6,7 61 6,7
-EXT 8,7 57 8,7
-EXT 9,7 55 9,7
-EXT 6,8 55 6,8
-EXT 7,8 59 7,8
-EXT 9,8 58 9,8
-EXT 6,9 55 6,9
 EXT 7,9 55 7,9
 EXT 9,9 55 9,9
 PAL 0
@@ -1902,19 +1401,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(3,3)
 EXT 8,8 192 8,8
 EXT 7,7 213 7,7
-EXT 6,6 55 6,6
-EXT 7,6 60 7,6
 EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 6,7 61 6,7
 EXT 9,7 55 9,7
-EXT 6,8 55 6,8
-EXT 7,8 59 7,8
-EXT 9,8 58 9,8
-EXT 6,9 55 6,9
-EXT 7,9 55 7,9
-EXT 8,9 56 8,9
-EXT 9,9 55 9,9
 PAL 0
 
 ROOM 58
@@ -1936,18 +1424,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (2,2),(3,3)
 EXT 8,8 44 8,8
-EXT 6,6 55 6,6
-EXT 7,6 60 7,6
-EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 6,7 61 6,7
-EXT 8,7 57 8,7
 EXT 9,7 55 9,7
-EXT 6,8 55 6,8
-EXT 7,8 59 7,8
-EXT 6,9 55 6,9
-EXT 7,9 55 7,9
-EXT 8,9 56 8,9
 EXT 9,9 55 9,9
 PAL 0
 
@@ -1971,19 +1448,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(3,3)
 EXT 8,8 199 8,8
 EXT 7,7 206 7,7
-EXT 6,6 55 6,6
-EXT 7,6 60 7,6
-EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 6,7 61 6,7
-EXT 8,7 57 8,7
-EXT 9,7 55 9,7
-EXT 6,8 55 6,8
-EXT 9,8 58 9,8
-EXT 6,9 55 6,9
 EXT 7,9 55 7,9
-EXT 8,9 56 8,9
-EXT 9,9 55 9,9
+EXT 6,8 55 6,8
 PAL 0
 
 ROOM 60
@@ -2007,17 +1473,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(3,3)
 EXT 7,7 40 7,7
 EXT 6,6 55 6,6
 EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 6,7 61 6,7
-EXT 8,7 57 8,7
-EXT 9,7 55 9,7
-EXT 6,8 55 6,8
-EXT 7,8 59 7,8
-EXT 9,8 58 9,8
-EXT 6,9 55 6,9
-EXT 7,9 55 7,9
-EXT 8,9 56 8,9
-EXT 9,9 55 9,9
 PAL 0
 
 ROOM 61
@@ -2040,18 +1495,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(3,3)
 EXT 7,7 28 7,7
 EXT 6,6 55 6,6
-EXT 7,6 60 7,6
-EXT 8,6 55 8,6
-EXT 9,6 55 9,6
-EXT 8,7 57 8,7
-EXT 9,7 55 9,7
 EXT 6,8 55 6,8
-EXT 7,8 59 7,8
-EXT 9,8 58 9,8
-EXT 6,9 55 6,9
-EXT 7,9 55 7,9
-EXT 8,9 56 8,9
-EXT 9,9 55 9,9
 PAL 0
 
 ROOM 62
@@ -2098,19 +1542,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,1),(3,2)
 EXT 8,7 181 8,7
-EXT 6,6 67 6,6
-EXT 8,6 64 8,6
-EXT 9,6 62 9,6
-EXT 6,7 62 6,7
-EXT 7,7 66 7,7
-EXT 9,7 65 9,7
-EXT 6,8 62 6,8
+EXT 8,9 62 8,9
 EXT 7,8 62 7,8
 EXT 9,8 62 9,8
-EXT 6,9 62 6,9
-EXT 7,9 62 7,9
-EXT 8,9 62 8,9
-EXT 9,9 62 9,9
 PAL 0
 
 ROOM 64
@@ -2133,19 +1567,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(3,2)
 EXT 8,7 208 8,7
 EXT 7,6 221 7,6
-EXT 6,6 67 6,6
 EXT 9,6 62 9,6
-EXT 6,7 62 6,7
-EXT 7,7 66 7,7
-EXT 9,7 65 9,7
-EXT 6,8 62 6,8
-EXT 7,8 62 7,8
-EXT 8,8 63 8,8
-EXT 9,8 62 9,8
-EXT 6,9 62 6,9
-EXT 7,9 62 7,9
-EXT 8,9 62 8,9
-EXT 9,9 62 9,9
 PAL 0
 
 ROOM 65
@@ -2167,19 +1589,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,1),(3,2)
 EXT 8,7 174 8,7
-EXT 6,6 67 6,6
-EXT 8,6 64 8,6
 EXT 9,6 62 9,6
-EXT 6,7 62 6,7
-EXT 7,7 66 7,7
-EXT 6,8 62 6,8
-EXT 7,8 62 7,8
-EXT 8,8 63 8,8
 EXT 9,8 62 9,8
-EXT 6,9 62 6,9
-EXT 7,9 62 7,9
-EXT 8,9 62 8,9
-EXT 9,9 62 9,9
 PAL 0
 
 ROOM 66
@@ -2201,19 +1612,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,1),(3,2)
 EXT 8,7 220 8,7
-EXT 6,6 67 6,6
-EXT 8,6 64 8,6
-EXT 9,6 62 9,6
-EXT 6,7 62 6,7
-EXT 9,7 65 9,7
-EXT 6,8 62 6,8
 EXT 7,8 62 7,8
-EXT 8,8 63 8,8
-EXT 9,8 62 9,8
-EXT 6,9 62 6,9
-EXT 7,9 62 7,9
-EXT 8,9 62 8,9
-EXT 9,9 62 9,9
+EXT 6,7 62 6,7
 PAL 0
 
 ROOM 67
@@ -2235,19 +1635,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(3,2)
 EXT 7,6 189 7,6
-EXT 8,6 64 8,6
-EXT 9,6 62 9,6
 EXT 6,7 62 6,7
-EXT 7,7 66 7,7
-EXT 9,7 65 9,7
-EXT 6,8 62 6,8
-EXT 7,8 62 7,8
-EXT 8,8 63 8,8
-EXT 9,8 62 9,8
-EXT 6,9 62 6,9
-EXT 7,9 62 7,9
-EXT 8,9 62 8,9
-EXT 9,9 62 9,9
 PAL 0
 
 ROOM 68
@@ -2293,19 +1681,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (2,4),(3,1)
 EXT 8,6 229 8,6
-EXT 6,6 68 6,6
-EXT 7,6 70 7,6
-EXT 6,7 68 6,7
-EXT 7,7 68 7,7
-EXT 8,7 68 8,7
 EXT 9,7 68 9,7
-EXT 6,8 68 6,8
-EXT 7,8 68 7,8
-EXT 8,8 68 8,8
-EXT 9,8 68 9,8
-EXT 6,9 72 6,9
-EXT 8,9 71 8,9
-EXT 9,9 68 9,9
 PAL 0
 
 ROOM 70
@@ -2327,19 +1703,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (2,4),(3,1)
 EXT 8,6 231 8,6
-EXT 6,6 68 6,6
-EXT 9,6 69 9,6
-EXT 6,7 68 6,7
 EXT 7,7 68 7,7
-EXT 8,7 68 8,7
-EXT 9,7 68 9,7
-EXT 6,8 68 6,8
-EXT 7,8 68 7,8
-EXT 8,8 68 8,8
-EXT 9,8 68 9,8
-EXT 6,9 72 6,9
-EXT 8,9 71 8,9
-EXT 9,9 68 9,9
+EXT 6,6 68 6,6
 PAL 0
 
 ROOM 71
@@ -2361,18 +1726,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(3,1)
 EXT 7,9 234 7,9
-EXT 6,6 68 6,6
-EXT 7,6 70 7,6
-EXT 9,6 69 9,6
-EXT 6,7 68 6,7
-EXT 7,7 68 7,7
-EXT 8,7 68 8,7
-EXT 9,7 68 9,7
-EXT 6,8 68 6,8
-EXT 7,8 68 7,8
 EXT 8,8 68 8,8
-EXT 9,8 68 9,8
-EXT 6,9 72 6,9
 EXT 9,9 68 9,9
 PAL 0
 
@@ -2395,19 +1749,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(3,1)
 EXT 7,9 241 7,9
-EXT 6,6 68 6,6
-EXT 7,6 70 7,6
-EXT 9,6 69 9,6
-EXT 6,7 68 6,7
-EXT 7,7 68 7,7
-EXT 8,7 68 8,7
-EXT 9,7 68 9,7
 EXT 6,8 68 6,8
-EXT 7,8 68 7,8
-EXT 8,8 68 8,8
-EXT 9,8 68 9,8
-EXT 8,9 71 8,9
-EXT 9,9 68 9,9
 PAL 0
 
 ROOM 73
@@ -2455,18 +1797,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(3,3)
 EXT 7,9 242 7,9
 EXT 8,8 13 8,8
-EXT 6,6 73 6,6
-EXT 7,6 73 7,6
-EXT 8,6 73 8,6
-EXT 9,6 73 9,6
-EXT 6,7 73 6,7
-EXT 7,7 73 7,7
-EXT 8,7 76 8,7
-EXT 9,7 73 9,7
-EXT 6,8 73 6,8
-EXT 7,8 78 7,8
-EXT 9,8 77 9,8
-EXT 6,9 75 6,9
 EXT 9,9 73 9,9
 PAL 0
 
@@ -2489,19 +1819,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(3,3)
 EXT 7,9 251 7,9
-EXT 6,6 73 6,6
-EXT 7,6 73 7,6
-EXT 8,6 73 8,6
-EXT 9,6 73 9,6
-EXT 6,7 73 6,7
-EXT 7,7 73 7,7
-EXT 8,7 76 8,7
-EXT 9,7 73 9,7
 EXT 6,8 73 6,8
-EXT 7,8 78 7,8
-EXT 9,8 77 9,8
-EXT 8,9 74 8,9
-EXT 9,9 73 9,9
 PAL 0
 
 ROOM 76
@@ -2523,19 +1841,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,4),(3,3)
 EXT 8,8 252 8,8
-EXT 6,6 73 6,6
-EXT 7,6 73 7,6
 EXT 8,6 73 8,6
-EXT 9,6 73 9,6
-EXT 6,7 73 6,7
 EXT 7,7 73 7,7
 EXT 9,7 73 9,7
-EXT 6,8 73 6,8
-EXT 7,8 78 7,8
-EXT 9,8 77 9,8
-EXT 6,9 75 6,9
-EXT 8,9 74 8,9
-EXT 9,9 73 9,9
 PAL 0
 
 ROOM 77
@@ -2557,18 +1865,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (2,4),(3,3)
 EXT 8,8 254 8,8
-EXT 6,6 73 6,6
-EXT 7,6 73 7,6
-EXT 8,6 73 8,6
-EXT 9,6 73 9,6
-EXT 6,7 73 6,7
-EXT 7,7 73 7,7
-EXT 8,7 76 8,7
 EXT 9,7 73 9,7
-EXT 6,8 73 6,8
-EXT 7,8 78 7,8
-EXT 6,9 75 6,9
-EXT 8,9 74 8,9
 EXT 9,9 73 9,9
 PAL 0
 
@@ -2591,19 +1888,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,4),(3,3)
 EXT 8,8 258 8,8
-EXT 6,6 73 6,6
-EXT 7,6 73 7,6
-EXT 8,6 73 8,6
-EXT 9,6 73 9,6
-EXT 6,7 73 6,7
 EXT 7,7 73 7,7
-EXT 8,7 76 8,7
-EXT 9,7 73 9,7
 EXT 6,8 73 6,8
-EXT 9,8 77 9,8
-EXT 6,9 75 6,9
-EXT 8,9 74 8,9
-EXT 9,9 73 9,9
 PAL 0
 
 ROOM 79
@@ -2651,18 +1937,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,2),(2,4)
 EXT 7,9 263 7,9
-EXT 6,6 79 6,6
-EXT 7,6 83 7,6
-EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 6,7 85 6,7
-EXT 8,7 84 8,7
-EXT 9,7 79 9,7
-EXT 6,8 79 6,8
-EXT 7,8 82 7,8
 EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 6,9 81 6,9
 EXT 9,9 79 9,9
 PAL 0
 
@@ -2685,19 +1960,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,2),(2,4)
 EXT 7,9 194 7,9
-EXT 6,6 79 6,6
-EXT 7,6 83 7,6
-EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 6,7 85 6,7
-EXT 8,7 84 8,7
-EXT 9,7 79 9,7
 EXT 6,8 79 6,8
-EXT 7,8 82 7,8
-EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 8,9 80 8,9
-EXT 9,9 79 9,9
 PAL 0
 
 ROOM 82
@@ -2719,19 +1982,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(2,4)
 EXT 7,7 226 7,7
-EXT 6,6 79 6,6
-EXT 7,6 83 7,6
-EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 6,7 85 6,7
-EXT 8,7 84 8,7
-EXT 9,7 79 9,7
 EXT 6,8 79 6,8
 EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 6,9 81 6,9
-EXT 8,9 80 8,9
-EXT 9,9 79 9,9
 PAL 0
 
 ROOM 83
@@ -2755,17 +2007,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(2,4)
 EXT 7,7 253 7,7
 EXT 6,6 79 6,6
 EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 6,7 85 6,7
-EXT 8,7 84 8,7
-EXT 9,7 79 9,7
-EXT 6,8 79 6,8
-EXT 7,8 82 7,8
-EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 6,9 81 6,9
-EXT 8,9 80 8,9
-EXT 9,9 79 9,9
 PAL 0
 
 ROOM 84
@@ -2787,19 +2028,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(2,4)
 EXT 7,7 268 7,7
-EXT 6,6 79 6,6
-EXT 7,6 83 7,6
 EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 6,7 85 6,7
-EXT 9,7 79 9,7
-EXT 6,8 79 6,8
-EXT 7,8 82 7,8
 EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 6,9 81 6,9
-EXT 8,9 80 8,9
-EXT 9,9 79 9,9
+EXT 9,7 79 9,7
 PAL 0
 
 ROOM 85
@@ -2822,18 +2053,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(2,4)
 EXT 7,7 16 7,7
 EXT 6,6 79 6,6
-EXT 7,6 83 7,6
-EXT 8,6 79 8,6
-EXT 9,6 79 9,6
-EXT 8,7 84 8,7
-EXT 9,7 79 9,7
 EXT 6,8 79 6,8
-EXT 7,8 82 7,8
-EXT 8,8 79 8,8
-EXT 9,8 79 9,8
-EXT 6,9 81 6,9
-EXT 8,9 80 8,9
-EXT 9,9 79 9,9
 PAL 0
 
 ROOM 86
@@ -2854,21 +2074,16 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (2,4),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
+END win 7,7
 END win 7,8
-END win 8,8
-END win 9,8
-END win 6,9
 END win 7,9
+END win 8,6
+END win 8,7
+END win 8,8
 END win 8,9
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -2915,19 +2130,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,4),(3,2)
 EXT 8,7 234 8,7
-EXT 6,6 87 6,6
-EXT 7,6 87 7,6
-EXT 8,6 89 8,6
-EXT 9,6 87 9,6
-EXT 6,7 87 6,7
-EXT 7,7 91 7,7
-EXT 9,7 90 9,7
-EXT 6,8 87 6,8
+EXT 8,9 87 8,9
 EXT 7,8 87 7,8
 EXT 9,8 87 9,8
-EXT 7,9 87 7,9
-EXT 8,9 87 8,9
-EXT 9,9 87 9,9
 PAL 0
 
 ROOM 89
@@ -2949,19 +2154,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,4),(3,2)
 EXT 8,7 244 8,7
-EXT 6,6 87 6,6
 EXT 7,6 87 7,6
 EXT 9,6 87 9,6
-EXT 6,7 87 6,7
-EXT 7,7 91 7,7
-EXT 9,7 90 9,7
-EXT 6,8 87 6,8
-EXT 7,8 87 7,8
-EXT 8,8 88 8,8
-EXT 9,8 87 9,8
-EXT 7,9 87 7,9
-EXT 8,9 87 8,9
-EXT 9,9 87 9,9
 PAL 0
 
 ROOM 90
@@ -2983,19 +2177,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,4),(3,2)
 EXT 8,7 266 8,7
-EXT 6,6 87 6,6
-EXT 7,6 87 7,6
-EXT 8,6 89 8,6
 EXT 9,6 87 9,6
-EXT 6,7 87 6,7
-EXT 7,7 91 7,7
-EXT 6,8 87 6,8
-EXT 7,8 87 7,8
-EXT 8,8 88 8,8
 EXT 9,8 87 9,8
-EXT 7,9 87 7,9
-EXT 8,9 87 8,9
-EXT 9,9 87 9,9
 PAL 0
 
 ROOM 91
@@ -3017,19 +2200,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,4),(3,2)
 EXT 8,7 273 8,7
-EXT 6,6 87 6,6
 EXT 7,6 87 7,6
-EXT 8,6 89 8,6
-EXT 9,6 87 9,6
-EXT 6,7 87 6,7
-EXT 9,7 90 9,7
-EXT 6,8 87 6,8
 EXT 7,8 87 7,8
-EXT 8,8 88 8,8
-EXT 9,8 87 9,8
-EXT 7,9 87 7,9
-EXT 8,9 87 8,9
-EXT 9,9 87 9,9
+EXT 6,7 87 6,7
 PAL 0
 
 ROOM 92
@@ -3077,19 +2250,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (3,2),(3,4)
 EXT 8,7 237 8,7
-EXT 6,6 92 6,6
-EXT 7,6 92 7,6
-EXT 8,6 94 8,6
-EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 7,7 96 7,7
-EXT 9,7 95 9,7
-EXT 6,8 92 6,8
 EXT 7,8 92 7,8
 EXT 9,8 92 9,8
-EXT 6,9 92 6,9
-EXT 7,9 98 7,9
-EXT 9,9 97 9,9
 PAL 0
 
 ROOM 94
@@ -3111,19 +2273,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (3,2),(3,4)
 EXT 8,7 247 8,7
-EXT 6,6 92 6,6
 EXT 7,6 92 7,6
 EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 7,7 96 7,7
-EXT 9,7 95 9,7
-EXT 6,8 92 6,8
-EXT 7,8 92 7,8
-EXT 8,8 93 8,8
-EXT 9,8 92 9,8
-EXT 6,9 92 6,9
-EXT 7,9 98 7,9
-EXT 9,9 97 9,9
 PAL 0
 
 ROOM 95
@@ -3145,19 +2296,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,2),(3,4)
 EXT 8,7 197 8,7
-EXT 6,6 92 6,6
-EXT 7,6 92 7,6
-EXT 8,6 94 8,6
 EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 7,7 96 7,7
-EXT 6,8 92 6,8
-EXT 7,8 92 7,8
-EXT 8,8 93 8,8
 EXT 9,8 92 9,8
-EXT 6,9 92 6,9
-EXT 7,9 98 7,9
-EXT 9,9 97 9,9
 PAL 0
 
 ROOM 96
@@ -3179,19 +2319,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,2),(3,4)
 EXT 8,7 274 8,7
-EXT 6,6 92 6,6
 EXT 7,6 92 7,6
-EXT 8,6 94 8,6
-EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 9,7 95 9,7
-EXT 6,8 92 6,8
 EXT 7,8 92 7,8
-EXT 8,8 93 8,8
-EXT 9,8 92 9,8
-EXT 6,9 92 6,9
-EXT 7,9 98 7,9
-EXT 9,9 97 9,9
+EXT 6,7 92 6,7
 PAL 0
 
 ROOM 97
@@ -3213,19 +2343,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,2),(3,4)
 EXT 8,9 17 8,9
-EXT 6,6 92 6,6
-EXT 7,6 92 7,6
-EXT 8,6 94 8,6
-EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 7,7 96 7,7
-EXT 9,7 95 9,7
-EXT 6,8 92 6,8
-EXT 7,8 92 7,8
-EXT 8,8 93 8,8
 EXT 9,8 92 9,8
-EXT 6,9 92 6,9
-EXT 7,9 98 7,9
 PAL 0
 
 ROOM 98
@@ -3247,19 +2365,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (3,2),(3,4)
 EXT 8,9 275 8,9
-EXT 6,6 92 6,6
-EXT 7,6 92 7,6
-EXT 8,6 94 8,6
-EXT 9,6 92 9,6
-EXT 6,7 92 6,7
-EXT 7,7 96 7,7
-EXT 9,7 95 9,7
-EXT 6,8 92 6,8
 EXT 7,8 92 7,8
-EXT 8,8 93 8,8
-EXT 9,8 92 9,8
 EXT 6,9 92 6,9
-EXT 9,9 97 9,9
 PAL 0
 
 ROOM 99
@@ -3305,19 +2412,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (1,3),(3,1)
 EXT 8,6 283 8,6
-EXT 6,6 99 6,6
-EXT 7,6 101 7,6
-EXT 6,7 103 6,7
-EXT 7,7 99 7,7
-EXT 8,7 99 8,7
 EXT 9,7 99 9,7
-EXT 7,8 99 7,8
-EXT 8,8 99 8,8
-EXT 9,8 99 9,8
-EXT 6,9 102 6,9
-EXT 7,9 99 7,9
-EXT 8,9 99 8,9
-EXT 9,9 99 9,9
 PAL 0
 
 ROOM 101
@@ -3339,19 +2434,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (1,3),(3,1)
 EXT 8,6 285 8,6
-EXT 6,6 99 6,6
-EXT 9,6 100 9,6
-EXT 6,7 103 6,7
 EXT 7,7 99 7,7
-EXT 8,7 99 8,7
-EXT 9,7 99 9,7
-EXT 7,8 99 7,8
-EXT 8,8 99 8,8
-EXT 9,8 99 9,8
-EXT 6,9 102 6,9
-EXT 7,9 99 7,9
-EXT 8,9 99 8,9
-EXT 9,9 99 9,9
+EXT 6,6 99 6,6
 PAL 0
 
 ROOM 102
@@ -3373,19 +2457,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(3,1)
 EXT 6,8 185 6,8
-EXT 6,6 99 6,6
-EXT 7,6 101 7,6
-EXT 9,6 100 9,6
-EXT 6,7 103 6,7
-EXT 7,7 99 7,7
-EXT 8,7 99 8,7
-EXT 9,7 99 9,7
-EXT 7,8 99 7,8
-EXT 8,8 99 8,8
-EXT 9,8 99 9,8
 EXT 7,9 99 7,9
-EXT 8,9 99 8,9
-EXT 9,9 99 9,9
 PAL 0
 
 ROOM 103
@@ -3408,18 +2480,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(3,1)
 EXT 6,8 234 6,8
 EXT 6,6 99 6,6
-EXT 7,6 101 7,6
-EXT 9,6 100 9,6
 EXT 7,7 99 7,7
-EXT 8,7 99 8,7
-EXT 9,7 99 9,7
-EXT 7,8 99 7,8
-EXT 8,8 99 8,8
-EXT 9,8 99 9,8
-EXT 6,9 102 6,9
-EXT 7,9 99 7,9
-EXT 8,9 99 8,9
-EXT 9,9 99 9,9
 PAL 0
 
 ROOM 104
@@ -3467,17 +2528,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,3),(3,3)
 EXT 8,8 20 8,8
-EXT 6,6 104 6,6
-EXT 7,6 104 7,6
-EXT 8,6 104 8,6
-EXT 9,6 104 9,6
-EXT 6,7 110 6,7
-EXT 7,7 104 7,7
-EXT 8,7 106 8,7
-EXT 9,7 104 9,7
-EXT 7,8 108 7,8
-EXT 9,8 107 9,8
-EXT 6,9 109 6,9
 EXT 7,9 104 7,9
 EXT 9,9 104 9,9
 PAL 0
@@ -3501,19 +2551,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,3),(3,3)
 EXT 8,8 288 8,8
-EXT 6,6 104 6,6
-EXT 7,6 104 7,6
 EXT 8,6 104 8,6
-EXT 9,6 104 9,6
-EXT 6,7 110 6,7
 EXT 7,7 104 7,7
 EXT 9,7 104 9,7
-EXT 7,8 108 7,8
-EXT 9,8 107 9,8
-EXT 6,9 109 6,9
-EXT 7,9 104 7,9
-EXT 8,9 105 8,9
-EXT 9,9 104 9,9
 PAL 0
 
 ROOM 107
@@ -3535,18 +2575,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (1,3),(3,3)
 EXT 8,8 293 8,8
-EXT 6,6 104 6,6
-EXT 7,6 104 7,6
-EXT 8,6 104 8,6
-EXT 9,6 104 9,6
-EXT 6,7 110 6,7
-EXT 7,7 104 7,7
-EXT 8,7 106 8,7
 EXT 9,7 104 9,7
-EXT 7,8 108 7,8
-EXT 6,9 109 6,9
-EXT 7,9 104 7,9
-EXT 8,9 105 8,9
 EXT 9,9 104 9,9
 PAL 0
 
@@ -3569,19 +2598,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,3),(3,3)
 EXT 8,8 298 8,8
-EXT 6,6 104 6,6
-EXT 7,6 104 7,6
-EXT 8,6 104 8,6
-EXT 9,6 104 9,6
-EXT 6,7 110 6,7
 EXT 7,7 104 7,7
-EXT 8,7 106 8,7
-EXT 9,7 104 9,7
-EXT 9,8 107 9,8
-EXT 6,9 109 6,9
 EXT 7,9 104 7,9
-EXT 8,9 105 8,9
-EXT 9,9 104 9,9
 PAL 0
 
 ROOM 109
@@ -3603,19 +2621,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(3,3)
 EXT 6,8 214 6,8
-EXT 6,6 104 6,6
-EXT 7,6 104 7,6
-EXT 8,6 104 8,6
-EXT 9,6 104 9,6
-EXT 6,7 110 6,7
-EXT 7,7 104 7,7
-EXT 8,7 106 8,7
-EXT 9,7 104 9,7
-EXT 7,8 108 7,8
-EXT 9,8 107 9,8
 EXT 7,9 104 7,9
-EXT 8,9 105 8,9
-EXT 9,9 104 9,9
 PAL 0
 
 ROOM 110
@@ -3638,18 +2644,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(3,3)
 EXT 6,8 242 6,8
 EXT 6,6 104 6,6
-EXT 7,6 104 7,6
-EXT 8,6 104 8,6
-EXT 9,6 104 9,6
 EXT 7,7 104 7,7
-EXT 8,7 106 8,7
-EXT 9,7 104 9,7
-EXT 7,8 108 7,8
-EXT 9,8 107 9,8
-EXT 6,9 109 6,9
-EXT 7,9 104 7,9
-EXT 8,9 105 8,9
-EXT 9,9 104 9,9
 PAL 0
 
 ROOM 111
@@ -3696,19 +2691,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(2,2)
 EXT 6,8 304 6,8
-EXT 6,6 111 6,6
-EXT 7,6 115 7,6
-EXT 8,6 111 8,6
-EXT 9,6 111 9,6
-EXT 6,7 113 6,7
-EXT 8,7 116 8,7
-EXT 9,7 111 9,7
-EXT 7,8 114 7,8
-EXT 8,8 111 8,8
-EXT 9,8 111 9,8
 EXT 7,9 111 7,9
-EXT 8,9 111 8,9
-EXT 9,9 111 9,9
 PAL 0
 
 ROOM 113
@@ -3732,18 +2715,6 @@ NAME Level 1 stand at (1,2) crates (1,3),(2,2)
 EXT 6,8 263 6,8
 EXT 7,7 23 7,7
 EXT 6,6 111 6,6
-EXT 7,6 115 7,6
-EXT 8,6 111 8,6
-EXT 9,6 111 9,6
-EXT 8,7 116 8,7
-EXT 9,7 111 9,7
-EXT 7,8 114 7,8
-EXT 8,8 111 8,8
-EXT 9,8 111 9,8
-EXT 6,9 112 6,9
-EXT 7,9 111 7,9
-EXT 8,9 111 8,9
-EXT 9,9 111 9,9
 PAL 0
 
 ROOM 114
@@ -3765,19 +2736,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,3),(2,2)
 EXT 7,7 280 7,7
-EXT 6,6 111 6,6
-EXT 7,6 115 7,6
-EXT 8,6 111 8,6
-EXT 9,6 111 9,6
-EXT 6,7 113 6,7
-EXT 8,7 116 8,7
-EXT 9,7 111 9,7
-EXT 8,8 111 8,8
-EXT 9,8 111 9,8
-EXT 6,9 112 6,9
 EXT 7,9 111 7,9
-EXT 8,9 111 8,9
-EXT 9,9 111 9,9
+EXT 8,8 111 8,8
 PAL 0
 
 ROOM 115
@@ -3801,17 +2761,6 @@ NAME Level 1 stand at (2,1) crates (1,3),(2,2)
 EXT 7,7 295 7,7
 EXT 6,6 111 6,6
 EXT 8,6 111 8,6
-EXT 9,6 111 9,6
-EXT 6,7 113 6,7
-EXT 8,7 116 8,7
-EXT 9,7 111 9,7
-EXT 7,8 114 7,8
-EXT 8,8 111 8,8
-EXT 9,8 111 9,8
-EXT 6,9 112 6,9
-EXT 7,9 111 7,9
-EXT 8,9 111 8,9
-EXT 9,9 111 9,9
 PAL 0
 
 ROOM 116
@@ -3833,19 +2782,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,3),(2,2)
 EXT 7,7 308 7,7
-EXT 6,6 111 6,6
-EXT 7,6 115 7,6
 EXT 8,6 111 8,6
-EXT 9,6 111 9,6
-EXT 6,7 113 6,7
-EXT 9,7 111 9,7
-EXT 7,8 114 7,8
 EXT 8,8 111 8,8
-EXT 9,8 111 9,8
-EXT 6,9 112 6,9
-EXT 7,9 111 7,9
-EXT 8,9 111 8,9
-EXT 9,9 111 9,9
+EXT 9,7 111 9,7
 PAL 0
 
 ROOM 117
@@ -3867,20 +2806,16 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (1,3),(4,2)
 END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
+END win 7,7
 END win 7,8
-END win 8,8
-END win 9,8
-END win 6,9
 END win 7,9
-END win 8,9
+END win 8,6
+END win 8,7
+END win 8,8
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -3929,19 +2864,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,2),(3,2)
 EXT 8,7 182 8,7
-EXT 6,6 124 6,6
-EXT 7,6 118 7,6
-EXT 8,6 120 8,6
-EXT 9,6 118 9,6
-EXT 7,7 122 7,7
-EXT 9,7 121 9,7
-EXT 6,8 123 6,8
+EXT 8,9 118 8,9
 EXT 7,8 118 7,8
 EXT 9,8 118 9,8
-EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
 PAL 0
 
 ROOM 120
@@ -3963,19 +2888,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,2),(3,2)
 EXT 8,7 217 8,7
-EXT 6,6 124 6,6
 EXT 7,6 118 7,6
 EXT 9,6 118 9,6
-EXT 7,7 122 7,7
-EXT 9,7 121 9,7
-EXT 6,8 123 6,8
-EXT 7,8 118 7,8
-EXT 8,8 119 8,8
-EXT 9,8 118 9,8
-EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
 PAL 0
 
 ROOM 121
@@ -3997,19 +2911,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,2),(3,2)
 EXT 8,7 303 8,7
-EXT 6,6 124 6,6
-EXT 7,6 118 7,6
-EXT 8,6 120 8,6
 EXT 9,6 118 9,6
-EXT 7,7 122 7,7
-EXT 6,8 123 6,8
-EXT 7,8 118 7,8
-EXT 8,8 119 8,8
 EXT 9,8 118 9,8
-EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
 PAL 0
 
 ROOM 122
@@ -4031,19 +2934,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,2),(3,2)
 EXT 8,7 309 8,7
-EXT 6,6 124 6,6
 EXT 7,6 118 7,6
-EXT 8,6 120 8,6
-EXT 9,6 118 9,6
-EXT 9,7 121 9,7
-EXT 6,8 123 6,8
 EXT 7,8 118 7,8
-EXT 8,8 119 8,8
-EXT 9,8 118 9,8
-EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
 PAL 0
 
 ROOM 123
@@ -4065,19 +2957,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(3,2)
 EXT 6,7 221 6,7
-EXT 6,6 124 6,6
-EXT 7,6 118 7,6
-EXT 8,6 120 8,6
-EXT 9,6 118 9,6
-EXT 7,7 122 7,7
-EXT 9,7 121 9,7
-EXT 7,8 118 7,8
-EXT 8,8 119 8,8
-EXT 9,8 118 9,8
 EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
+EXT 7,8 118 7,8
 PAL 0
 
 ROOM 124
@@ -4100,18 +2981,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(3,2)
 EXT 6,7 25 6,7
 EXT 7,6 118 7,6
-EXT 8,6 120 8,6
-EXT 9,6 118 9,6
-EXT 7,7 122 7,7
-EXT 9,7 121 9,7
-EXT 6,8 123 6,8
-EXT 7,8 118 7,8
-EXT 8,8 119 8,8
-EXT 9,8 118 9,8
-EXT 6,9 118 6,9
-EXT 7,9 118 7,9
-EXT 8,9 118 8,9
-EXT 9,9 118 9,9
 PAL 0
 
 ROOM 125
@@ -4132,21 +3001,15 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (3,3),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
+END win 7,7
 END win 7,8
-END win 8,8
-END win 9,8
-END win 6,9
 END win 7,9
-END win 8,9
+END win 8,6
+END win 8,7
+END win 8,8
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -4194,19 +3057,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (3,2),(4,3)
 EXT 8,7 322 8,7
-EXT 6,6 126 6,6
-EXT 7,6 126 7,6
-EXT 8,6 128 8,6
-EXT 9,6 126 9,6
-EXT 6,7 126 6,7
-EXT 7,7 130 7,7
-EXT 9,7 129 9,7
-EXT 6,8 126 6,8
-EXT 7,8 126 7,8
-EXT 6,9 126 6,9
-EXT 7,9 126 7,9
 EXT 8,9 126 8,9
-EXT 9,9 131 9,9
+EXT 7,8 126 7,8
 PAL 0
 
 ROOM 128
@@ -4228,19 +3080,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (3,2),(4,3)
 EXT 8,7 319 8,7
-EXT 6,6 126 6,6
 EXT 7,6 126 7,6
 EXT 9,6 126 9,6
-EXT 6,7 126 6,7
-EXT 7,7 130 7,7
-EXT 9,7 129 9,7
-EXT 6,8 126 6,8
-EXT 7,8 126 7,8
-EXT 8,8 127 8,8
-EXT 6,9 126 6,9
-EXT 7,9 126 7,9
-EXT 8,9 126 8,9
-EXT 9,9 131 9,9
 PAL 0
 
 ROOM 129
@@ -4263,19 +3104,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,2),(4,3)
 EXT 8,7 204 8,7
 EXT 9,8 275 9,8
-EXT 6,6 126 6,6
-EXT 7,6 126 7,6
-EXT 8,6 128 8,6
 EXT 9,6 126 9,6
-EXT 6,7 126 6,7
-EXT 7,7 130 7,7
-EXT 6,8 126 6,8
-EXT 7,8 126 7,8
-EXT 8,8 127 8,8
-EXT 6,9 126 6,9
-EXT 7,9 126 7,9
-EXT 8,9 126 8,9
-EXT 9,9 131 9,9
 PAL 0
 
 ROOM 130
@@ -4297,19 +3126,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,2),(4,3)
 EXT 8,7 311 8,7
-EXT 6,6 126 6,6
 EXT 7,6 126 7,6
-EXT 8,6 128 8,6
-EXT 9,6 126 9,6
-EXT 6,7 126 6,7
-EXT 9,7 129 9,7
-EXT 6,8 126 6,8
 EXT 7,8 126 7,8
-EXT 8,8 127 8,8
-EXT 6,9 126 6,9
-EXT 7,9 126 7,9
-EXT 8,9 126 8,9
-EXT 9,9 131 9,9
+EXT 6,7 126 6,7
 PAL 0
 
 ROOM 131
@@ -4331,18 +3150,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,2),(4,3)
 EXT 9,8 310 9,8
-EXT 6,6 126 6,6
-EXT 7,6 126 7,6
-EXT 8,6 128 8,6
-EXT 9,6 126 9,6
-EXT 6,7 126 6,7
-EXT 7,7 130 7,7
-EXT 9,7 129 9,7
-EXT 6,8 126 6,8
-EXT 7,8 126 7,8
-EXT 8,8 127 8,8
-EXT 6,9 126 6,9
-EXT 7,9 126 7,9
 EXT 8,9 126 8,9
 PAL 0
 
@@ -4391,19 +3198,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (3,1),(3,3)
 EXT 8,6 211 8,6
-EXT 6,6 132 6,6
-EXT 7,6 134 7,6
-EXT 6,7 132 6,7
-EXT 7,7 132 7,7
-EXT 8,7 136 8,7
 EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 7,8 138 7,8
-EXT 9,8 137 9,8
-EXT 6,9 132 6,9
-EXT 7,9 132 7,9
-EXT 8,9 135 8,9
-EXT 9,9 132 9,9
 PAL 0
 
 ROOM 134
@@ -4425,19 +3220,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (3,1),(3,3)
 EXT 8,6 312 8,6
-EXT 6,6 132 6,6
-EXT 9,6 133 9,6
-EXT 6,7 132 6,7
 EXT 7,7 132 7,7
-EXT 8,7 136 8,7
-EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 7,8 138 7,8
-EXT 9,8 137 9,8
-EXT 6,9 132 6,9
-EXT 7,9 132 7,9
-EXT 8,9 135 8,9
-EXT 9,9 132 9,9
+EXT 6,6 132 6,6
 PAL 0
 
 ROOM 135
@@ -4459,17 +3243,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (3,1),(3,3)
 EXT 8,8 187 8,8
-EXT 6,6 132 6,6
-EXT 7,6 134 7,6
-EXT 9,6 133 9,6
-EXT 6,7 132 6,7
-EXT 7,7 132 7,7
-EXT 8,7 136 8,7
-EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 7,8 138 7,8
-EXT 9,8 137 9,8
-EXT 6,9 132 6,9
 EXT 7,9 132 7,9
 EXT 9,9 132 9,9
 PAL 0
@@ -4493,19 +3266,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (3,1),(3,3)
 EXT 8,8 237 8,8
-EXT 6,6 132 6,6
-EXT 7,6 134 7,6
-EXT 9,6 133 9,6
-EXT 6,7 132 6,7
 EXT 7,7 132 7,7
 EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 7,8 138 7,8
-EXT 9,8 137 9,8
-EXT 6,9 132 6,9
-EXT 7,9 132 7,9
-EXT 8,9 135 8,9
-EXT 9,9 132 9,9
 PAL 0
 
 ROOM 137
@@ -4527,18 +3289,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (3,1),(3,3)
 EXT 8,8 34 8,8
-EXT 6,6 132 6,6
-EXT 7,6 134 7,6
-EXT 9,6 133 9,6
-EXT 6,7 132 6,7
-EXT 7,7 132 7,7
-EXT 8,7 136 8,7
 EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 7,8 138 7,8
-EXT 6,9 132 6,9
-EXT 7,9 132 7,9
-EXT 8,9 135 8,9
 EXT 9,9 132 9,9
 PAL 0
 
@@ -4561,19 +3312,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (3,1),(3,3)
 EXT 8,8 322 8,8
-EXT 6,6 132 6,6
-EXT 7,6 134 7,6
-EXT 9,6 133 9,6
-EXT 6,7 132 6,7
 EXT 7,7 132 7,7
-EXT 8,7 136 8,7
-EXT 9,7 132 9,7
-EXT 6,8 132 6,8
-EXT 9,8 137 9,8
-EXT 6,9 132 6,9
 EXT 7,9 132 7,9
-EXT 8,9 135 8,9
-EXT 9,9 132 9,9
+EXT 6,8 132 6,8
 PAL 0
 
 ROOM 139
@@ -4621,19 +3362,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,1),(2,3)
 EXT 7,8 171 7,8
-EXT 6,6 145 6,6
-EXT 8,6 144 8,6
-EXT 9,6 139 9,6
-EXT 6,7 139 6,7
-EXT 7,7 141 7,7
-EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 6,8 143 6,8
-EXT 8,8 142 8,8
-EXT 9,8 139 9,8
 EXT 6,9 139 6,9
 EXT 8,9 139 8,9
-EXT 9,9 139 9,9
 PAL 0
 
 ROOM 141
@@ -4655,19 +3385,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,1),(2,3)
 EXT 7,8 226 7,8
-EXT 6,6 145 6,6
-EXT 8,6 144 8,6
-EXT 9,6 139 9,6
 EXT 6,7 139 6,7
 EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 6,8 143 6,8
-EXT 8,8 142 8,8
-EXT 9,8 139 9,8
-EXT 6,9 139 6,9
-EXT 7,9 140 7,9
-EXT 8,9 139 8,9
-EXT 9,9 139 9,9
 PAL 0
 
 ROOM 142
@@ -4689,19 +3408,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,1),(2,3)
 EXT 7,8 280 7,8
-EXT 6,6 145 6,6
-EXT 8,6 144 8,6
-EXT 9,6 139 9,6
-EXT 6,7 139 6,7
-EXT 7,7 141 7,7
 EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 6,8 143 6,8
-EXT 9,8 139 9,8
-EXT 6,9 139 6,9
-EXT 7,9 140 7,9
 EXT 8,9 139 8,9
-EXT 9,9 139 9,9
+EXT 9,8 139 9,8
 PAL 0
 
 ROOM 143
@@ -4723,19 +3432,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,1),(2,3)
 EXT 7,8 210 7,8
-EXT 6,6 145 6,6
-EXT 8,6 144 8,6
-EXT 9,6 139 9,6
 EXT 6,7 139 6,7
-EXT 7,7 141 7,7
-EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 8,8 142 8,8
-EXT 9,8 139 9,8
 EXT 6,9 139 6,9
-EXT 7,9 140 7,9
-EXT 8,9 139 8,9
-EXT 9,9 139 9,9
 PAL 0
 
 ROOM 144
@@ -4757,19 +3455,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(2,3)
 EXT 7,6 327 7,6
-EXT 6,6 145 6,6
-EXT 9,6 139 9,6
-EXT 6,7 139 6,7
-EXT 7,7 141 7,7
 EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 6,8 143 6,8
-EXT 8,8 142 8,8
-EXT 9,8 139 9,8
-EXT 6,9 139 6,9
-EXT 7,9 140 7,9
-EXT 8,9 139 8,9
-EXT 9,9 139 9,9
+EXT 9,6 139 9,6
 PAL 0
 
 ROOM 145
@@ -4791,19 +3478,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(2,3)
 EXT 7,6 37 7,6
-EXT 8,6 144 8,6
-EXT 9,6 139 9,6
 EXT 6,7 139 6,7
-EXT 7,7 141 7,7
-EXT 8,7 139 8,7
-EXT 9,7 139 9,7
-EXT 6,8 143 6,8
-EXT 8,8 142 8,8
-EXT 9,8 139 9,8
-EXT 6,9 139 6,9
-EXT 7,9 140 7,9
-EXT 8,9 139 8,9
-EXT 9,9 139 9,9
 PAL 0
 
 ROOM 146
@@ -4849,19 +3524,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(4,1)
 EXT 7,8 177 7,8
-EXT 6,6 146 6,6
-EXT 7,6 146 7,6
-EXT 8,6 146 8,6
-EXT 6,7 146 6,7
-EXT 7,7 148 7,7
-EXT 8,7 146 8,7
-EXT 9,7 146 9,7
-EXT 6,8 150 6,8
-EXT 8,8 149 8,8
-EXT 9,8 146 9,8
 EXT 6,9 146 6,9
 EXT 8,9 146 8,9
-EXT 9,9 146 9,9
 PAL 0
 
 ROOM 148
@@ -4883,19 +3547,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(4,1)
 EXT 7,8 231 7,8
-EXT 6,6 146 6,6
 EXT 7,6 146 7,6
-EXT 8,6 146 8,6
 EXT 6,7 146 6,7
 EXT 8,7 146 8,7
-EXT 9,7 146 9,7
-EXT 6,8 150 6,8
-EXT 8,8 149 8,8
-EXT 9,8 146 9,8
-EXT 6,9 146 6,9
-EXT 7,9 147 7,9
-EXT 8,9 146 8,9
-EXT 9,9 146 9,9
 PAL 0
 
 ROOM 149
@@ -4917,19 +3571,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(4,1)
 EXT 7,8 285 7,8
-EXT 6,6 146 6,6
-EXT 7,6 146 7,6
-EXT 8,6 146 8,6
-EXT 6,7 146 6,7
-EXT 7,7 148 7,7
 EXT 8,7 146 8,7
-EXT 9,7 146 9,7
-EXT 6,8 150 6,8
-EXT 9,8 146 9,8
-EXT 6,9 146 6,9
-EXT 7,9 147 7,9
 EXT 8,9 146 8,9
-EXT 9,9 146 9,9
+EXT 9,8 146 9,8
 PAL 0
 
 ROOM 150
@@ -4951,19 +3595,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(4,1)
 EXT 7,8 316 7,8
-EXT 6,6 146 6,6
-EXT 7,6 146 7,6
-EXT 8,6 146 8,6
 EXT 6,7 146 6,7
-EXT 7,7 148 7,7
-EXT 8,7 146 8,7
-EXT 9,7 146 9,7
-EXT 8,8 149 8,8
-EXT 9,8 146 9,8
 EXT 6,9 146 6,9
-EXT 7,9 147 7,9
-EXT 8,9 146 8,9
-EXT 9,9 146 9,9
 PAL 0
 
 ROOM 151
@@ -5011,19 +3644,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(3,4)
 EXT 7,8 195 7,8
 EXT 8,9 332 8,9
-EXT 6,6 151 6,6
-EXT 7,6 151 7,6
-EXT 8,6 151 8,6
-EXT 9,6 151 9,6
-EXT 6,7 151 6,7
-EXT 7,7 153 7,7
-EXT 8,7 151 8,7
-EXT 9,7 151 9,7
-EXT 6,8 155 6,8
-EXT 8,8 154 8,8
-EXT 9,8 151 9,8
 EXT 6,9 151 6,9
-EXT 9,9 156 9,9
 PAL 0
 
 ROOM 153
@@ -5045,19 +3666,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(3,4)
 EXT 7,8 252 7,8
-EXT 6,6 151 6,6
 EXT 7,6 151 7,6
-EXT 8,6 151 8,6
-EXT 9,6 151 9,6
 EXT 6,7 151 6,7
 EXT 8,7 151 8,7
-EXT 9,7 151 9,7
-EXT 6,8 155 6,8
-EXT 8,8 154 8,8
-EXT 9,8 151 9,8
-EXT 6,9 151 6,9
-EXT 7,9 152 7,9
-EXT 9,9 156 9,9
 PAL 0
 
 ROOM 154
@@ -5079,19 +3690,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(3,4)
 EXT 7,8 288 7,8
-EXT 6,6 151 6,6
-EXT 7,6 151 7,6
-EXT 8,6 151 8,6
-EXT 9,6 151 9,6
-EXT 6,7 151 6,7
-EXT 7,7 153 7,7
 EXT 8,7 151 8,7
-EXT 9,7 151 9,7
-EXT 6,8 155 6,8
 EXT 9,8 151 9,8
-EXT 6,9 151 6,9
-EXT 7,9 152 7,9
-EXT 9,9 156 9,9
 PAL 0
 
 ROOM 155
@@ -5113,19 +3713,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(3,4)
 EXT 7,8 249 7,8
-EXT 6,6 151 6,6
-EXT 7,6 151 7,6
-EXT 8,6 151 8,6
-EXT 9,6 151 9,6
 EXT 6,7 151 6,7
-EXT 7,7 153 7,7
-EXT 8,7 151 8,7
-EXT 9,7 151 9,7
-EXT 8,8 154 8,8
-EXT 9,8 151 9,8
 EXT 6,9 151 6,9
-EXT 7,9 152 7,9
-EXT 9,9 156 9,9
 PAL 0
 
 ROOM 156
@@ -5147,19 +3736,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,3),(3,4)
 EXT 8,9 256 8,9
-EXT 6,6 151 6,6
-EXT 7,6 151 7,6
-EXT 8,6 151 8,6
-EXT 9,6 151 9,6
-EXT 6,7 151 6,7
-EXT 7,7 153 7,7
-EXT 8,7 151 8,7
-EXT 9,7 151 9,7
-EXT 6,8 155 6,8
-EXT 8,8 154 8,8
 EXT 9,8 151 9,8
-EXT 6,9 151 6,9
-EXT 7,9 152 7,9
 PAL 0
 
 ROOM 157
@@ -5206,19 +3783,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,2),(2,3)
 EXT 7,8 306 7,8
-EXT 6,6 162 6,6
-EXT 7,6 157 7,6
-EXT 8,6 157 8,6
-EXT 9,6 157 9,6
-EXT 7,7 159 7,7
-EXT 8,7 157 8,7
-EXT 9,7 157 9,7
-EXT 6,8 161 6,8
-EXT 8,8 160 8,8
-EXT 9,8 157 9,8
 EXT 6,9 157 6,9
 EXT 8,9 157 8,9
-EXT 9,9 157 9,9
 PAL 0
 
 ROOM 159
@@ -5240,19 +3806,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,2),(2,3)
 EXT 7,8 268 7,8
-EXT 6,6 162 6,6
 EXT 7,6 157 7,6
-EXT 8,6 157 8,6
-EXT 9,6 157 9,6
 EXT 8,7 157 8,7
-EXT 9,7 157 9,7
-EXT 6,8 161 6,8
-EXT 8,8 160 8,8
-EXT 9,8 157 9,8
-EXT 6,9 157 6,9
-EXT 7,9 158 7,9
-EXT 8,9 157 8,9
-EXT 9,9 157 9,9
 PAL 0
 
 ROOM 160
@@ -5274,19 +3829,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,2),(2,3)
 EXT 7,8 308 7,8
-EXT 6,6 162 6,6
-EXT 7,6 157 7,6
-EXT 8,6 157 8,6
-EXT 9,6 157 9,6
-EXT 7,7 159 7,7
 EXT 8,7 157 8,7
-EXT 9,7 157 9,7
-EXT 6,8 161 6,8
-EXT 9,8 157 9,8
-EXT 6,9 157 6,9
-EXT 7,9 158 7,9
 EXT 8,9 157 8,9
-EXT 9,9 157 9,9
+EXT 9,8 157 9,8
 PAL 0
 
 ROOM 161
@@ -5309,19 +3854,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(2,3)
 EXT 7,8 219 7,8
 EXT 6,7 327 6,7
-EXT 6,6 162 6,6
-EXT 7,6 157 7,6
-EXT 8,6 157 8,6
-EXT 9,6 157 9,6
-EXT 7,7 159 7,7
-EXT 8,7 157 8,7
-EXT 9,7 157 9,7
-EXT 8,8 160 8,8
-EXT 9,8 157 9,8
 EXT 6,9 157 6,9
-EXT 7,9 158 7,9
-EXT 8,9 157 8,9
-EXT 9,9 157 9,9
 PAL 0
 
 ROOM 162
@@ -5344,18 +3877,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(2,3)
 EXT 6,7 297 6,7
 EXT 7,6 157 7,6
-EXT 8,6 157 8,6
-EXT 9,6 157 9,6
-EXT 7,7 159 7,7
-EXT 8,7 157 8,7
-EXT 9,7 157 9,7
-EXT 6,8 161 6,8
-EXT 8,8 160 8,8
-EXT 9,8 157 9,8
-EXT 6,9 157 6,9
-EXT 7,9 158 7,9
-EXT 8,9 157 8,9
-EXT 9,9 157 9,9
 PAL 0
 
 ROOM 163
@@ -5376,21 +3897,13 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (2,2),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
+END win 7,7
 END win 7,8
-END win 8,8
-END win 9,8
-END win 6,9
 END win 7,9
-END win 8,9
+END win 8,8
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -5439,19 +3952,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(4,3)
 EXT 7,8 202 7,8
-EXT 6,6 164 6,6
-EXT 7,6 164 7,6
-EXT 8,6 164 8,6
-EXT 9,6 164 9,6
-EXT 6,7 164 6,7
-EXT 7,7 166 7,7
-EXT 8,7 164 8,7
-EXT 9,7 170 9,7
-EXT 6,8 168 6,8
-EXT 8,8 167 8,8
 EXT 6,9 164 6,9
 EXT 8,9 164 8,9
-EXT 9,9 169 9,9
 PAL 0
 
 ROOM 166
@@ -5473,19 +3975,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(4,3)
 EXT 7,8 258 7,8
-EXT 6,6 164 6,6
 EXT 7,6 164 7,6
-EXT 8,6 164 8,6
-EXT 9,6 164 9,6
 EXT 6,7 164 6,7
 EXT 8,7 164 8,7
-EXT 9,7 170 9,7
-EXT 6,8 168 6,8
-EXT 8,8 167 8,8
-EXT 6,9 164 6,9
-EXT 7,9 165 7,9
-EXT 8,9 164 8,9
-EXT 9,9 169 9,9
 PAL 0
 
 ROOM 167
@@ -5507,19 +3999,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(4,3)
 EXT 7,8 298 7,8
-EXT 6,6 164 6,6
-EXT 7,6 164 7,6
-EXT 8,6 164 8,6
-EXT 9,6 164 9,6
-EXT 6,7 164 6,7
-EXT 7,7 166 7,7
 EXT 8,7 164 8,7
-EXT 9,7 170 9,7
-EXT 6,8 168 6,8
-EXT 6,9 164 6,9
-EXT 7,9 165 7,9
 EXT 8,9 164 8,9
-EXT 9,9 169 9,9
 PAL 0
 
 ROOM 168
@@ -5541,19 +4022,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(4,3)
 EXT 7,8 317 7,8
-EXT 6,6 164 6,6
-EXT 7,6 164 7,6
-EXT 8,6 164 8,6
-EXT 9,6 164 9,6
 EXT 6,7 164 6,7
-EXT 7,7 166 7,7
-EXT 8,7 164 8,7
-EXT 9,7 170 9,7
-EXT 8,8 167 8,8
 EXT 6,9 164 6,9
-EXT 7,9 165 7,9
-EXT 8,9 164 8,9
-EXT 9,9 169 9,9
 PAL 0
 
 ROOM 169
@@ -5575,18 +4045,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,3),(4,3)
 EXT 9,8 48 9,8
-EXT 6,6 164 6,6
-EXT 7,6 164 7,6
-EXT 8,6 164 8,6
-EXT 9,6 164 9,6
-EXT 6,7 164 6,7
-EXT 7,7 166 7,7
-EXT 8,7 164 8,7
-EXT 9,7 170 9,7
-EXT 6,8 168 6,8
-EXT 8,8 167 8,8
-EXT 6,9 164 6,9
-EXT 7,9 165 7,9
 EXT 8,9 164 8,9
 PAL 0
 
@@ -5609,19 +4067,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,3),(4,3)
 EXT 9,8 332 9,8
-EXT 6,6 164 6,6
-EXT 7,6 164 7,6
-EXT 8,6 164 8,6
 EXT 9,6 164 9,6
-EXT 6,7 164 6,7
-EXT 7,7 166 7,7
 EXT 8,7 164 8,7
-EXT 6,8 168 6,8
-EXT 8,8 167 8,8
-EXT 6,9 164 6,9
-EXT 7,9 165 7,9
-EXT 8,9 164 8,9
-EXT 9,9 169 9,9
 PAL 0
 
 ROOM 171
@@ -5667,19 +4114,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(2,2)
 EXT 7,6 339 7,6
-EXT 6,6 173 6,6
-EXT 9,6 171 9,6
-EXT 6,7 175 6,7
 EXT 8,7 174 8,7
-EXT 9,7 171 9,7
-EXT 6,8 171 6,8
-EXT 7,8 171 7,8
-EXT 8,8 171 8,8
-EXT 9,8 171 9,8
-EXT 6,9 171 6,9
-EXT 7,9 171 7,9
-EXT 8,9 171 8,9
-EXT 9,9 171 9,9
+EXT 9,6 171 9,6
 PAL 0
 
 ROOM 173
@@ -5701,19 +4137,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(2,2)
 EXT 7,6 51 7,6
-EXT 8,6 172 8,6
-EXT 9,6 171 9,6
 EXT 6,7 175 6,7
-EXT 8,7 174 8,7
-EXT 9,7 171 9,7
-EXT 6,8 171 6,8
-EXT 7,8 171 7,8
-EXT 8,8 171 8,8
-EXT 9,8 171 9,8
-EXT 6,9 171 6,9
-EXT 7,9 171 7,9
-EXT 8,9 171 8,9
-EXT 9,9 171 9,9
 PAL 0
 
 ROOM 174
@@ -5735,19 +4159,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,1),(2,2)
 EXT 7,7 342 7,7
-EXT 6,6 173 6,6
 EXT 8,6 172 8,6
-EXT 9,6 171 9,6
-EXT 6,7 175 6,7
-EXT 9,7 171 9,7
-EXT 6,8 171 6,8
-EXT 7,8 171 7,8
 EXT 8,8 171 8,8
-EXT 9,8 171 9,8
-EXT 6,9 171 6,9
-EXT 7,9 171 7,9
-EXT 8,9 171 8,9
-EXT 9,9 171 9,9
+EXT 9,7 171 9,7
 PAL 0
 
 ROOM 175
@@ -5770,18 +4184,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,1),(2,2)
 EXT 7,7 66 7,7
 EXT 6,6 173 6,6
-EXT 8,6 172 8,6
-EXT 9,6 171 9,6
-EXT 8,7 174 8,7
-EXT 9,7 171 9,7
 EXT 6,8 171 6,8
-EXT 7,8 171 7,8
-EXT 8,8 171 8,8
-EXT 9,8 171 9,8
-EXT 6,9 171 6,9
-EXT 7,9 171 7,9
-EXT 8,9 171 8,9
-EXT 9,9 171 9,9
 PAL 0
 
 ROOM 176
@@ -5827,19 +4230,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(4,1)
 EXT 7,7 346 7,7
-EXT 6,6 176 6,6
-EXT 7,6 178 7,6
-EXT 8,6 176 8,6
-EXT 6,7 180 6,7
-EXT 8,7 179 8,7
-EXT 9,7 176 9,7
+EXT 7,9 176 7,9
 EXT 6,8 176 6,8
 EXT 8,8 176 8,8
-EXT 9,8 176 9,8
-EXT 6,9 176 6,9
-EXT 7,9 176 7,9
-EXT 8,9 176 8,9
-EXT 9,9 176 9,9
 PAL 0
 
 ROOM 178
@@ -5863,17 +4256,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(4,1)
 EXT 7,7 148 7,7
 EXT 6,6 176 6,6
 EXT 8,6 176 8,6
-EXT 6,7 180 6,7
-EXT 8,7 179 8,7
-EXT 9,7 176 9,7
-EXT 6,8 176 6,8
-EXT 7,8 177 7,8
-EXT 8,8 176 8,8
-EXT 9,8 176 9,8
-EXT 6,9 176 6,9
-EXT 7,9 176 7,9
-EXT 8,9 176 8,9
-EXT 9,9 176 9,9
 PAL 0
 
 ROOM 179
@@ -5895,19 +4277,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(4,1)
 EXT 7,7 349 7,7
-EXT 6,6 176 6,6
-EXT 7,6 178 7,6
 EXT 8,6 176 8,6
-EXT 6,7 180 6,7
-EXT 9,7 176 9,7
-EXT 6,8 176 6,8
-EXT 7,8 177 7,8
 EXT 8,8 176 8,8
-EXT 9,8 176 9,8
-EXT 6,9 176 6,9
-EXT 7,9 176 7,9
-EXT 8,9 176 8,9
-EXT 9,9 176 9,9
+EXT 9,7 176 9,7
 PAL 0
 
 ROOM 180
@@ -5930,18 +4302,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(4,1)
 EXT 7,7 356 7,7
 EXT 6,6 176 6,6
-EXT 7,6 178 7,6
-EXT 8,6 176 8,6
-EXT 8,7 179 8,7
-EXT 9,7 176 9,7
 EXT 6,8 176 6,8
-EXT 7,8 177 7,8
-EXT 8,8 176 8,8
-EXT 9,8 176 9,8
-EXT 6,9 176 6,9
-EXT 7,9 176 7,9
-EXT 8,9 176 8,9
-EXT 9,9 176 9,9
 PAL 0
 
 ROOM 181
@@ -6007,19 +4368,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (1,2),(3,1)
 EXT 8,6 345 8,6
-EXT 6,6 186 6,6
-EXT 7,6 184 7,6
-EXT 7,7 182 7,7
-EXT 8,7 182 8,7
 EXT 9,7 182 9,7
-EXT 6,8 185 6,8
-EXT 7,8 182 7,8
-EXT 8,8 182 8,8
-EXT 9,8 182 9,8
-EXT 6,9 182 6,9
-EXT 7,9 182 7,9
-EXT 8,9 182 8,9
-EXT 9,9 182 9,9
 PAL 0
 
 ROOM 184
@@ -6041,19 +4390,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (1,2),(3,1)
 EXT 8,6 349 8,6
-EXT 6,6 186 6,6
-EXT 9,6 183 9,6
 EXT 7,7 182 7,7
-EXT 8,7 182 8,7
-EXT 9,7 182 9,7
-EXT 6,8 185 6,8
-EXT 7,8 182 7,8
-EXT 8,8 182 8,8
-EXT 9,8 182 9,8
-EXT 6,9 182 6,9
-EXT 7,9 182 7,9
-EXT 8,9 182 8,9
-EXT 9,9 182 9,9
+EXT 6,6 186 6,6
 PAL 0
 
 ROOM 185
@@ -6075,19 +4413,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(3,1)
 EXT 6,7 357 6,7
-EXT 6,6 186 6,6
-EXT 7,6 184 7,6
-EXT 9,6 183 9,6
-EXT 7,7 182 7,7
-EXT 8,7 182 8,7
-EXT 9,7 182 9,7
-EXT 7,8 182 7,8
-EXT 8,8 182 8,8
-EXT 9,8 182 9,8
 EXT 6,9 182 6,9
-EXT 7,9 182 7,9
-EXT 8,9 182 8,9
-EXT 9,9 182 9,9
+EXT 7,8 182 7,8
 PAL 0
 
 ROOM 186
@@ -6110,18 +4437,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(3,1)
 EXT 6,7 103 6,7
 EXT 7,6 184 7,6
-EXT 9,6 183 9,6
-EXT 7,7 182 7,7
-EXT 8,7 182 8,7
-EXT 9,7 182 9,7
-EXT 6,8 185 6,8
-EXT 7,8 182 7,8
-EXT 8,8 182 8,8
-EXT 9,8 182 9,8
-EXT 6,9 182 6,9
-EXT 7,9 182 7,9
-EXT 8,9 182 8,9
-EXT 9,9 182 9,9
 PAL 0
 
 ROOM 187
@@ -6167,19 +4482,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (3,1),(3,2)
 EXT 8,6 64 8,6
-EXT 6,6 187 6,6
-EXT 7,6 189 7,6
-EXT 6,7 187 6,7
-EXT 7,7 191 7,7
 EXT 9,7 190 9,7
-EXT 6,8 187 6,8
-EXT 7,8 187 7,8
-EXT 8,8 187 8,8
-EXT 9,8 187 9,8
-EXT 6,9 187 6,9
-EXT 7,9 187 7,9
-EXT 8,9 187 8,9
-EXT 9,9 187 9,9
 PAL 0
 
 ROOM 189
@@ -6201,19 +4504,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (3,1),(3,2)
 EXT 8,6 354 8,6
-EXT 6,6 187 6,6
-EXT 9,6 188 9,6
-EXT 6,7 187 6,7
 EXT 7,7 191 7,7
-EXT 9,7 190 9,7
-EXT 6,8 187 6,8
-EXT 7,8 187 7,8
-EXT 8,8 187 8,8
-EXT 9,8 187 9,8
-EXT 6,9 187 6,9
-EXT 7,9 187 7,9
-EXT 8,9 187 8,9
-EXT 9,9 187 9,9
+EXT 6,6 187 6,6
 PAL 0
 
 ROOM 190
@@ -6235,19 +4527,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,1),(3,2)
 EXT 8,7 53 8,7
-EXT 6,6 187 6,6
-EXT 7,6 189 7,6
 EXT 9,6 188 9,6
-EXT 6,7 187 6,7
-EXT 7,7 191 7,7
-EXT 6,8 187 6,8
-EXT 7,8 187 7,8
-EXT 8,8 187 8,8
 EXT 9,8 187 9,8
-EXT 6,9 187 6,9
-EXT 7,9 187 7,9
-EXT 8,9 187 8,9
-EXT 9,9 187 9,9
 PAL 0
 
 ROOM 191
@@ -6269,19 +4550,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,1),(3,2)
 EXT 8,7 360 8,7
-EXT 6,6 187 6,6
 EXT 7,6 189 7,6
-EXT 9,6 188 9,6
-EXT 6,7 187 6,7
-EXT 9,7 190 9,7
-EXT 6,8 187 6,8
 EXT 7,8 187 7,8
-EXT 8,8 187 8,8
-EXT 9,8 187 9,8
-EXT 6,9 187 6,9
-EXT 7,9 187 7,9
-EXT 8,9 187 8,9
-EXT 9,9 187 9,9
+EXT 6,7 187 6,7
 PAL 0
 
 ROOM 192
@@ -6329,19 +4600,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,2),(3,4)
 EXT 8,9 80 8,9
-EXT 6,6 192 6,6
-EXT 7,6 196 7,6
-EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 6,7 198 6,7
-EXT 8,7 197 8,7
-EXT 9,7 192 9,7
-EXT 6,8 192 6,8
-EXT 7,8 195 7,8
-EXT 8,8 192 8,8
 EXT 9,8 192 9,8
-EXT 6,9 192 6,9
-EXT 7,9 194 7,9
 PAL 0
 
 ROOM 194
@@ -6363,19 +4622,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,2),(3,4)
 EXT 8,9 361 8,9
-EXT 6,6 192 6,6
-EXT 7,6 196 7,6
-EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 6,7 198 6,7
-EXT 8,7 197 8,7
-EXT 9,7 192 9,7
-EXT 6,8 192 6,8
 EXT 7,8 195 7,8
-EXT 8,8 192 8,8
-EXT 9,8 192 9,8
 EXT 6,9 192 6,9
-EXT 9,9 193 9,9
 PAL 0
 
 ROOM 195
@@ -6397,19 +4645,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(3,4)
 EXT 7,7 366 7,7
-EXT 6,6 192 6,6
-EXT 7,6 196 7,6
-EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 6,7 198 6,7
-EXT 8,7 197 8,7
-EXT 9,7 192 9,7
+EXT 7,9 194 7,9
 EXT 6,8 192 6,8
 EXT 8,8 192 8,8
-EXT 9,8 192 9,8
-EXT 6,9 192 6,9
-EXT 7,9 194 7,9
-EXT 9,9 193 9,9
 PAL 0
 
 ROOM 196
@@ -6433,17 +4671,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(3,4)
 EXT 7,7 153 7,7
 EXT 6,6 192 6,6
 EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 6,7 198 6,7
-EXT 8,7 197 8,7
-EXT 9,7 192 9,7
-EXT 6,8 192 6,8
-EXT 7,8 195 7,8
-EXT 8,8 192 8,8
-EXT 9,8 192 9,8
-EXT 6,9 192 6,9
-EXT 7,9 194 7,9
-EXT 9,9 193 9,9
 PAL 0
 
 ROOM 197
@@ -6465,19 +4692,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(3,4)
 EXT 7,7 371 7,7
-EXT 6,6 192 6,6
-EXT 7,6 196 7,6
 EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 6,7 198 6,7
-EXT 9,7 192 9,7
-EXT 6,8 192 6,8
-EXT 7,8 195 7,8
 EXT 8,8 192 8,8
-EXT 9,8 192 9,8
-EXT 6,9 192 6,9
-EXT 7,9 194 7,9
-EXT 9,9 193 9,9
+EXT 9,7 192 9,7
 PAL 0
 
 ROOM 198
@@ -6500,18 +4717,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(3,4)
 EXT 7,7 96 7,7
 EXT 6,6 192 6,6
-EXT 7,6 196 7,6
-EXT 8,6 192 8,6
-EXT 9,6 192 9,6
-EXT 8,7 197 8,7
-EXT 9,7 192 9,7
 EXT 6,8 192 6,8
-EXT 7,8 195 7,8
-EXT 8,8 192 8,8
-EXT 9,8 192 9,8
-EXT 6,9 192 6,9
-EXT 7,9 194 7,9
-EXT 9,9 193 9,9
 PAL 0
 
 ROOM 199
@@ -6559,18 +4765,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,2),(4,3)
 EXT 9,8 163 9,8
-EXT 6,6 199 6,6
-EXT 7,6 203 7,6
-EXT 8,6 199 8,6
-EXT 9,6 199 9,6
-EXT 6,7 205 6,7
-EXT 8,7 204 8,7
-EXT 9,7 201 9,7
-EXT 6,8 199 6,8
-EXT 7,8 202 7,8
-EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
 EXT 8,9 199 8,9
 PAL 0
 
@@ -6593,19 +4787,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,2),(4,3)
 EXT 9,8 361 9,8
-EXT 6,6 199 6,6
-EXT 7,6 203 7,6
-EXT 8,6 199 8,6
 EXT 9,6 199 9,6
-EXT 6,7 205 6,7
 EXT 8,7 204 8,7
-EXT 6,8 199 6,8
-EXT 7,8 202 7,8
-EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
-EXT 8,9 199 8,9
-EXT 9,9 200 9,9
 PAL 0
 
 ROOM 202
@@ -6627,19 +4810,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(4,3)
 EXT 7,7 376 7,7
-EXT 6,6 199 6,6
-EXT 7,6 203 7,6
-EXT 8,6 199 8,6
-EXT 9,6 199 9,6
-EXT 6,7 205 6,7
-EXT 8,7 204 8,7
-EXT 9,7 201 9,7
+EXT 7,9 199 7,9
 EXT 6,8 199 6,8
 EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
-EXT 8,9 199 8,9
-EXT 9,9 200 9,9
 PAL 0
 
 ROOM 203
@@ -6663,17 +4836,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(4,3)
 EXT 7,7 166 7,7
 EXT 6,6 199 6,6
 EXT 8,6 199 8,6
-EXT 9,6 199 9,6
-EXT 6,7 205 6,7
-EXT 8,7 204 8,7
-EXT 9,7 201 9,7
-EXT 6,8 199 6,8
-EXT 7,8 202 7,8
-EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
-EXT 8,9 199 8,9
-EXT 9,9 200 9,9
 PAL 0
 
 ROOM 204
@@ -6695,19 +4857,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(4,3)
 EXT 7,7 381 7,7
-EXT 6,6 199 6,6
-EXT 7,6 203 7,6
 EXT 8,6 199 8,6
-EXT 9,6 199 9,6
-EXT 6,7 205 6,7
-EXT 9,7 201 9,7
-EXT 6,8 199 6,8
-EXT 7,8 202 7,8
 EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
-EXT 8,9 199 8,9
-EXT 9,9 200 9,9
+EXT 9,7 201 9,7
 PAL 0
 
 ROOM 205
@@ -6730,18 +4882,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(4,3)
 EXT 7,7 130 7,7
 EXT 6,6 199 6,6
-EXT 7,6 203 7,6
-EXT 8,6 199 8,6
-EXT 9,6 199 9,6
-EXT 8,7 204 8,7
-EXT 9,7 201 9,7
 EXT 6,8 199 6,8
-EXT 7,8 202 7,8
-EXT 8,8 199 8,8
-EXT 6,9 199 6,9
-EXT 7,9 199 7,9
-EXT 8,9 199 8,9
-EXT 9,9 200 9,9
 PAL 0
 
 ROOM 206
@@ -6789,17 +4930,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,1),(3,3)
 EXT 8,8 63 8,8
-EXT 6,6 212 6,6
-EXT 8,6 211 8,6
-EXT 9,6 206 9,6
-EXT 6,7 206 6,7
-EXT 7,7 206 7,7
-EXT 8,7 208 8,7
-EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 7,8 210 7,8
-EXT 9,8 209 9,8
-EXT 6,9 206 6,9
 EXT 7,9 206 7,9
 EXT 9,9 206 9,9
 PAL 0
@@ -6823,19 +4953,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,1),(3,3)
 EXT 8,8 366 8,8
-EXT 6,6 212 6,6
 EXT 8,6 211 8,6
-EXT 9,6 206 9,6
-EXT 6,7 206 6,7
 EXT 7,7 206 7,7
 EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 7,8 210 7,8
-EXT 9,8 209 9,8
-EXT 6,9 206 6,9
-EXT 7,9 206 7,9
-EXT 8,9 207 8,9
-EXT 9,9 206 9,9
 PAL 0
 
 ROOM 209
@@ -6857,18 +4977,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (2,1),(3,3)
 EXT 8,8 142 8,8
-EXT 6,6 212 6,6
-EXT 8,6 211 8,6
-EXT 9,6 206 9,6
-EXT 6,7 206 6,7
-EXT 7,7 206 7,7
-EXT 8,7 208 8,7
 EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 7,8 210 7,8
-EXT 6,9 206 6,9
-EXT 7,9 206 7,9
-EXT 8,9 207 8,9
 EXT 9,9 206 9,9
 PAL 0
 
@@ -6891,19 +5000,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,1),(3,3)
 EXT 8,8 376 8,8
-EXT 6,6 212 6,6
-EXT 8,6 211 8,6
-EXT 9,6 206 9,6
-EXT 6,7 206 6,7
 EXT 7,7 206 7,7
-EXT 8,7 208 8,7
-EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 9,8 209 9,8
-EXT 6,9 206 6,9
 EXT 7,9 206 7,9
-EXT 8,9 207 8,9
-EXT 9,9 206 9,9
+EXT 6,8 206 6,8
 PAL 0
 
 ROOM 211
@@ -6925,19 +5024,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(3,3)
 EXT 7,6 386 7,6
-EXT 6,6 212 6,6
-EXT 9,6 206 9,6
-EXT 6,7 206 6,7
-EXT 7,7 206 7,7
 EXT 8,7 208 8,7
-EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 7,8 210 7,8
-EXT 9,8 209 9,8
-EXT 6,9 206 6,9
-EXT 7,9 206 7,9
-EXT 8,9 207 8,9
-EXT 9,9 206 9,9
+EXT 9,6 206 9,6
 PAL 0
 
 ROOM 212
@@ -6959,19 +5047,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(3,3)
 EXT 7,6 134 7,6
-EXT 8,6 211 8,6
-EXT 9,6 206 9,6
 EXT 6,7 206 6,7
-EXT 7,7 206 7,7
-EXT 8,7 208 8,7
-EXT 9,7 206 9,7
-EXT 6,8 206 6,8
-EXT 7,8 210 7,8
-EXT 9,8 209 9,8
-EXT 6,9 206 6,9
-EXT 7,9 206 7,9
-EXT 8,9 207 8,9
-EXT 9,9 206 9,9
 PAL 0
 
 ROOM 213
@@ -7019,19 +5095,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(3,3)
 EXT 6,7 386 6,7
-EXT 6,6 215 6,6
-EXT 7,6 213 7,6
-EXT 8,6 213 8,6
-EXT 9,6 213 9,6
-EXT 7,7 213 7,7
-EXT 8,7 217 8,7
-EXT 9,7 213 9,7
-EXT 7,8 219 7,8
-EXT 9,8 218 9,8
 EXT 6,9 213 6,9
-EXT 7,9 213 7,9
-EXT 8,9 216 8,9
-EXT 9,9 213 9,9
+EXT 7,8 219 7,8
 PAL 0
 
 ROOM 215
@@ -7054,18 +5119,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(3,3)
 EXT 6,7 110 6,7
 EXT 7,6 213 7,6
-EXT 8,6 213 8,6
-EXT 9,6 213 9,6
-EXT 7,7 213 7,7
-EXT 8,7 217 8,7
-EXT 9,7 213 9,7
-EXT 6,8 214 6,8
-EXT 7,8 219 7,8
-EXT 9,8 218 9,8
-EXT 6,9 213 6,9
-EXT 7,9 213 7,9
-EXT 8,9 216 8,9
-EXT 9,9 213 9,9
 PAL 0
 
 ROOM 216
@@ -7087,17 +5140,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,2),(3,3)
 EXT 8,8 119 8,8
-EXT 6,6 215 6,6
-EXT 7,6 213 7,6
-EXT 8,6 213 8,6
-EXT 9,6 213 9,6
-EXT 7,7 213 7,7
-EXT 8,7 217 8,7
-EXT 9,7 213 9,7
-EXT 6,8 214 6,8
-EXT 7,8 219 7,8
-EXT 9,8 218 9,8
-EXT 6,9 213 6,9
 EXT 7,9 213 7,9
 EXT 9,9 213 9,9
 PAL 0
@@ -7121,19 +5163,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,2),(3,3)
 EXT 8,8 371 8,8
-EXT 6,6 215 6,6
-EXT 7,6 213 7,6
 EXT 8,6 213 8,6
-EXT 9,6 213 9,6
 EXT 7,7 213 7,7
 EXT 9,7 213 9,7
-EXT 6,8 214 6,8
-EXT 7,8 219 7,8
-EXT 9,8 218 9,8
-EXT 6,9 213 6,9
-EXT 7,9 213 7,9
-EXT 8,9 216 8,9
-EXT 9,9 213 9,9
 PAL 0
 
 ROOM 218
@@ -7155,18 +5187,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (1,2),(3,3)
 EXT 8,8 160 8,8
-EXT 6,6 215 6,6
-EXT 7,6 213 7,6
-EXT 8,6 213 8,6
-EXT 9,6 213 9,6
-EXT 7,7 213 7,7
-EXT 8,7 217 8,7
 EXT 9,7 213 9,7
-EXT 6,8 214 6,8
-EXT 7,8 219 7,8
-EXT 6,9 213 6,9
-EXT 7,9 213 7,9
-EXT 8,9 216 8,9
 EXT 9,9 213 9,9
 PAL 0
 
@@ -7189,19 +5210,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,2),(3,3)
 EXT 8,8 381 8,8
-EXT 6,6 215 6,6
-EXT 7,6 213 7,6
-EXT 8,6 213 8,6
-EXT 9,6 213 9,6
 EXT 7,7 213 7,7
-EXT 8,7 217 8,7
-EXT 9,7 213 9,7
-EXT 6,8 214 6,8
-EXT 9,8 218 9,8
-EXT 6,9 213 6,9
 EXT 7,9 213 7,9
-EXT 8,9 216 8,9
-EXT 9,9 213 9,9
+EXT 6,8 214 6,8
 PAL 0
 
 ROOM 220
@@ -7222,21 +5233,16 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (2,1),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
+END win 7,6
 END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
 END win 7,8
+END win 8,6
+END win 8,7
 END win 8,8
+END win 9,6
+END win 9,7
 END win 9,8
-END win 6,9
-END win 7,9
-END win 8,9
 END win 9,9
 PAL 0
 
@@ -7283,19 +5289,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,1),(3,2)
 EXT 8,7 357 8,7
-EXT 7,6 221 7,6
-EXT 8,6 223 8,6
-EXT 9,6 221 9,6
-EXT 6,7 221 6,7
-EXT 7,7 225 7,7
-EXT 9,7 224 9,7
-EXT 6,8 221 6,8
+EXT 8,9 221 8,9
 EXT 7,8 221 7,8
 EXT 9,8 221 9,8
-EXT 6,9 221 6,9
-EXT 7,9 221 7,9
-EXT 8,9 221 8,9
-EXT 9,9 221 9,9
 PAL 0
 
 ROOM 223
@@ -7319,17 +5315,6 @@ NAME Level 1 stand at (3,1) crates (1,1),(3,2)
 EXT 8,7 388 8,7
 EXT 7,6 221 7,6
 EXT 9,6 221 9,6
-EXT 6,7 221 6,7
-EXT 7,7 225 7,7
-EXT 9,7 224 9,7
-EXT 6,8 221 6,8
-EXT 7,8 221 7,8
-EXT 8,8 222 8,8
-EXT 9,8 221 9,8
-EXT 6,9 221 6,9
-EXT 7,9 221 7,9
-EXT 8,9 221 8,9
-EXT 9,9 221 9,9
 PAL 0
 
 ROOM 224
@@ -7351,19 +5336,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,1),(3,2)
 EXT 8,7 340 8,7
-EXT 7,6 221 7,6
-EXT 8,6 223 8,6
 EXT 9,6 221 9,6
-EXT 6,7 221 6,7
-EXT 7,7 225 7,7
-EXT 6,8 221 6,8
-EXT 7,8 221 7,8
-EXT 8,8 222 8,8
 EXT 9,8 221 9,8
-EXT 6,9 221 6,9
-EXT 7,9 221 7,9
-EXT 8,9 221 8,9
-EXT 9,9 221 9,9
 PAL 0
 
 ROOM 225
@@ -7386,18 +5360,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,1),(3,2)
 EXT 8,7 391 8,7
 EXT 7,6 221 7,6
-EXT 8,6 223 8,6
-EXT 9,6 221 9,6
-EXT 6,7 221 6,7
-EXT 9,7 224 9,7
-EXT 6,8 221 6,8
 EXT 7,8 221 7,8
-EXT 8,8 222 8,8
-EXT 9,8 221 9,8
-EXT 6,9 221 6,9
-EXT 7,9 221 7,9
-EXT 8,9 221 8,9
-EXT 9,9 221 9,9
+EXT 6,7 221 6,7
 PAL 0
 
 ROOM 226
@@ -7443,18 +5407,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,1),(2,4)
 EXT 7,9 392 7,9
-EXT 6,6 230 6,6
-EXT 8,6 229 8,6
-EXT 9,6 226 9,6
-EXT 6,7 226 6,7
-EXT 7,7 226 7,7
-EXT 8,7 226 8,7
-EXT 9,7 226 9,7
-EXT 6,8 226 6,8
-EXT 7,8 226 7,8
 EXT 8,8 226 8,8
-EXT 9,8 226 9,8
-EXT 6,9 228 6,9
 EXT 9,9 226 9,9
 PAL 0
 
@@ -7477,19 +5430,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,1),(2,4)
 EXT 7,9 370 7,9
-EXT 6,6 230 6,6
-EXT 8,6 229 8,6
-EXT 9,6 226 9,6
-EXT 6,7 226 6,7
-EXT 7,7 226 7,7
-EXT 8,7 226 8,7
-EXT 9,7 226 9,7
 EXT 6,8 226 6,8
-EXT 7,8 226 7,8
-EXT 8,8 226 8,8
-EXT 9,8 226 9,8
-EXT 8,9 227 8,9
-EXT 9,9 226 9,9
 PAL 0
 
 ROOM 229
@@ -7511,19 +5452,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(2,4)
 EXT 7,6 395 7,6
-EXT 6,6 230 6,6
-EXT 9,6 226 9,6
-EXT 6,7 226 6,7
-EXT 7,7 226 7,7
 EXT 8,7 226 8,7
-EXT 9,7 226 9,7
-EXT 6,8 226 6,8
-EXT 7,8 226 7,8
-EXT 8,8 226 8,8
-EXT 9,8 226 9,8
-EXT 6,9 228 6,9
-EXT 8,9 227 8,9
-EXT 9,9 226 9,9
+EXT 9,6 226 9,6
 PAL 0
 
 ROOM 230
@@ -7545,19 +5475,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(2,4)
 EXT 7,6 70 7,6
-EXT 8,6 229 8,6
-EXT 9,6 226 9,6
 EXT 6,7 226 6,7
-EXT 7,7 226 7,7
-EXT 8,7 226 8,7
-EXT 9,7 226 9,7
-EXT 6,8 226 6,8
-EXT 7,8 226 7,8
-EXT 8,8 226 8,8
-EXT 9,8 226 9,8
-EXT 6,9 228 6,9
-EXT 8,9 227 8,9
-EXT 9,9 226 9,9
 PAL 0
 
 ROOM 231
@@ -7601,18 +5519,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(4,1)
 EXT 7,9 398 7,9
-EXT 6,6 231 6,6
-EXT 7,6 231 7,6
-EXT 8,6 231 8,6
-EXT 6,7 231 6,7
-EXT 7,7 231 7,7
-EXT 8,7 231 8,7
-EXT 9,7 231 9,7
-EXT 6,8 231 6,8
-EXT 7,8 231 7,8
 EXT 8,8 231 8,8
-EXT 9,8 231 9,8
-EXT 6,9 233 6,9
 EXT 9,9 231 9,9
 PAL 0
 
@@ -7635,19 +5542,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(4,1)
 EXT 7,9 401 7,9
-EXT 6,6 231 6,6
-EXT 7,6 231 7,6
-EXT 8,6 231 8,6
-EXT 6,7 231 6,7
-EXT 7,7 231 7,7
-EXT 8,7 231 8,7
-EXT 9,7 231 9,7
 EXT 6,8 231 6,8
-EXT 7,8 231 7,8
-EXT 8,8 231 8,8
-EXT 9,8 231 9,8
-EXT 8,9 232 8,9
-EXT 9,9 231 9,9
 PAL 0
 
 ROOM 234
@@ -7691,19 +5586,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (1,4),(3,1)
 EXT 8,6 393 8,6
-EXT 6,6 234 6,6
-EXT 7,6 236 7,6
-EXT 6,7 234 6,7
-EXT 7,7 234 7,7
-EXT 8,7 234 8,7
 EXT 9,7 234 9,7
-EXT 6,8 234 6,8
-EXT 7,8 234 7,8
-EXT 8,8 234 8,8
-EXT 9,8 234 9,8
-EXT 7,9 234 7,9
-EXT 8,9 234 8,9
-EXT 9,9 234 9,9
 PAL 0
 
 ROOM 236
@@ -7725,19 +5608,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (1,4),(3,1)
 EXT 8,6 398 8,6
-EXT 6,6 234 6,6
-EXT 9,6 235 9,6
-EXT 6,7 234 6,7
 EXT 7,7 234 7,7
-EXT 8,7 234 8,7
-EXT 9,7 234 9,7
-EXT 6,8 234 6,8
-EXT 7,8 234 7,8
-EXT 8,8 234 8,8
-EXT 9,8 234 9,8
-EXT 7,9 234 7,9
-EXT 8,9 234 8,9
-EXT 9,9 234 9,9
+EXT 6,6 234 6,6
 PAL 0
 
 ROOM 237
@@ -7783,19 +5655,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (3,1),(3,4)
 EXT 8,6 367 8,6
-EXT 6,6 237 6,6
-EXT 7,6 239 7,6
-EXT 6,7 237 6,7
-EXT 7,7 237 7,7
-EXT 8,7 237 8,7
 EXT 9,7 237 9,7
-EXT 6,8 237 6,8
-EXT 7,8 237 7,8
-EXT 8,8 237 8,8
-EXT 9,8 237 9,8
-EXT 6,9 237 6,9
-EXT 7,9 241 7,9
-EXT 9,9 240 9,9
 PAL 0
 
 ROOM 239
@@ -7817,19 +5677,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (3,1),(3,4)
 EXT 8,6 399 8,6
-EXT 6,6 237 6,6
-EXT 9,6 238 9,6
-EXT 6,7 237 6,7
 EXT 7,7 237 7,7
-EXT 8,7 237 8,7
-EXT 9,7 237 9,7
-EXT 6,8 237 6,8
-EXT 7,8 237 7,8
-EXT 8,8 237 8,8
-EXT 9,8 237 9,8
-EXT 6,9 237 6,9
-EXT 7,9 241 7,9
-EXT 9,9 240 9,9
+EXT 6,6 237 6,6
 PAL 0
 
 ROOM 240
@@ -7851,19 +5700,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,1),(3,4)
 EXT 8,9 71 8,9
-EXT 6,6 237 6,6
-EXT 7,6 239 7,6
-EXT 9,6 238 9,6
-EXT 6,7 237 6,7
-EXT 7,7 237 7,7
-EXT 8,7 237 8,7
-EXT 9,7 237 9,7
-EXT 6,8 237 6,8
-EXT 7,8 237 7,8
-EXT 8,8 237 8,8
 EXT 9,8 237 9,8
-EXT 6,9 237 6,9
-EXT 7,9 241 7,9
 PAL 0
 
 ROOM 241
@@ -7885,19 +5722,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (3,1),(3,4)
 EXT 8,9 402 8,9
-EXT 6,6 237 6,6
-EXT 7,6 239 7,6
-EXT 9,6 238 9,6
-EXT 6,7 237 6,7
-EXT 7,7 237 7,7
-EXT 8,7 237 8,7
-EXT 9,7 237 9,7
-EXT 6,8 237 6,8
 EXT 7,8 237 7,8
-EXT 8,8 237 8,8
-EXT 9,8 237 9,8
 EXT 6,9 237 6,9
-EXT 9,9 240 9,9
 PAL 0
 
 ROOM 242
@@ -7943,17 +5769,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,4),(3,3)
 EXT 8,8 88 8,8
-EXT 6,6 242 6,6
-EXT 7,6 242 7,6
-EXT 8,6 242 8,6
-EXT 9,6 242 9,6
-EXT 6,7 242 6,7
-EXT 7,7 242 7,7
-EXT 8,7 244 8,7
-EXT 9,7 242 9,7
-EXT 6,8 242 6,8
-EXT 7,8 246 7,8
-EXT 9,8 245 9,8
 EXT 7,9 242 7,9
 EXT 9,9 242 9,9
 PAL 0
@@ -7977,19 +5792,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,4),(3,3)
 EXT 8,8 405 8,8
-EXT 6,6 242 6,6
-EXT 7,6 242 7,6
 EXT 8,6 242 8,6
-EXT 9,6 242 9,6
-EXT 6,7 242 6,7
 EXT 7,7 242 7,7
 EXT 9,7 242 9,7
-EXT 6,8 242 6,8
-EXT 7,8 246 7,8
-EXT 9,8 245 9,8
-EXT 7,9 242 7,9
-EXT 8,9 243 8,9
-EXT 9,9 242 9,9
 PAL 0
 
 ROOM 245
@@ -8011,18 +5816,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (1,4),(3,3)
 EXT 8,8 411 8,8
-EXT 6,6 242 6,6
-EXT 7,6 242 7,6
-EXT 8,6 242 8,6
-EXT 9,6 242 9,6
-EXT 6,7 242 6,7
-EXT 7,7 242 7,7
-EXT 8,7 244 8,7
 EXT 9,7 242 9,7
-EXT 6,8 242 6,8
-EXT 7,8 246 7,8
-EXT 7,9 242 7,9
-EXT 8,9 243 8,9
 EXT 9,9 242 9,9
 PAL 0
 
@@ -8045,19 +5839,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,4),(3,3)
 EXT 8,8 413 8,8
-EXT 6,6 242 6,6
-EXT 7,6 242 7,6
-EXT 8,6 242 8,6
-EXT 9,6 242 9,6
-EXT 6,7 242 6,7
 EXT 7,7 242 7,7
-EXT 8,7 244 8,7
-EXT 9,7 242 9,7
-EXT 6,8 242 6,8
-EXT 9,8 245 9,8
 EXT 7,9 242 7,9
-EXT 8,9 243 8,9
-EXT 9,9 242 9,9
+EXT 6,8 242 6,8
 PAL 0
 
 ROOM 247
@@ -8103,18 +5887,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (3,3),(3,4)
 EXT 8,8 154 8,8
-EXT 6,6 247 6,6
-EXT 7,6 247 7,6
-EXT 8,6 247 8,6
-EXT 9,6 247 9,6
-EXT 6,7 247 6,7
-EXT 7,7 247 7,7
-EXT 8,7 247 8,7
 EXT 9,7 247 9,7
-EXT 6,8 247 6,8
-EXT 7,8 249 7,8
-EXT 6,9 247 6,9
-EXT 7,9 251 7,9
 EXT 9,9 250 9,9
 PAL 0
 
@@ -8137,19 +5910,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (3,3),(3,4)
 EXT 8,8 416 8,8
-EXT 6,6 247 6,6
-EXT 7,6 247 7,6
-EXT 8,6 247 8,6
-EXT 9,6 247 9,6
-EXT 6,7 247 6,7
 EXT 7,7 247 7,7
-EXT 8,7 247 8,7
-EXT 9,7 247 9,7
-EXT 6,8 247 6,8
-EXT 9,8 248 9,8
-EXT 6,9 247 6,9
 EXT 7,9 251 7,9
-EXT 9,9 250 9,9
+EXT 6,8 247 6,8
 PAL 0
 
 ROOM 250
@@ -8171,19 +5934,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,3),(3,4)
 EXT 8,9 74 8,9
-EXT 6,6 247 6,6
-EXT 7,6 247 7,6
-EXT 8,6 247 8,6
-EXT 9,6 247 9,6
-EXT 6,7 247 6,7
-EXT 7,7 247 7,7
-EXT 8,7 247 8,7
-EXT 9,7 247 9,7
-EXT 6,8 247 6,8
-EXT 7,8 249 7,8
 EXT 9,8 248 9,8
-EXT 6,9 247 6,9
-EXT 7,9 251 7,9
 PAL 0
 
 ROOM 251
@@ -8205,19 +5956,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (3,3),(3,4)
 EXT 8,9 421 8,9
-EXT 6,6 247 6,6
-EXT 7,6 247 7,6
-EXT 8,6 247 8,6
-EXT 9,6 247 9,6
-EXT 6,7 247 6,7
-EXT 7,7 247 7,7
-EXT 8,7 247 8,7
-EXT 9,7 247 9,7
-EXT 6,8 247 6,8
 EXT 7,8 249 7,8
-EXT 9,8 248 9,8
 EXT 6,9 247 6,9
-EXT 9,9 250 9,9
 PAL 0
 
 ROOM 252
@@ -8283,19 +6023,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(2,4)
 EXT 7,8 425 7,8
-EXT 6,6 253 6,6
-EXT 7,6 253 7,6
-EXT 8,6 253 8,6
-EXT 9,6 253 9,6
-EXT 6,7 253 6,7
-EXT 7,7 253 7,7
 EXT 8,7 253 8,7
-EXT 9,7 253 9,7
-EXT 6,8 255 6,8
-EXT 9,8 253 9,8
-EXT 6,9 257 6,9
 EXT 8,9 256 8,9
-EXT 9,9 253 9,9
+EXT 9,8 253 9,8
 PAL 0
 
 ROOM 255
@@ -8317,19 +6047,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(2,4)
 EXT 7,8 78 7,8
-EXT 6,6 253 6,6
-EXT 7,6 253 7,6
-EXT 8,6 253 8,6
-EXT 9,6 253 9,6
 EXT 6,7 253 6,7
-EXT 7,7 253 7,7
-EXT 8,7 253 8,7
-EXT 9,7 253 9,7
-EXT 8,8 254 8,8
-EXT 9,8 253 9,8
 EXT 6,9 257 6,9
-EXT 8,9 256 8,9
-EXT 9,9 253 9,9
 PAL 0
 
 ROOM 256
@@ -8351,18 +6070,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,3),(2,4)
 EXT 7,9 409 7,9
-EXT 6,6 253 6,6
-EXT 7,6 253 7,6
-EXT 8,6 253 8,6
-EXT 9,6 253 9,6
-EXT 6,7 253 6,7
-EXT 7,7 253 7,7
-EXT 8,7 253 8,7
-EXT 9,7 253 9,7
-EXT 6,8 255 6,8
 EXT 8,8 254 8,8
-EXT 9,8 253 9,8
-EXT 6,9 257 6,9
 EXT 9,9 253 9,9
 PAL 0
 
@@ -8385,19 +6093,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,3),(2,4)
 EXT 7,9 152 7,9
-EXT 6,6 253 6,6
-EXT 7,6 253 7,6
-EXT 8,6 253 8,6
-EXT 9,6 253 9,6
-EXT 6,7 253 6,7
-EXT 7,7 253 7,7
-EXT 8,7 253 8,7
-EXT 9,7 253 9,7
 EXT 6,8 255 6,8
-EXT 8,8 254 8,8
-EXT 9,8 253 9,8
-EXT 8,9 256 8,9
-EXT 9,9 253 9,9
 PAL 0
 
 ROOM 258
@@ -8443,18 +6139,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(4,3)
 EXT 7,9 413 7,9
-EXT 6,6 258 6,6
-EXT 7,6 258 7,6
-EXT 8,6 258 8,6
-EXT 9,6 258 9,6
-EXT 6,7 258 6,7
-EXT 7,7 258 7,7
-EXT 8,7 258 8,7
-EXT 9,7 262 9,7
-EXT 6,8 258 6,8
-EXT 7,8 258 7,8
 EXT 8,8 258 8,8
-EXT 6,9 260 6,9
 EXT 9,9 261 9,9
 PAL 0
 
@@ -8477,19 +6162,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(4,3)
 EXT 7,9 418 7,9
-EXT 6,6 258 6,6
-EXT 7,6 258 7,6
-EXT 8,6 258 8,6
-EXT 9,6 258 9,6
-EXT 6,7 258 6,7
-EXT 7,7 258 7,7
-EXT 8,7 258 8,7
-EXT 9,7 262 9,7
 EXT 6,8 258 6,8
-EXT 7,8 258 7,8
-EXT 8,8 258 8,8
-EXT 8,9 259 8,9
-EXT 9,9 261 9,9
 PAL 0
 
 ROOM 261
@@ -8511,18 +6184,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,4),(4,3)
 EXT 9,8 86 9,8
-EXT 6,6 258 6,6
-EXT 7,6 258 7,6
-EXT 8,6 258 8,6
-EXT 9,6 258 9,6
-EXT 6,7 258 6,7
-EXT 7,7 258 7,7
-EXT 8,7 258 8,7
-EXT 9,7 262 9,7
-EXT 6,8 258 6,8
-EXT 7,8 258 7,8
-EXT 8,8 258 8,8
-EXT 6,9 260 6,9
 EXT 8,9 259 8,9
 PAL 0
 
@@ -8545,19 +6206,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,4),(4,3)
 EXT 9,8 429 9,8
-EXT 6,6 258 6,6
-EXT 7,6 258 7,6
-EXT 8,6 258 8,6
 EXT 9,6 258 9,6
-EXT 6,7 258 6,7
-EXT 7,7 258 7,7
 EXT 8,7 258 8,7
-EXT 6,8 258 6,8
-EXT 7,8 258 7,8
-EXT 8,8 258 8,8
-EXT 6,9 260 6,9
-EXT 8,9 259 8,9
-EXT 9,9 261 9,9
 PAL 0
 
 ROOM 263
@@ -8603,19 +6253,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,4),(2,2)
 EXT 7,7 392 7,7
-EXT 6,6 263 6,6
-EXT 7,6 265 7,6
-EXT 8,6 263 8,6
-EXT 9,6 263 9,6
-EXT 6,7 267 6,7
-EXT 8,7 266 8,7
-EXT 9,7 263 9,7
+EXT 7,9 263 7,9
 EXT 6,8 263 6,8
 EXT 8,8 263 8,8
-EXT 9,8 263 9,8
-EXT 7,9 263 7,9
-EXT 8,9 263 8,9
-EXT 9,9 263 9,9
 PAL 0
 
 ROOM 265
@@ -8639,17 +6279,6 @@ NAME Level 1 stand at (2,1) crates (1,4),(2,2)
 EXT 7,7 410 7,7
 EXT 6,6 263 6,6
 EXT 8,6 263 8,6
-EXT 9,6 263 9,6
-EXT 6,7 267 6,7
-EXT 8,7 266 8,7
-EXT 9,7 263 9,7
-EXT 6,8 263 6,8
-EXT 7,8 264 7,8
-EXT 8,8 263 8,8
-EXT 9,8 263 9,8
-EXT 7,9 263 7,9
-EXT 8,9 263 8,9
-EXT 9,9 263 9,9
 PAL 0
 
 ROOM 266
@@ -8671,19 +6300,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,4),(2,2)
 EXT 7,7 432 7,7
-EXT 6,6 263 6,6
-EXT 7,6 265 7,6
 EXT 8,6 263 8,6
-EXT 9,6 263 9,6
-EXT 6,7 267 6,7
-EXT 9,7 263 9,7
-EXT 6,8 263 6,8
-EXT 7,8 264 7,8
 EXT 8,8 263 8,8
-EXT 9,8 263 9,8
-EXT 7,9 263 7,9
-EXT 8,9 263 8,9
-EXT 9,9 263 9,9
+EXT 9,7 263 9,7
 PAL 0
 
 ROOM 267
@@ -8706,18 +6325,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,4),(2,2)
 EXT 7,7 91 7,7
 EXT 6,6 263 6,6
-EXT 7,6 265 7,6
-EXT 8,6 263 8,6
-EXT 9,6 263 9,6
-EXT 8,7 266 8,7
-EXT 9,7 263 9,7
 EXT 6,8 263 6,8
-EXT 7,8 264 7,8
-EXT 8,8 263 8,8
-EXT 9,8 263 9,8
-EXT 7,9 263 7,9
-EXT 8,9 263 8,9
-EXT 9,9 263 9,9
 PAL 0
 
 ROOM 268
@@ -8763,18 +6371,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,2),(2,4)
 EXT 7,9 432 7,9
-EXT 6,6 272 6,6
-EXT 7,6 268 7,6
-EXT 8,6 268 8,6
-EXT 9,6 268 9,6
-EXT 7,7 268 7,7
-EXT 8,7 268 8,7
-EXT 9,7 268 9,7
-EXT 6,8 271 6,8
-EXT 7,8 268 7,8
 EXT 8,8 268 8,8
-EXT 9,8 268 9,8
-EXT 6,9 270 6,9
 EXT 9,9 268 9,9
 PAL 0
 
@@ -8797,19 +6394,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,2),(2,4)
 EXT 7,9 375 7,9
-EXT 6,6 272 6,6
-EXT 7,6 268 7,6
-EXT 8,6 268 8,6
-EXT 9,6 268 9,6
-EXT 7,7 268 7,7
-EXT 8,7 268 8,7
-EXT 9,7 268 9,7
 EXT 6,8 271 6,8
-EXT 7,8 268 7,8
-EXT 8,8 268 8,8
-EXT 9,8 268 9,8
-EXT 8,9 269 8,9
-EXT 9,9 268 9,9
 PAL 0
 
 ROOM 271
@@ -8831,19 +6416,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(2,4)
 EXT 6,7 395 6,7
-EXT 6,6 272 6,6
-EXT 7,6 268 7,6
-EXT 8,6 268 8,6
-EXT 9,6 268 9,6
-EXT 7,7 268 7,7
-EXT 8,7 268 8,7
-EXT 9,7 268 9,7
-EXT 7,8 268 7,8
-EXT 8,8 268 8,8
-EXT 9,8 268 9,8
 EXT 6,9 270 6,9
-EXT 8,9 269 8,9
-EXT 9,9 268 9,9
+EXT 7,8 268 7,8
 PAL 0
 
 ROOM 272
@@ -8866,18 +6440,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(2,4)
 EXT 6,7 428 6,7
 EXT 7,6 268 7,6
-EXT 8,6 268 8,6
-EXT 9,6 268 9,6
-EXT 7,7 268 7,7
-EXT 8,7 268 8,7
-EXT 9,7 268 9,7
-EXT 6,8 271 6,8
-EXT 7,8 268 7,8
-EXT 8,8 268 8,8
-EXT 9,8 268 9,8
-EXT 6,9 270 6,9
-EXT 8,9 269 8,9
-EXT 9,9 268 9,9
 PAL 0
 
 ROOM 273
@@ -8898,21 +6460,18 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (1,4),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
-END win 7,8
-END win 8,8
-END win 9,8
 END win 6,9
+END win 7,7
+END win 7,8
 END win 7,9
+END win 8,6
+END win 8,7
+END win 8,8
 END win 8,9
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -8934,21 +6493,16 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (3,4),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
-END win 7,8
-END win 8,8
-END win 9,8
 END win 6,9
+END win 7,7
+END win 7,8
 END win 7,9
+END win 8,6
+END win 8,7
+END win 8,8
 END win 8,9
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -8995,19 +6549,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (3,2),(4,4)
 EXT 8,7 402 8,7
-EXT 6,6 275 6,6
-EXT 7,6 275 7,6
-EXT 8,6 277 8,6
-EXT 9,6 275 9,6
-EXT 6,7 275 6,7
-EXT 7,7 279 7,7
-EXT 9,7 278 9,7
-EXT 6,8 275 6,8
+EXT 8,9 275 8,9
 EXT 7,8 275 7,8
 EXT 9,8 275 9,8
-EXT 6,9 275 6,9
-EXT 7,9 275 7,9
-EXT 8,9 275 8,9
 PAL 0
 
 ROOM 277
@@ -9029,19 +6573,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (3,2),(4,4)
 EXT 8,7 422 8,7
-EXT 6,6 275 6,6
 EXT 7,6 275 7,6
 EXT 9,6 275 9,6
-EXT 6,7 275 6,7
-EXT 7,7 279 7,7
-EXT 9,7 278 9,7
-EXT 6,8 275 6,8
-EXT 7,8 275 7,8
-EXT 8,8 276 8,8
-EXT 9,8 275 9,8
-EXT 6,9 275 6,9
-EXT 7,9 275 7,9
-EXT 8,9 275 8,9
 PAL 0
 
 ROOM 278
@@ -9063,19 +6596,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,2),(4,4)
 EXT 8,7 364 8,7
-EXT 6,6 275 6,6
-EXT 7,6 275 7,6
-EXT 8,6 277 8,6
 EXT 9,6 275 9,6
-EXT 6,7 275 6,7
-EXT 7,7 279 7,7
-EXT 6,8 275 6,8
-EXT 7,8 275 7,8
-EXT 8,8 276 8,8
 EXT 9,8 275 9,8
-EXT 6,9 275 6,9
-EXT 7,9 275 7,9
-EXT 8,9 275 8,9
 PAL 0
 
 ROOM 279
@@ -9097,19 +6619,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,2),(4,4)
 EXT 8,7 435 8,7
-EXT 6,6 275 6,6
 EXT 7,6 275 7,6
-EXT 8,6 277 8,6
-EXT 9,6 275 9,6
-EXT 6,7 275 6,7
-EXT 9,7 278 9,7
-EXT 6,8 275 6,8
 EXT 7,8 275 7,8
-EXT 8,8 276 8,8
-EXT 9,8 275 9,8
-EXT 6,9 275 6,9
-EXT 7,9 275 7,9
-EXT 8,9 275 8,9
+EXT 6,7 275 6,7
 PAL 0
 
 ROOM 280
@@ -9155,19 +6667,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(2,1)
 EXT 6,8 343 6,8
-EXT 6,6 284 6,6
-EXT 8,6 283 8,6
-EXT 9,6 280 9,6
-EXT 6,7 282 6,7
-EXT 7,7 280 7,7
-EXT 8,7 280 8,7
-EXT 9,7 280 9,7
-EXT 7,8 280 7,8
-EXT 8,8 280 8,8
-EXT 9,8 280 9,8
 EXT 7,9 280 7,9
-EXT 8,9 280 8,9
-EXT 9,9 280 9,9
 PAL 0
 
 ROOM 282
@@ -9190,18 +6690,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(2,1)
 EXT 6,8 392 6,8
 EXT 6,6 284 6,6
-EXT 8,6 283 8,6
-EXT 9,6 280 9,6
 EXT 7,7 280 7,7
-EXT 8,7 280 8,7
-EXT 9,7 280 9,7
-EXT 7,8 280 7,8
-EXT 8,8 280 8,8
-EXT 9,8 280 9,8
-EXT 6,9 281 6,9
-EXT 7,9 280 7,9
-EXT 8,9 280 8,9
-EXT 9,9 280 9,9
 PAL 0
 
 ROOM 283
@@ -9223,19 +6712,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,3),(2,1)
 EXT 7,6 436 7,6
-EXT 6,6 284 6,6
-EXT 9,6 280 9,6
-EXT 6,7 282 6,7
-EXT 7,7 280 7,7
 EXT 8,7 280 8,7
-EXT 9,7 280 9,7
-EXT 7,8 280 7,8
-EXT 8,8 280 8,8
-EXT 9,8 280 9,8
-EXT 6,9 281 6,9
-EXT 7,9 280 7,9
-EXT 8,9 280 8,9
-EXT 9,9 280 9,9
+EXT 9,6 280 9,6
 PAL 0
 
 ROOM 284
@@ -9257,19 +6735,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,3),(2,1)
 EXT 7,6 101 7,6
-EXT 8,6 283 8,6
-EXT 9,6 280 9,6
 EXT 6,7 282 6,7
-EXT 7,7 280 7,7
-EXT 8,7 280 8,7
-EXT 9,7 280 9,7
-EXT 7,8 280 7,8
-EXT 8,8 280 8,8
-EXT 9,8 280 9,8
-EXT 6,9 281 6,9
-EXT 7,9 280 7,9
-EXT 8,9 280 8,9
-EXT 9,9 280 9,9
 PAL 0
 
 ROOM 285
@@ -9313,19 +6779,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(4,1)
 EXT 6,8 350 6,8
-EXT 6,6 285 6,6
-EXT 7,6 285 7,6
-EXT 8,6 285 8,6
-EXT 6,7 287 6,7
-EXT 7,7 285 7,7
-EXT 8,7 285 8,7
-EXT 9,7 285 9,7
-EXT 7,8 285 7,8
-EXT 8,8 285 8,8
-EXT 9,8 285 9,8
 EXT 7,9 285 7,9
-EXT 8,9 285 8,9
-EXT 9,9 285 9,9
 PAL 0
 
 ROOM 287
@@ -9348,18 +6802,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(4,1)
 EXT 6,8 398 6,8
 EXT 6,6 285 6,6
-EXT 7,6 285 7,6
-EXT 8,6 285 8,6
 EXT 7,7 285 7,7
-EXT 8,7 285 8,7
-EXT 9,7 285 9,7
-EXT 7,8 285 7,8
-EXT 8,8 285 8,8
-EXT 9,8 285 9,8
-EXT 6,9 286 6,9
-EXT 7,9 285 7,9
-EXT 8,9 285 8,9
-EXT 9,9 285 9,9
 PAL 0
 
 ROOM 288
@@ -9405,19 +6848,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(3,4)
 EXT 6,8 372 6,8
-EXT 6,6 288 6,6
-EXT 7,6 288 7,6
-EXT 8,6 288 8,6
-EXT 9,6 288 9,6
-EXT 6,7 290 6,7
-EXT 7,7 288 7,7
-EXT 8,7 288 8,7
-EXT 9,7 288 9,7
-EXT 7,8 288 7,8
-EXT 8,8 288 8,8
-EXT 9,8 288 9,8
 EXT 7,9 292 7,9
-EXT 9,9 291 9,9
 PAL 0
 
 ROOM 290
@@ -9440,18 +6871,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(3,4)
 EXT 6,8 405 6,8
 EXT 6,6 288 6,6
-EXT 7,6 288 7,6
-EXT 8,6 288 8,6
-EXT 9,6 288 9,6
 EXT 7,7 288 7,7
-EXT 8,7 288 8,7
-EXT 9,7 288 9,7
-EXT 7,8 288 7,8
-EXT 8,8 288 8,8
-EXT 9,8 288 9,8
-EXT 6,9 289 6,9
-EXT 7,9 292 7,9
-EXT 9,9 291 9,9
 PAL 0
 
 ROOM 291
@@ -9473,19 +6893,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,3),(3,4)
 EXT 8,9 426 8,9
-EXT 6,6 288 6,6
-EXT 7,6 288 7,6
-EXT 8,6 288 8,6
-EXT 9,6 288 9,6
-EXT 6,7 290 6,7
-EXT 7,7 288 7,7
-EXT 8,7 288 8,7
-EXT 9,7 288 9,7
-EXT 7,8 288 7,8
-EXT 8,8 288 8,8
 EXT 9,8 288 9,8
-EXT 6,9 289 6,9
-EXT 7,9 292 7,9
 PAL 0
 
 ROOM 292
@@ -9507,19 +6915,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,3),(3,4)
 EXT 8,9 439 8,9
-EXT 6,6 288 6,6
-EXT 7,6 288 7,6
-EXT 8,6 288 8,6
-EXT 9,6 288 9,6
-EXT 6,7 290 6,7
-EXT 7,7 288 7,7
-EXT 8,7 288 8,7
-EXT 9,7 288 9,7
 EXT 7,8 288 7,8
-EXT 8,8 288 8,8
-EXT 9,8 288 9,8
 EXT 6,9 289 6,9
-EXT 9,9 291 9,9
 PAL 0
 
 ROOM 293
@@ -9565,19 +6962,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,3),(2,3)
 EXT 7,8 114 7,8
-EXT 6,6 293 6,6
-EXT 7,6 293 7,6
-EXT 8,6 293 8,6
-EXT 9,6 293 9,6
-EXT 6,7 297 6,7
-EXT 7,7 295 7,7
-EXT 8,7 293 8,7
-EXT 9,7 293 9,7
-EXT 8,8 293 8,8
-EXT 9,8 293 9,8
 EXT 6,9 296 6,9
 EXT 8,9 293 8,9
-EXT 9,9 293 9,9
 PAL 0
 
 ROOM 295
@@ -9599,19 +6985,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,3),(2,3)
 EXT 7,8 425 7,8
-EXT 6,6 293 6,6
 EXT 7,6 293 7,6
-EXT 8,6 293 8,6
-EXT 9,6 293 9,6
 EXT 6,7 297 6,7
 EXT 8,7 293 8,7
-EXT 9,7 293 9,7
-EXT 8,8 293 8,8
-EXT 9,8 293 9,8
-EXT 6,9 296 6,9
-EXT 7,9 294 7,9
-EXT 8,9 293 8,9
-EXT 9,9 293 9,9
 PAL 0
 
 ROOM 296
@@ -9633,19 +7009,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(2,3)
 EXT 6,8 161 6,8
-EXT 6,6 293 6,6
-EXT 7,6 293 7,6
-EXT 8,6 293 8,6
-EXT 9,6 293 9,6
-EXT 6,7 297 6,7
-EXT 7,7 295 7,7
-EXT 8,7 293 8,7
-EXT 9,7 293 9,7
-EXT 8,8 293 8,8
-EXT 9,8 293 9,8
 EXT 7,9 294 7,9
-EXT 8,9 293 8,9
-EXT 9,9 293 9,9
 PAL 0
 
 ROOM 297
@@ -9668,18 +7032,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(2,3)
 EXT 6,8 412 6,8
 EXT 6,6 293 6,6
-EXT 7,6 293 7,6
-EXT 8,6 293 8,6
-EXT 9,6 293 9,6
 EXT 7,7 295 7,7
-EXT 8,7 293 8,7
-EXT 9,7 293 9,7
-EXT 8,8 293 8,8
-EXT 9,8 293 9,8
-EXT 6,9 296 6,9
-EXT 7,9 294 7,9
-EXT 8,9 293 8,9
-EXT 9,9 293 9,9
 PAL 0
 
 ROOM 298
@@ -9725,19 +7078,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(4,3)
 EXT 6,8 382 6,8
-EXT 6,6 298 6,6
-EXT 7,6 298 7,6
-EXT 8,6 298 8,6
-EXT 9,6 298 9,6
-EXT 6,7 300 6,7
-EXT 7,7 298 7,7
-EXT 8,7 298 8,7
-EXT 9,7 302 9,7
-EXT 7,8 298 7,8
-EXT 8,8 298 8,8
 EXT 7,9 298 7,9
-EXT 8,9 298 8,9
-EXT 9,9 301 9,9
 PAL 0
 
 ROOM 300
@@ -9760,18 +7101,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(4,3)
 EXT 6,8 413 6,8
 EXT 6,6 298 6,6
-EXT 7,6 298 7,6
-EXT 8,6 298 8,6
-EXT 9,6 298 9,6
 EXT 7,7 298 7,7
-EXT 8,7 298 8,7
-EXT 9,7 302 9,7
-EXT 7,8 298 7,8
-EXT 8,8 298 8,8
-EXT 6,9 299 6,9
-EXT 7,9 298 7,9
-EXT 8,9 298 8,9
-EXT 9,9 301 9,9
 PAL 0
 
 ROOM 301
@@ -9793,18 +7123,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,3),(4,3)
 EXT 9,8 117 9,8
-EXT 6,6 298 6,6
-EXT 7,6 298 7,6
-EXT 8,6 298 8,6
-EXT 9,6 298 9,6
-EXT 6,7 300 6,7
-EXT 7,7 298 7,7
-EXT 8,7 298 8,7
-EXT 9,7 302 9,7
-EXT 7,8 298 7,8
-EXT 8,8 298 8,8
-EXT 6,9 299 6,9
-EXT 7,9 298 7,9
 EXT 8,9 298 8,9
 PAL 0
 
@@ -9827,19 +7145,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,3),(4,3)
 EXT 9,8 439 9,8
-EXT 6,6 298 6,6
-EXT 7,6 298 7,6
-EXT 8,6 298 8,6
 EXT 9,6 298 9,6
-EXT 6,7 300 6,7
-EXT 7,7 298 7,7
 EXT 8,7 298 8,7
-EXT 7,8 298 7,8
-EXT 8,8 298 8,8
-EXT 6,9 299 6,9
-EXT 7,9 298 7,9
-EXT 8,9 298 8,9
-EXT 9,9 301 9,9
 PAL 0
 
 ROOM 303
@@ -9885,19 +7192,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(2,2)
 EXT 6,7 341 6,7
-EXT 6,6 305 6,6
-EXT 7,6 307 7,6
-EXT 8,6 303 8,6
-EXT 9,6 303 9,6
-EXT 8,7 303 8,7
-EXT 9,7 303 9,7
-EXT 7,8 306 7,8
-EXT 8,8 303 8,8
-EXT 9,8 303 9,8
 EXT 6,9 303 6,9
-EXT 7,9 303 7,9
-EXT 8,9 303 8,9
-EXT 9,9 303 9,9
+EXT 7,8 306 7,8
 PAL 0
 
 ROOM 305
@@ -9920,18 +7216,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(2,2)
 EXT 6,7 113 6,7
 EXT 7,6 307 7,6
-EXT 8,6 303 8,6
-EXT 9,6 303 9,6
-EXT 8,7 303 8,7
-EXT 9,7 303 9,7
-EXT 6,8 304 6,8
-EXT 7,8 306 7,8
-EXT 8,8 303 8,8
-EXT 9,8 303 9,8
-EXT 6,9 303 6,9
-EXT 7,9 303 7,9
-EXT 8,9 303 8,9
-EXT 9,9 303 9,9
 PAL 0
 
 ROOM 306
@@ -9953,19 +7237,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,2),(2,2)
 EXT 7,7 342 7,7
-EXT 6,6 305 6,6
-EXT 7,6 307 7,6
-EXT 8,6 303 8,6
-EXT 9,6 303 9,6
-EXT 8,7 303 8,7
-EXT 9,7 303 9,7
+EXT 7,9 303 7,9
 EXT 6,8 304 6,8
 EXT 8,8 303 8,8
-EXT 9,8 303 9,8
-EXT 6,9 303 6,9
-EXT 7,9 303 7,9
-EXT 8,9 303 8,9
-EXT 9,9 303 9,9
 PAL 0
 
 ROOM 307
@@ -9989,17 +7263,6 @@ NAME Level 1 stand at (2,1) crates (1,2),(2,2)
 EXT 7,7 159 7,7
 EXT 6,6 305 6,6
 EXT 8,6 303 8,6
-EXT 9,6 303 9,6
-EXT 8,7 303 8,7
-EXT 9,7 303 9,7
-EXT 6,8 304 6,8
-EXT 7,8 306 7,8
-EXT 8,8 303 8,8
-EXT 9,8 303 9,8
-EXT 6,9 303 6,9
-EXT 7,9 303 7,9
-EXT 8,9 303 8,9
-EXT 9,9 303 9,9
 PAL 0
 
 ROOM 308
@@ -10040,21 +7303,17 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (1,2),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
-END win 7,8
-END win 8,8
-END win 9,8
 END win 6,9
-END win 7,9
-END win 8,9
+END win 7,6
+END win 7,7
+END win 7,8
+END win 8,6
+END win 8,7
+END win 8,8
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -10076,21 +7335,15 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (3,2),(4,2)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
+END win 7,6
 END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
 END win 7,8
+END win 8,7
 END win 8,8
-END win 9,8
-END win 6,9
-END win 7,9
 END win 8,9
+END win 9,7
+END win 9,8
 END win 9,9
 PAL 0
 
@@ -10112,22 +7365,14 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (4,2),(4,3)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
 END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
 END win 7,8
+END win 8,6
+END win 8,7
 END win 8,8
-END win 9,8
-END win 6,9
-END win 7,9
 END win 8,9
-END win 9,9
+END win 9,7
+END win 9,8
 PAL 0
 
 ROOM 312
@@ -10173,17 +7418,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (3,3),(4,1)
 EXT 8,8 353 8,8
-EXT 6,6 312 6,6
-EXT 7,6 312 7,6
-EXT 8,6 312 8,6
-EXT 6,7 312 6,7
-EXT 7,7 312 7,7
-EXT 8,7 314 8,7
-EXT 9,7 312 9,7
-EXT 6,8 312 6,8
-EXT 7,8 316 7,8
-EXT 9,8 315 9,8
-EXT 6,9 312 6,9
 EXT 7,9 312 7,9
 EXT 9,9 312 9,9
 PAL 0
@@ -10207,19 +7441,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (3,3),(4,1)
 EXT 8,8 399 8,8
-EXT 6,6 312 6,6
-EXT 7,6 312 7,6
 EXT 8,6 312 8,6
-EXT 6,7 312 6,7
 EXT 7,7 312 7,7
 EXT 9,7 312 9,7
-EXT 6,8 312 6,8
-EXT 7,8 316 7,8
-EXT 9,8 315 9,8
-EXT 6,9 312 6,9
-EXT 7,9 312 7,9
-EXT 8,9 313 8,9
-EXT 9,9 312 9,9
 PAL 0
 
 ROOM 315
@@ -10241,18 +7465,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (3,3),(4,1)
 EXT 8,8 149 8,8
-EXT 6,6 312 6,6
-EXT 7,6 312 7,6
-EXT 8,6 312 8,6
-EXT 6,7 312 6,7
-EXT 7,7 312 7,7
-EXT 8,7 314 8,7
 EXT 9,7 312 9,7
-EXT 6,8 312 6,8
-EXT 7,8 316 7,8
-EXT 6,9 312 6,9
-EXT 7,9 312 7,9
-EXT 8,9 313 8,9
 EXT 9,9 312 9,9
 PAL 0
 
@@ -10275,19 +7488,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (3,3),(4,1)
 EXT 8,8 442 8,8
-EXT 6,6 312 6,6
-EXT 7,6 312 7,6
-EXT 8,6 312 8,6
-EXT 6,7 312 6,7
 EXT 7,7 312 7,7
-EXT 8,7 314 8,7
-EXT 9,7 312 9,7
-EXT 6,8 312 6,8
-EXT 9,8 315 9,8
-EXT 6,9 312 6,9
 EXT 7,9 312 7,9
-EXT 8,9 313 8,9
-EXT 9,9 312 9,9
+EXT 6,8 312 6,8
 PAL 0
 
 ROOM 317
@@ -10333,17 +7536,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (3,3),(4,3)
 EXT 8,8 127 8,8
-EXT 6,6 317 6,6
-EXT 7,6 317 7,6
-EXT 8,6 317 8,6
-EXT 9,6 317 9,6
-EXT 6,7 317 6,7
-EXT 7,7 317 7,7
-EXT 8,7 319 8,7
-EXT 9,7 321 9,7
-EXT 6,8 317 6,8
-EXT 7,8 317 7,8
-EXT 6,9 317 6,9
 EXT 7,9 317 7,9
 EXT 9,9 320 9,9
 PAL 0
@@ -10367,19 +7559,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (3,3),(4,3)
 EXT 8,8 416 8,8
-EXT 6,6 317 6,6
-EXT 7,6 317 7,6
 EXT 8,6 317 8,6
-EXT 9,6 317 9,6
-EXT 6,7 317 6,7
 EXT 7,7 317 7,7
 EXT 9,7 321 9,7
-EXT 6,8 317 6,8
-EXT 7,8 317 7,8
-EXT 6,9 317 6,9
-EXT 7,9 317 7,9
-EXT 8,9 318 8,9
-EXT 9,9 320 9,9
 PAL 0
 
 ROOM 320
@@ -10401,18 +7583,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,3),(4,3)
 EXT 9,8 125 9,8
-EXT 6,6 317 6,6
-EXT 7,6 317 7,6
-EXT 8,6 317 8,6
-EXT 9,6 317 9,6
-EXT 6,7 317 6,7
-EXT 7,7 317 7,7
-EXT 8,7 319 8,7
-EXT 9,7 321 9,7
-EXT 6,8 317 6,8
-EXT 7,8 317 7,8
-EXT 6,9 317 6,9
-EXT 7,9 317 7,9
 EXT 8,9 318 8,9
 PAL 0
 
@@ -10435,19 +7605,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,3),(4,3)
 EXT 9,8 423 9,8
-EXT 6,6 317 6,6
-EXT 7,6 317 7,6
-EXT 8,6 317 8,6
 EXT 9,6 317 9,6
-EXT 6,7 317 6,7
-EXT 7,7 317 7,7
 EXT 8,7 319 8,7
-EXT 6,8 317 6,8
-EXT 7,8 317 7,8
-EXT 6,9 317 6,9
-EXT 7,9 317 7,9
-EXT 8,9 318 8,9
-EXT 9,9 320 9,9
 PAL 0
 
 ROOM 322
@@ -10493,19 +7652,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (3,1),(4,3)
 EXT 8,6 377 8,6
-EXT 6,6 322 6,6
-EXT 7,6 324 7,6
-EXT 6,7 322 6,7
-EXT 7,7 322 7,7
-EXT 8,7 322 8,7
 EXT 9,7 326 9,7
-EXT 6,8 322 6,8
-EXT 7,8 322 7,8
-EXT 8,8 322 8,8
-EXT 6,9 322 6,9
-EXT 7,9 322 7,9
-EXT 8,9 322 8,9
-EXT 9,9 325 9,9
 PAL 0
 
 ROOM 324
@@ -10527,19 +7674,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (3,1),(4,3)
 EXT 8,6 442 8,6
-EXT 6,6 322 6,6
-EXT 9,6 323 9,6
-EXT 6,7 322 6,7
 EXT 7,7 322 7,7
-EXT 8,7 322 8,7
-EXT 9,7 326 9,7
-EXT 6,8 322 6,8
-EXT 7,8 322 7,8
-EXT 8,8 322 8,8
-EXT 6,9 322 6,9
-EXT 7,9 322 7,9
-EXT 8,9 322 8,9
-EXT 9,9 325 9,9
+EXT 6,6 322 6,6
 PAL 0
 
 ROOM 325
@@ -10561,18 +7697,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,1),(4,3)
 EXT 9,8 360 9,8
-EXT 6,6 322 6,6
-EXT 7,6 324 7,6
-EXT 9,6 323 9,6
-EXT 6,7 322 6,7
-EXT 7,7 322 7,7
-EXT 8,7 322 8,7
-EXT 9,7 326 9,7
-EXT 6,8 322 6,8
-EXT 7,8 322 7,8
-EXT 8,8 322 8,8
-EXT 6,9 322 6,9
-EXT 7,9 322 7,9
 EXT 8,9 322 8,9
 PAL 0
 
@@ -10595,19 +7719,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,1),(4,3)
 EXT 9,8 402 9,8
-EXT 6,6 322 6,6
-EXT 7,6 324 7,6
 EXT 9,6 323 9,6
-EXT 6,7 322 6,7
-EXT 7,7 322 7,7
 EXT 8,7 322 8,7
-EXT 6,8 322 6,8
-EXT 7,8 322 7,8
-EXT 8,8 322 8,8
-EXT 6,9 322 6,9
-EXT 7,9 322 7,9
-EXT 8,9 322 8,9
-EXT 9,9 325 9,9
 PAL 0
 
 ROOM 327
@@ -10653,19 +7766,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,1),(2,3)
 EXT 7,8 338 7,8
-EXT 7,6 327 7,6
-EXT 8,6 327 8,6
-EXT 9,6 327 9,6
-EXT 6,7 327 6,7
-EXT 7,7 329 7,7
-EXT 8,7 327 8,7
-EXT 9,7 327 9,7
-EXT 6,8 331 6,8
-EXT 8,8 330 8,8
-EXT 9,8 327 9,8
 EXT 6,9 327 6,9
 EXT 8,9 327 8,9
-EXT 9,9 327 9,9
 PAL 0
 
 ROOM 329
@@ -10688,18 +7790,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,1),(2,3)
 EXT 7,8 395 7,8
 EXT 7,6 327 7,6
-EXT 8,6 327 8,6
-EXT 9,6 327 9,6
 EXT 6,7 327 6,7
 EXT 8,7 327 8,7
-EXT 9,7 327 9,7
-EXT 6,8 331 6,8
-EXT 8,8 330 8,8
-EXT 9,8 327 9,8
-EXT 6,9 327 6,9
-EXT 7,9 328 7,9
-EXT 8,9 327 8,9
-EXT 9,9 327 9,9
 PAL 0
 
 ROOM 330
@@ -10721,19 +7813,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,1),(2,3)
 EXT 7,8 436 7,8
-EXT 7,6 327 7,6
-EXT 8,6 327 8,6
-EXT 9,6 327 9,6
-EXT 6,7 327 6,7
-EXT 7,7 329 7,7
 EXT 8,7 327 8,7
-EXT 9,7 327 9,7
-EXT 6,8 331 6,8
-EXT 9,8 327 9,8
-EXT 6,9 327 6,9
-EXT 7,9 328 7,9
 EXT 8,9 327 8,9
-EXT 9,9 327 9,9
+EXT 9,8 327 9,8
 PAL 0
 
 ROOM 331
@@ -10755,19 +7837,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,1),(2,3)
 EXT 7,8 390 7,8
-EXT 7,6 327 7,6
-EXT 8,6 327 8,6
-EXT 9,6 327 9,6
 EXT 6,7 327 6,7
-EXT 7,7 329 7,7
-EXT 8,7 327 8,7
-EXT 9,7 327 9,7
-EXT 8,8 330 8,8
-EXT 9,8 327 9,8
 EXT 6,9 327 6,9
-EXT 7,9 328 7,9
-EXT 8,9 327 8,9
-EXT 9,9 327 9,9
 PAL 0
 
 ROOM 332
@@ -10813,17 +7884,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,3),(4,4)
 EXT 7,8 362 7,8
-EXT 6,6 332 6,6
-EXT 7,6 332 7,6
-EXT 8,6 332 8,6
-EXT 9,6 332 9,6
-EXT 6,7 332 6,7
-EXT 7,7 334 7,7
-EXT 8,7 332 8,7
-EXT 9,7 332 9,7
-EXT 6,8 336 6,8
-EXT 8,8 335 8,8
-EXT 9,8 332 9,8
 EXT 6,9 332 6,9
 EXT 8,9 332 8,9
 PAL 0
@@ -10847,19 +7907,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (2,3),(4,4)
 EXT 7,8 429 7,8
-EXT 6,6 332 6,6
 EXT 7,6 332 7,6
-EXT 8,6 332 8,6
-EXT 9,6 332 9,6
 EXT 6,7 332 6,7
 EXT 8,7 332 8,7
-EXT 9,7 332 9,7
-EXT 6,8 336 6,8
-EXT 8,8 335 8,8
-EXT 9,8 332 9,8
-EXT 6,9 332 6,9
-EXT 7,9 333 7,9
-EXT 8,9 332 8,9
 PAL 0
 
 ROOM 335
@@ -10881,19 +7931,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (2,3),(4,4)
 EXT 7,8 439 7,8
-EXT 6,6 332 6,6
-EXT 7,6 332 7,6
-EXT 8,6 332 8,6
-EXT 9,6 332 9,6
-EXT 6,7 332 6,7
-EXT 7,7 334 7,7
 EXT 8,7 332 8,7
-EXT 9,7 332 9,7
-EXT 6,8 336 6,8
-EXT 9,8 332 9,8
-EXT 6,9 332 6,9
-EXT 7,9 333 7,9
 EXT 8,9 332 8,9
+EXT 9,8 332 9,8
 PAL 0
 
 ROOM 336
@@ -10915,19 +7955,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (2,3),(4,4)
 EXT 7,8 424 7,8
-EXT 6,6 332 6,6
-EXT 7,6 332 7,6
-EXT 8,6 332 8,6
-EXT 9,6 332 9,6
 EXT 6,7 332 6,7
-EXT 7,7 334 7,7
-EXT 8,7 332 8,7
-EXT 9,7 332 9,7
-EXT 8,8 335 8,8
-EXT 9,8 332 9,8
 EXT 6,9 332 6,9
-EXT 7,9 333 7,9
-EXT 8,9 332 8,9
 PAL 0
 
 ROOM 337
@@ -10973,19 +8002,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,1),(2,2)
 EXT 7,7 445 7,7
-EXT 7,6 339 7,6
-EXT 8,6 337 8,6
-EXT 9,6 337 9,6
-EXT 6,7 341 6,7
-EXT 8,7 340 8,7
-EXT 9,7 337 9,7
+EXT 7,9 337 7,9
 EXT 6,8 337 6,8
 EXT 8,8 337 8,8
-EXT 9,8 337 9,8
-EXT 6,9 337 6,9
-EXT 7,9 337 7,9
-EXT 8,9 337 8,9
-EXT 9,9 337 9,9
 PAL 0
 
 ROOM 339
@@ -11008,18 +8027,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (1,1),(2,2)
 EXT 7,7 329 7,7
 EXT 8,6 337 8,6
-EXT 9,6 337 9,6
-EXT 6,7 341 6,7
-EXT 8,7 340 8,7
-EXT 9,7 337 9,7
-EXT 6,8 337 6,8
-EXT 7,8 338 7,8
-EXT 8,8 337 8,8
-EXT 9,8 337 9,8
-EXT 6,9 337 6,9
-EXT 7,9 337 7,9
-EXT 8,9 337 8,9
-EXT 9,9 337 9,9
 PAL 0
 
 ROOM 340
@@ -11041,19 +8048,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,1),(2,2)
 EXT 7,7 446 7,7
-EXT 7,6 339 7,6
 EXT 8,6 337 8,6
-EXT 9,6 337 9,6
-EXT 6,7 341 6,7
-EXT 9,7 337 9,7
-EXT 6,8 337 6,8
-EXT 7,8 338 7,8
 EXT 8,8 337 8,8
-EXT 9,8 337 9,8
-EXT 6,9 337 6,9
-EXT 7,9 337 7,9
-EXT 8,9 337 8,9
-EXT 9,9 337 9,9
+EXT 9,7 337 9,7
 PAL 0
 
 ROOM 341
@@ -11075,19 +8072,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,1),(2,2)
 EXT 7,7 225 7,7
-EXT 7,6 339 7,6
-EXT 8,6 337 8,6
-EXT 9,6 337 9,6
-EXT 8,7 340 8,7
-EXT 9,7 337 9,7
 EXT 6,8 337 6,8
-EXT 7,8 338 7,8
-EXT 8,8 337 8,8
-EXT 9,8 337 9,8
-EXT 6,9 337 6,9
-EXT 7,9 337 7,9
-EXT 8,9 337 8,9
-EXT 9,9 337 9,9
 PAL 0
 
 ROOM 342
@@ -11132,19 +8117,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(2,1)
 EXT 6,7 445 6,7
-EXT 6,6 344 6,6
-EXT 8,6 345 8,6
-EXT 9,6 342 9,6
-EXT 7,7 342 7,7
-EXT 8,7 342 8,7
-EXT 9,7 342 9,7
-EXT 7,8 342 7,8
-EXT 8,8 342 8,8
-EXT 9,8 342 9,8
 EXT 6,9 342 6,9
-EXT 7,9 342 7,9
-EXT 8,9 342 8,9
-EXT 9,9 342 9,9
+EXT 7,8 342 7,8
 PAL 0
 
 ROOM 344
@@ -11167,19 +8141,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(2,1)
 EXT 6,7 282 6,7
 EXT 7,6 184 7,6
-EXT 8,6 345 8,6
-EXT 9,6 342 9,6
-EXT 7,7 342 7,7
-EXT 8,7 342 8,7
-EXT 9,7 342 9,7
-EXT 6,8 343 6,8
-EXT 7,8 342 7,8
-EXT 8,8 342 8,8
-EXT 9,8 342 9,8
-EXT 6,9 342 6,9
-EXT 7,9 342 7,9
-EXT 8,9 342 8,9
-EXT 9,9 342 9,9
 PAL 0
 
 ROOM 345
@@ -11201,19 +8162,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,2),(2,1)
 EXT 7,6 446 7,6
-EXT 6,6 344 6,6
-EXT 9,6 342 9,6
-EXT 7,7 342 7,7
 EXT 8,7 342 8,7
-EXT 9,7 342 9,7
-EXT 6,8 343 6,8
-EXT 7,8 342 7,8
-EXT 8,8 342 8,8
-EXT 9,8 342 9,8
-EXT 6,9 342 6,9
-EXT 7,9 342 7,9
-EXT 8,9 342 8,9
-EXT 9,9 342 9,9
+EXT 9,6 342 9,6
 PAL 0
 
 ROOM 346
@@ -11257,19 +8207,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(4,1)
 EXT 7,6 447 7,6
-EXT 6,6 348 6,6
-EXT 6,7 346 6,7
-EXT 7,7 346 7,7
 EXT 8,7 346 8,7
-EXT 9,7 346 9,7
-EXT 6,8 346 6,8
-EXT 7,8 346 7,8
-EXT 8,8 346 8,8
-EXT 9,8 346 9,8
-EXT 6,9 346 6,9
-EXT 7,9 346 7,9
-EXT 8,9 346 8,9
-EXT 9,9 346 9,9
 PAL 0
 
 ROOM 348
@@ -11291,19 +8229,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(4,1)
 EXT 7,6 448 7,6
-EXT 8,6 347 8,6
 EXT 6,7 346 6,7
-EXT 7,7 346 7,7
-EXT 8,7 346 8,7
-EXT 9,7 346 9,7
-EXT 6,8 346 6,8
-EXT 7,8 346 7,8
-EXT 8,8 346 8,8
-EXT 9,8 346 9,8
-EXT 6,9 346 6,9
-EXT 7,9 346 7,9
-EXT 8,9 346 8,9
-EXT 9,9 346 9,9
 PAL 0
 
 ROOM 349
@@ -11347,19 +8273,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(4,1)
 EXT 6,7 447 6,7
-EXT 6,6 351 6,6
-EXT 7,6 349 7,6
-EXT 8,6 349 8,6
-EXT 7,7 349 7,7
-EXT 8,7 349 8,7
-EXT 9,7 349 9,7
-EXT 7,8 349 7,8
-EXT 8,8 349 8,8
-EXT 9,8 349 9,8
 EXT 6,9 349 6,9
-EXT 7,9 349 7,9
-EXT 8,9 349 8,9
-EXT 9,9 349 9,9
+EXT 7,8 349 7,8
 PAL 0
 
 ROOM 351
@@ -11382,18 +8297,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(4,1)
 EXT 6,7 287 6,7
 EXT 7,6 349 7,6
-EXT 8,6 349 8,6
-EXT 7,7 349 7,7
-EXT 8,7 349 8,7
-EXT 9,7 349 9,7
-EXT 6,8 350 6,8
-EXT 7,8 349 7,8
-EXT 8,8 349 8,8
-EXT 9,8 349 9,8
-EXT 6,9 349 6,9
-EXT 7,9 349 7,9
-EXT 8,9 349 8,9
-EXT 9,9 349 9,9
 PAL 0
 
 ROOM 352
@@ -11439,19 +8342,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (3,2),(4,1)
 EXT 8,7 448 8,7
-EXT 6,6 352 6,6
-EXT 7,6 352 7,6
-EXT 8,6 354 8,6
-EXT 6,7 352 6,7
-EXT 7,7 356 7,7
-EXT 9,7 355 9,7
-EXT 6,8 352 6,8
+EXT 8,9 352 8,9
 EXT 7,8 352 7,8
 EXT 9,8 352 9,8
-EXT 6,9 352 6,9
-EXT 7,9 352 7,9
-EXT 8,9 352 8,9
-EXT 9,9 352 9,9
 PAL 0
 
 ROOM 354
@@ -11473,19 +8366,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (3,2),(4,1)
 EXT 8,7 314 8,7
-EXT 6,6 352 6,6
 EXT 7,6 352 7,6
-EXT 6,7 352 6,7
-EXT 7,7 356 7,7
-EXT 9,7 355 9,7
-EXT 6,8 352 6,8
-EXT 7,8 352 7,8
-EXT 8,8 353 8,8
-EXT 9,8 352 9,8
-EXT 6,9 352 6,9
-EXT 7,9 352 7,9
-EXT 8,9 352 8,9
-EXT 9,9 352 9,9
 PAL 0
 
 ROOM 355
@@ -11507,19 +8388,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,2),(4,1)
 EXT 8,7 179 8,7
-EXT 6,6 352 6,6
-EXT 7,6 352 7,6
-EXT 8,6 354 8,6
-EXT 6,7 352 6,7
-EXT 7,7 356 7,7
-EXT 6,8 352 6,8
-EXT 7,8 352 7,8
-EXT 8,8 353 8,8
 EXT 9,8 352 9,8
-EXT 6,9 352 6,9
-EXT 7,9 352 7,9
-EXT 8,9 352 8,9
-EXT 9,9 352 9,9
 PAL 0
 
 ROOM 356
@@ -11541,19 +8410,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (3,2),(4,1)
 EXT 8,7 449 8,7
-EXT 6,6 352 6,6
 EXT 7,6 352 7,6
-EXT 8,6 354 8,6
-EXT 6,7 352 6,7
-EXT 9,7 355 9,7
-EXT 6,8 352 6,8
 EXT 7,8 352 7,8
-EXT 8,8 353 8,8
-EXT 9,8 352 9,8
-EXT 6,9 352 6,9
-EXT 7,9 352 7,9
-EXT 8,9 352 8,9
-EXT 9,9 352 9,9
+EXT 6,7 352 6,7
 PAL 0
 
 ROOM 357
@@ -11597,19 +8456,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (1,1),(3,1)
 EXT 8,6 445 8,6
-EXT 7,6 359 7,6
-EXT 6,7 357 6,7
-EXT 7,7 357 7,7
-EXT 8,7 357 8,7
 EXT 9,7 357 9,7
-EXT 6,8 357 6,8
-EXT 7,8 357 7,8
-EXT 8,8 357 8,8
-EXT 9,8 357 9,8
-EXT 6,9 357 6,9
-EXT 7,9 357 7,9
-EXT 8,9 357 8,9
-EXT 9,9 357 9,9
 PAL 0
 
 ROOM 359
@@ -11631,19 +8478,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (1,1),(3,1)
 EXT 8,6 447 8,6
-EXT 9,6 358 9,6
-EXT 6,7 357 6,7
 EXT 7,7 357 7,7
-EXT 8,7 357 8,7
-EXT 9,7 357 9,7
-EXT 6,8 357 6,8
-EXT 7,8 357 7,8
-EXT 8,8 357 8,8
-EXT 9,8 357 9,8
-EXT 6,9 357 6,9
-EXT 7,9 357 7,9
-EXT 8,9 357 8,9
-EXT 9,9 357 9,9
 PAL 0
 
 ROOM 360
@@ -11666,19 +8501,12 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (3,1),(4,2)
 END win 6,6
 END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
 END win 7,7
+END win 8,6
 END win 8,7
-END win 9,7
-END win 6,8
-END win 7,8
 END win 8,8
+END win 9,7
 END win 9,8
-END win 6,9
-END win 7,9
-END win 8,9
 END win 9,9
 PAL 0
 
@@ -11725,19 +8553,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (2,2),(4,4)
 EXT 7,7 450 7,7
-EXT 6,6 361 6,6
-EXT 7,6 363 7,6
-EXT 8,6 361 8,6
-EXT 9,6 361 9,6
-EXT 6,7 365 6,7
-EXT 8,7 364 8,7
-EXT 9,7 361 9,7
+EXT 7,9 361 7,9
 EXT 6,8 361 6,8
 EXT 8,8 361 8,8
-EXT 9,8 361 9,8
-EXT 6,9 361 6,9
-EXT 7,9 361 7,9
-EXT 8,9 361 8,9
 PAL 0
 
 ROOM 363
@@ -11761,17 +8579,6 @@ NAME Level 1 stand at (2,1) crates (2,2),(4,4)
 EXT 7,7 334 7,7
 EXT 6,6 361 6,6
 EXT 8,6 361 8,6
-EXT 9,6 361 9,6
-EXT 6,7 365 6,7
-EXT 8,7 364 8,7
-EXT 9,7 361 9,7
-EXT 6,8 361 6,8
-EXT 7,8 362 7,8
-EXT 8,8 361 8,8
-EXT 9,8 361 9,8
-EXT 6,9 361 6,9
-EXT 7,9 361 7,9
-EXT 8,9 361 8,9
 PAL 0
 
 ROOM 364
@@ -11793,19 +8600,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (2,2),(4,4)
 EXT 7,7 453 7,7
-EXT 6,6 361 6,6
-EXT 7,6 363 7,6
 EXT 8,6 361 8,6
-EXT 9,6 361 9,6
-EXT 6,7 365 6,7
-EXT 9,7 361 9,7
-EXT 6,8 361 6,8
-EXT 7,8 362 7,8
 EXT 8,8 361 8,8
-EXT 9,8 361 9,8
-EXT 6,9 361 6,9
-EXT 7,9 361 7,9
-EXT 8,9 361 8,9
+EXT 9,7 361 9,7
 PAL 0
 
 ROOM 365
@@ -11828,18 +8625,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (2,2),(4,4)
 EXT 7,7 279 7,7
 EXT 6,6 361 6,6
-EXT 7,6 363 7,6
-EXT 8,6 361 8,6
-EXT 9,6 361 9,6
-EXT 8,7 364 8,7
-EXT 9,7 361 9,7
 EXT 6,8 361 6,8
-EXT 7,8 362 7,8
-EXT 8,8 361 8,8
-EXT 9,8 361 9,8
-EXT 6,9 361 6,9
-EXT 7,9 361 7,9
-EXT 8,9 361 8,9
 PAL 0
 
 ROOM 366
@@ -11885,19 +8671,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(3,4)
 EXT 7,6 456 7,6
-EXT 6,6 368 6,6
-EXT 9,6 366 9,6
-EXT 6,7 366 6,7
-EXT 7,7 366 7,7
 EXT 8,7 366 8,7
-EXT 9,7 366 9,7
-EXT 6,8 366 6,8
-EXT 7,8 366 7,8
-EXT 8,8 366 8,8
-EXT 9,8 366 9,8
-EXT 6,9 366 6,9
-EXT 7,9 370 7,9
-EXT 9,9 369 9,9
+EXT 9,6 366 9,6
 PAL 0
 
 ROOM 368
@@ -11919,19 +8694,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(3,4)
 EXT 7,6 239 7,6
-EXT 8,6 367 8,6
-EXT 9,6 366 9,6
 EXT 6,7 366 6,7
-EXT 7,7 366 7,7
-EXT 8,7 366 8,7
-EXT 9,7 366 9,7
-EXT 6,8 366 6,8
-EXT 7,8 366 7,8
-EXT 8,8 366 8,8
-EXT 9,8 366 9,8
-EXT 6,9 366 6,9
-EXT 7,9 370 7,9
-EXT 9,9 369 9,9
 PAL 0
 
 ROOM 369
@@ -11953,19 +8716,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,1),(3,4)
 EXT 8,9 227 8,9
-EXT 6,6 368 6,6
-EXT 8,6 367 8,6
-EXT 9,6 366 9,6
-EXT 6,7 366 6,7
-EXT 7,7 366 7,7
-EXT 8,7 366 8,7
-EXT 9,7 366 9,7
-EXT 6,8 366 6,8
-EXT 7,8 366 7,8
-EXT 8,8 366 8,8
 EXT 9,8 366 9,8
-EXT 6,9 366 6,9
-EXT 7,9 370 7,9
 PAL 0
 
 ROOM 370
@@ -11987,19 +8738,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (2,1),(3,4)
 EXT 8,9 450 8,9
-EXT 6,6 368 6,6
-EXT 8,6 367 8,6
-EXT 9,6 366 9,6
-EXT 6,7 366 6,7
-EXT 7,7 366 7,7
-EXT 8,7 366 8,7
-EXT 9,7 366 9,7
-EXT 6,8 366 6,8
 EXT 7,8 366 7,8
-EXT 8,8 366 8,8
-EXT 9,8 366 9,8
 EXT 6,9 366 6,9
-EXT 9,9 369 9,9
 PAL 0
 
 ROOM 371
@@ -12045,19 +8785,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(3,4)
 EXT 6,7 456 6,7
-EXT 6,6 373 6,6
-EXT 7,6 371 7,6
-EXT 8,6 371 8,6
-EXT 9,6 371 9,6
-EXT 7,7 371 7,7
-EXT 8,7 371 8,7
-EXT 9,7 371 9,7
-EXT 7,8 371 7,8
-EXT 8,8 371 8,8
-EXT 9,8 371 9,8
 EXT 6,9 371 6,9
-EXT 7,9 375 7,9
-EXT 9,9 374 9,9
+EXT 7,8 371 7,8
 PAL 0
 
 ROOM 373
@@ -12080,18 +8809,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(3,4)
 EXT 6,7 290 6,7
 EXT 7,6 371 7,6
-EXT 8,6 371 8,6
-EXT 9,6 371 9,6
-EXT 7,7 371 7,7
-EXT 8,7 371 8,7
-EXT 9,7 371 9,7
-EXT 6,8 372 6,8
-EXT 7,8 371 7,8
-EXT 8,8 371 8,8
-EXT 9,8 371 9,8
-EXT 6,9 371 6,9
-EXT 7,9 375 7,9
-EXT 9,9 374 9,9
 PAL 0
 
 ROOM 374
@@ -12113,19 +8830,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,2),(3,4)
 EXT 8,9 269 8,9
-EXT 6,6 373 6,6
-EXT 7,6 371 7,6
-EXT 8,6 371 8,6
-EXT 9,6 371 9,6
-EXT 7,7 371 7,7
-EXT 8,7 371 8,7
-EXT 9,7 371 9,7
-EXT 6,8 372 6,8
-EXT 7,8 371 7,8
-EXT 8,8 371 8,8
 EXT 9,8 371 9,8
-EXT 6,9 371 6,9
-EXT 7,9 375 7,9
 PAL 0
 
 ROOM 375
@@ -12147,19 +8852,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,2),(3,4)
 EXT 8,9 453 8,9
-EXT 6,6 373 6,6
-EXT 7,6 371 7,6
-EXT 8,6 371 8,6
-EXT 9,6 371 9,6
-EXT 7,7 371 7,7
-EXT 8,7 371 8,7
-EXT 9,7 371 9,7
-EXT 6,8 372 6,8
 EXT 7,8 371 7,8
-EXT 8,8 371 8,8
-EXT 9,8 371 9,8
 EXT 6,9 371 6,9
-EXT 9,9 374 9,9
 PAL 0
 
 ROOM 376
@@ -12205,19 +8899,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(4,3)
 EXT 7,6 459 7,6
-EXT 6,6 378 6,6
-EXT 9,6 376 9,6
-EXT 6,7 376 6,7
-EXT 7,7 376 7,7
 EXT 8,7 376 8,7
-EXT 9,7 380 9,7
-EXT 6,8 376 6,8
-EXT 7,8 376 7,8
-EXT 8,8 376 8,8
-EXT 6,9 376 6,9
-EXT 7,9 376 7,9
-EXT 8,9 376 8,9
-EXT 9,9 379 9,9
+EXT 9,6 376 9,6
 PAL 0
 
 ROOM 378
@@ -12239,19 +8922,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(4,3)
 EXT 7,6 324 7,6
-EXT 8,6 377 8,6
-EXT 9,6 376 9,6
 EXT 6,7 376 6,7
-EXT 7,7 376 7,7
-EXT 8,7 376 8,7
-EXT 9,7 380 9,7
-EXT 6,8 376 6,8
-EXT 7,8 376 7,8
-EXT 8,8 376 8,8
-EXT 6,9 376 6,9
-EXT 7,9 376 7,9
-EXT 8,9 376 8,9
-EXT 9,9 379 9,9
 PAL 0
 
 ROOM 379
@@ -12273,18 +8944,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (2,1),(4,3)
 EXT 9,8 220 9,8
-EXT 6,6 378 6,6
-EXT 8,6 377 8,6
-EXT 9,6 376 9,6
-EXT 6,7 376 6,7
-EXT 7,7 376 7,7
-EXT 8,7 376 8,7
-EXT 9,7 380 9,7
-EXT 6,8 376 6,8
-EXT 7,8 376 7,8
-EXT 8,8 376 8,8
-EXT 6,9 376 6,9
-EXT 7,9 376 7,9
 EXT 8,9 376 8,9
 PAL 0
 
@@ -12307,19 +8966,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (2,1),(4,3)
 EXT 9,8 450 9,8
-EXT 6,6 378 6,6
-EXT 8,6 377 8,6
 EXT 9,6 376 9,6
-EXT 6,7 376 6,7
-EXT 7,7 376 7,7
 EXT 8,7 376 8,7
-EXT 6,8 376 6,8
-EXT 7,8 376 7,8
-EXT 8,8 376 8,8
-EXT 6,9 376 6,9
-EXT 7,9 376 7,9
-EXT 8,9 376 8,9
-EXT 9,9 379 9,9
 PAL 0
 
 ROOM 381
@@ -12365,19 +9013,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(4,3)
 EXT 6,7 459 6,7
-EXT 6,6 383 6,6
-EXT 7,6 381 7,6
-EXT 8,6 381 8,6
-EXT 9,6 381 9,6
-EXT 7,7 381 7,7
-EXT 8,7 381 8,7
-EXT 9,7 385 9,7
-EXT 7,8 381 7,8
-EXT 8,8 381 8,8
 EXT 6,9 381 6,9
-EXT 7,9 381 7,9
-EXT 8,9 381 8,9
-EXT 9,9 384 9,9
+EXT 7,8 381 7,8
 PAL 0
 
 ROOM 383
@@ -12400,18 +9037,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(4,3)
 EXT 6,7 300 6,7
 EXT 7,6 381 7,6
-EXT 8,6 381 8,6
-EXT 9,6 381 9,6
-EXT 7,7 381 7,7
-EXT 8,7 381 8,7
-EXT 9,7 385 9,7
-EXT 6,8 382 6,8
-EXT 7,8 381 7,8
-EXT 8,8 381 8,8
-EXT 6,9 381 6,9
-EXT 7,9 381 7,9
-EXT 8,9 381 8,9
-EXT 9,9 384 9,9
 PAL 0
 
 ROOM 384
@@ -12433,18 +9058,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,2),(4,3)
 EXT 9,8 309 9,8
-EXT 6,6 383 6,6
-EXT 7,6 381 7,6
-EXT 8,6 381 8,6
-EXT 9,6 381 9,6
-EXT 7,7 381 7,7
-EXT 8,7 381 8,7
-EXT 9,7 385 9,7
-EXT 6,8 382 6,8
-EXT 7,8 381 7,8
-EXT 8,8 381 8,8
-EXT 6,9 381 6,9
-EXT 7,9 381 7,9
 EXT 8,9 381 8,9
 PAL 0
 
@@ -12467,19 +9080,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,2),(4,3)
 EXT 9,8 453 9,8
-EXT 6,6 383 6,6
-EXT 7,6 381 7,6
-EXT 8,6 381 8,6
 EXT 9,6 381 9,6
-EXT 7,7 381 7,7
 EXT 8,7 381 8,7
-EXT 6,8 382 6,8
-EXT 7,8 381 7,8
-EXT 8,8 381 8,8
-EXT 6,9 381 6,9
-EXT 7,9 381 7,9
-EXT 8,9 381 8,9
-EXT 9,9 384 9,9
 PAL 0
 
 ROOM 386
@@ -12525,17 +9127,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,1),(3,3)
 EXT 8,8 222 8,8
-EXT 7,6 386 7,6
-EXT 8,6 386 8,6
-EXT 9,6 386 9,6
-EXT 6,7 386 6,7
-EXT 7,7 386 7,7
-EXT 8,7 388 8,7
-EXT 9,7 386 9,7
-EXT 6,8 386 6,8
-EXT 7,8 390 7,8
-EXT 9,8 389 9,8
-EXT 6,9 386 6,9
 EXT 7,9 386 7,9
 EXT 9,9 386 9,9
 PAL 0
@@ -12559,19 +9150,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (1,1),(3,3)
 EXT 8,8 456 8,8
-EXT 7,6 386 7,6
 EXT 8,6 386 8,6
-EXT 9,6 386 9,6
-EXT 6,7 386 6,7
 EXT 7,7 386 7,7
 EXT 9,7 386 9,7
-EXT 6,8 386 6,8
-EXT 7,8 390 7,8
-EXT 9,8 389 9,8
-EXT 6,9 386 6,9
-EXT 7,9 386 7,9
-EXT 8,9 387 8,9
-EXT 9,9 386 9,9
 PAL 0
 
 ROOM 389
@@ -12593,18 +9174,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (1,1),(3,3)
 EXT 8,8 330 8,8
-EXT 7,6 386 7,6
-EXT 8,6 386 8,6
-EXT 9,6 386 9,6
-EXT 6,7 386 6,7
-EXT 7,7 386 7,7
-EXT 8,7 388 8,7
 EXT 9,7 386 9,7
-EXT 6,8 386 6,8
-EXT 7,8 390 7,8
-EXT 6,9 386 6,9
-EXT 7,9 386 7,9
-EXT 8,9 387 8,9
 EXT 9,9 386 9,9
 PAL 0
 
@@ -12627,19 +9197,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (1,1),(3,3)
 EXT 8,8 459 8,8
-EXT 7,6 386 7,6
-EXT 8,6 386 8,6
-EXT 9,6 386 9,6
-EXT 6,7 386 6,7
 EXT 7,7 386 7,7
-EXT 8,7 388 8,7
-EXT 9,7 386 9,7
-EXT 6,8 386 6,8
-EXT 9,8 389 9,8
-EXT 6,9 386 6,9
 EXT 7,9 386 7,9
-EXT 8,9 387 8,9
-EXT 9,9 386 9,9
+EXT 6,8 386 6,8
 PAL 0
 
 ROOM 391
@@ -12661,20 +9221,15 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (1,1),(4,2)
 END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
 END win 6,7
-END win 7,7
-END win 8,7
-END win 9,7
 END win 6,8
-END win 7,8
+END win 7,6
+END win 7,7
+END win 8,6
+END win 8,7
 END win 8,8
+END win 9,7
 END win 9,8
-END win 6,9
-END win 7,9
-END win 8,9
 END win 9,9
 PAL 0
 
@@ -12719,19 +9274,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (1,4),(2,1)
 EXT 7,6 462 7,6
-EXT 6,6 394 6,6
-EXT 9,6 392 9,6
-EXT 6,7 392 6,7
-EXT 7,7 392 7,7
 EXT 8,7 392 8,7
-EXT 9,7 392 9,7
-EXT 6,8 392 6,8
-EXT 7,8 392 7,8
-EXT 8,8 392 8,8
-EXT 9,8 392 9,8
-EXT 7,9 392 7,9
-EXT 8,9 392 8,9
-EXT 9,9 392 9,9
+EXT 9,6 392 9,6
 PAL 0
 
 ROOM 394
@@ -12753,19 +9297,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,4),(2,1)
 EXT 7,6 236 7,6
-EXT 8,6 393 8,6
-EXT 9,6 392 9,6
 EXT 6,7 392 6,7
-EXT 7,7 392 7,7
-EXT 8,7 392 8,7
-EXT 9,7 392 9,7
-EXT 6,8 392 6,8
-EXT 7,8 392 7,8
-EXT 8,8 392 8,8
-EXT 9,8 392 9,8
-EXT 7,9 392 7,9
-EXT 8,9 392 8,9
-EXT 9,9 392 9,9
 PAL 0
 
 ROOM 395
@@ -12809,18 +9341,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,1),(2,4)
 EXT 7,9 462 7,9
-EXT 7,6 395 7,6
-EXT 8,6 395 8,6
-EXT 9,6 395 9,6
-EXT 6,7 395 6,7
-EXT 7,7 395 7,7
-EXT 8,7 395 8,7
-EXT 9,7 395 9,7
-EXT 6,8 395 6,8
-EXT 7,8 395 7,8
 EXT 8,8 395 8,8
-EXT 9,8 395 9,8
-EXT 6,9 397 6,9
 EXT 9,9 395 9,9
 PAL 0
 
@@ -12843,19 +9364,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,1),(2,4)
 EXT 7,9 458 7,9
-EXT 7,6 395 7,6
-EXT 8,6 395 8,6
-EXT 9,6 395 9,6
-EXT 6,7 395 6,7
-EXT 7,7 395 7,7
-EXT 8,7 395 8,7
-EXT 9,7 395 9,7
 EXT 6,8 395 6,8
-EXT 7,8 395 7,8
-EXT 8,8 395 8,8
-EXT 9,8 395 9,8
-EXT 8,9 396 8,9
-EXT 9,9 395 9,9
 PAL 0
 
 ROOM 398
@@ -12919,19 +9428,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,4),(4,1)
 EXT 8,9 232 8,9
-EXT 6,6 399 6,6
-EXT 7,6 399 7,6
-EXT 8,6 399 8,6
-EXT 6,7 399 6,7
-EXT 7,7 399 7,7
-EXT 8,7 399 8,7
-EXT 9,7 399 9,7
-EXT 6,8 399 6,8
-EXT 7,8 399 7,8
-EXT 8,8 399 8,8
 EXT 9,8 399 9,8
-EXT 6,9 399 6,9
-EXT 7,9 401 7,9
 PAL 0
 
 ROOM 401
@@ -12953,19 +9450,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (3,4),(4,1)
 EXT 8,9 463 8,9
-EXT 6,6 399 6,6
-EXT 7,6 399 7,6
-EXT 8,6 399 8,6
-EXT 6,7 399 6,7
-EXT 7,7 399 7,7
-EXT 8,7 399 8,7
-EXT 9,7 399 9,7
-EXT 6,8 399 6,8
 EXT 7,8 399 7,8
-EXT 8,8 399 8,8
-EXT 9,8 399 9,8
 EXT 6,9 399 6,9
-EXT 9,9 400 9,9
 PAL 0
 
 ROOM 402
@@ -13009,19 +9495,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,1) crates (3,1),(4,4)
 EXT 8,6 451 8,6
-EXT 6,6 402 6,6
-EXT 7,6 404 7,6
-EXT 6,7 402 6,7
-EXT 7,7 402 7,7
-EXT 8,7 402 8,7
 EXT 9,7 402 9,7
-EXT 6,8 402 6,8
-EXT 7,8 402 7,8
-EXT 8,8 402 8,8
-EXT 9,8 402 9,8
-EXT 6,9 402 6,9
-EXT 7,9 402 7,9
-EXT 8,9 402 8,9
 PAL 0
 
 ROOM 404
@@ -13043,19 +9517,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,1) crates (3,1),(4,4)
 EXT 8,6 463 8,6
-EXT 6,6 402 6,6
-EXT 9,6 403 9,6
-EXT 6,7 402 6,7
 EXT 7,7 402 7,7
-EXT 8,7 402 8,7
-EXT 9,7 402 9,7
-EXT 6,8 402 6,8
-EXT 7,8 402 7,8
-EXT 8,8 402 8,8
-EXT 9,8 402 9,8
-EXT 6,9 402 6,9
-EXT 7,9 402 7,9
-EXT 8,9 402 8,9
+EXT 6,6 402 6,6
 PAL 0
 
 ROOM 405
@@ -13099,19 +9562,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,4),(3,4)
 EXT 8,9 464 8,9
-EXT 6,6 405 6,6
-EXT 7,6 405 7,6
-EXT 8,6 405 8,6
-EXT 9,6 405 9,6
-EXT 6,7 405 6,7
-EXT 7,7 405 7,7
-EXT 8,7 405 8,7
-EXT 9,7 405 9,7
-EXT 6,8 405 6,8
-EXT 7,8 405 7,8
-EXT 8,8 405 8,8
 EXT 9,8 405 9,8
-EXT 7,9 407 7,9
 PAL 0
 
 ROOM 407
@@ -13133,19 +9584,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,4),(3,4)
 EXT 8,9 465 8,9
-EXT 6,6 405 6,6
-EXT 7,6 405 7,6
-EXT 8,6 405 8,6
-EXT 9,6 405 9,6
-EXT 6,7 405 6,7
-EXT 7,7 405 7,7
-EXT 8,7 405 8,7
-EXT 9,7 405 9,7
-EXT 6,8 405 6,8
 EXT 7,8 405 7,8
-EXT 8,8 405 8,8
-EXT 9,8 405 9,8
-EXT 9,9 406 9,9
 PAL 0
 
 ROOM 408
@@ -13191,19 +9630,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,4),(2,3)
 EXT 7,8 264 7,8
-EXT 6,6 408 6,6
-EXT 7,6 408 7,6
-EXT 8,6 408 8,6
-EXT 9,6 408 9,6
-EXT 6,7 408 6,7
-EXT 7,7 410 7,7
-EXT 8,7 408 8,7
-EXT 9,7 408 9,7
-EXT 6,8 412 6,8
-EXT 8,8 411 8,8
-EXT 9,8 408 9,8
 EXT 8,9 408 8,9
-EXT 9,9 408 9,9
 PAL 0
 
 ROOM 410
@@ -13225,19 +9652,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,2) crates (1,4),(2,3)
 EXT 7,8 464 7,8
-EXT 6,6 408 6,6
 EXT 7,6 408 7,6
-EXT 8,6 408 8,6
-EXT 9,6 408 9,6
 EXT 6,7 408 6,7
 EXT 8,7 408 8,7
-EXT 9,7 408 9,7
-EXT 6,8 412 6,8
-EXT 8,8 411 8,8
-EXT 9,8 408 9,8
-EXT 7,9 409 7,9
-EXT 8,9 408 8,9
-EXT 9,9 408 9,9
 PAL 0
 
 ROOM 411
@@ -13259,19 +9676,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,3) crates (1,4),(2,3)
 EXT 7,8 466 7,8
-EXT 6,6 408 6,6
-EXT 7,6 408 7,6
-EXT 8,6 408 8,6
-EXT 9,6 408 9,6
-EXT 6,7 408 6,7
-EXT 7,7 410 7,7
 EXT 8,7 408 8,7
-EXT 9,7 408 9,7
-EXT 6,8 412 6,8
-EXT 9,8 408 9,8
-EXT 7,9 409 7,9
 EXT 8,9 408 8,9
-EXT 9,9 408 9,9
+EXT 9,8 408 9,8
 PAL 0
 
 ROOM 412
@@ -13293,19 +9700,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,4),(2,3)
 EXT 7,8 246 7,8
-EXT 6,6 408 6,6
-EXT 7,6 408 7,6
-EXT 8,6 408 8,6
-EXT 9,6 408 9,6
 EXT 6,7 408 6,7
-EXT 7,7 410 7,7
-EXT 8,7 408 8,7
-EXT 9,7 408 9,7
-EXT 8,8 411 8,8
-EXT 9,8 408 9,8
-EXT 7,9 409 7,9
-EXT 8,9 408 8,9
-EXT 9,9 408 9,9
 PAL 0
 
 ROOM 413
@@ -13349,18 +9744,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,4),(4,3)
 EXT 9,8 273 9,8
-EXT 6,6 413 6,6
-EXT 7,6 413 7,6
-EXT 8,6 413 8,6
-EXT 9,6 413 9,6
-EXT 6,7 413 6,7
-EXT 7,7 413 7,7
-EXT 8,7 413 8,7
-EXT 9,7 415 9,7
-EXT 6,8 413 6,8
-EXT 7,8 413 7,8
-EXT 8,8 413 8,8
-EXT 7,9 413 7,9
 EXT 8,9 413 8,9
 PAL 0
 
@@ -13383,19 +9766,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,4),(4,3)
 EXT 9,8 465 9,8
-EXT 6,6 413 6,6
-EXT 7,6 413 7,6
-EXT 8,6 413 8,6
 EXT 9,6 413 9,6
-EXT 6,7 413 6,7
-EXT 7,7 413 7,7
 EXT 8,7 413 8,7
-EXT 6,8 413 6,8
-EXT 7,8 413 7,8
-EXT 8,8 413 8,8
-EXT 7,9 413 7,9
-EXT 8,9 413 8,9
-EXT 9,9 414 9,9
 PAL 0
 
 ROOM 416
@@ -13441,19 +9813,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (3,4),(4,3)
 EXT 8,9 259 8,9
 EXT 9,8 274 9,8
-EXT 6,6 416 6,6
-EXT 7,6 416 7,6
-EXT 8,6 416 8,6
-EXT 9,6 416 9,6
-EXT 6,7 416 6,7
-EXT 7,7 416 7,7
-EXT 8,7 416 8,7
-EXT 9,7 419 9,7
-EXT 6,8 416 6,8
-EXT 7,8 416 7,8
-EXT 8,8 416 8,8
-EXT 6,9 416 6,9
-EXT 7,9 418 7,9
 PAL 0
 
 ROOM 418
@@ -13475,19 +9834,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (3,4),(4,3)
 EXT 8,9 467 8,9
-EXT 6,6 416 6,6
-EXT 7,6 416 7,6
-EXT 8,6 416 8,6
-EXT 9,6 416 9,6
-EXT 6,7 416 6,7
-EXT 7,7 416 7,7
-EXT 8,7 416 8,7
-EXT 9,7 419 9,7
-EXT 6,8 416 6,8
 EXT 7,8 416 7,8
-EXT 8,8 416 8,8
 EXT 6,9 416 6,9
-EXT 9,9 417 9,9
 PAL 0
 
 ROOM 419
@@ -13509,19 +9857,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (3,4),(4,3)
 EXT 9,8 468 9,8
-EXT 6,6 416 6,6
-EXT 7,6 416 7,6
-EXT 8,6 416 8,6
 EXT 9,6 416 9,6
-EXT 6,7 416 6,7
-EXT 7,7 416 7,7
 EXT 8,7 416 8,7
-EXT 6,8 416 6,8
-EXT 7,8 416 7,8
-EXT 8,8 416 8,8
-EXT 6,9 416 6,9
-EXT 7,9 418 7,9
-EXT 9,9 417 9,9
 PAL 0
 
 ROOM 420
@@ -13567,18 +9904,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (3,3),(4,4)
 EXT 8,8 276 8,8
-EXT 6,6 420 6,6
-EXT 7,6 420 7,6
-EXT 8,6 420 8,6
-EXT 9,6 420 9,6
-EXT 6,7 420 6,7
-EXT 7,7 420 7,7
-EXT 8,7 422 8,7
-EXT 9,7 420 9,7
-EXT 6,8 420 6,8
-EXT 7,8 424 7,8
-EXT 9,8 423 9,8
-EXT 6,9 420 6,9
 EXT 7,9 420 7,9
 PAL 0
 
@@ -13601,19 +9926,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,2) crates (3,3),(4,4)
 EXT 8,8 468 8,8
-EXT 6,6 420 6,6
-EXT 7,6 420 7,6
 EXT 8,6 420 8,6
-EXT 9,6 420 9,6
-EXT 6,7 420 6,7
 EXT 7,7 420 7,7
 EXT 9,7 420 9,7
-EXT 6,8 420 6,8
-EXT 7,8 424 7,8
-EXT 9,8 423 9,8
-EXT 6,9 420 6,9
-EXT 7,9 420 7,9
-EXT 8,9 421 8,9
 PAL 0
 
 ROOM 423
@@ -13635,19 +9950,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,3) crates (3,3),(4,4)
 EXT 8,8 335 8,8
-EXT 6,6 420 6,6
-EXT 7,6 420 7,6
-EXT 8,6 420 8,6
-EXT 9,6 420 9,6
-EXT 6,7 420 6,7
-EXT 7,7 420 7,7
-EXT 8,7 422 8,7
 EXT 9,7 420 9,7
-EXT 6,8 420 6,8
-EXT 7,8 424 7,8
-EXT 6,9 420 6,9
-EXT 7,9 420 7,9
-EXT 8,9 421 8,9
 PAL 0
 
 ROOM 424
@@ -13669,19 +9972,9 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,3) crates (3,3),(4,4)
 EXT 8,8 467 8,8
-EXT 6,6 420 6,6
-EXT 7,6 420 7,6
-EXT 8,6 420 8,6
-EXT 9,6 420 9,6
-EXT 6,7 420 6,7
 EXT 7,7 420 7,7
-EXT 8,7 422 8,7
-EXT 9,7 420 9,7
-EXT 6,8 420 6,8
-EXT 9,8 423 9,8
-EXT 6,9 420 6,9
 EXT 7,9 420 7,9
-EXT 8,9 421 8,9
+EXT 6,8 420 6,8
 PAL 0
 
 ROOM 425
@@ -13726,18 +10019,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (1,3),(2,4)
 EXT 7,9 466 7,9
-EXT 6,6 425 6,6
-EXT 7,6 425 7,6
-EXT 8,6 425 8,6
-EXT 9,6 425 9,6
-EXT 6,7 428 6,7
-EXT 7,7 425 7,7
-EXT 8,7 425 8,7
-EXT 9,7 425 9,7
-EXT 7,8 425 7,8
 EXT 8,8 425 8,8
-EXT 9,8 425 9,8
-EXT 6,9 427 6,9
 EXT 9,9 425 9,9
 PAL 0
 
@@ -13761,19 +10043,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(2,4)
 EXT 7,9 292 7,9
 EXT 6,8 271 6,8
-EXT 6,6 425 6,6
-EXT 7,6 425 7,6
-EXT 8,6 425 8,6
-EXT 9,6 425 9,6
-EXT 6,7 428 6,7
-EXT 7,7 425 7,7
-EXT 8,7 425 8,7
-EXT 9,7 425 9,7
-EXT 7,8 425 7,8
-EXT 8,8 425 8,8
-EXT 9,8 425 9,8
-EXT 8,9 426 8,9
-EXT 9,9 425 9,9
 PAL 0
 
 ROOM 428
@@ -13796,18 +10065,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(2,4)
 EXT 6,8 464 6,8
 EXT 6,6 425 6,6
-EXT 7,6 425 7,6
-EXT 8,6 425 8,6
-EXT 9,6 425 9,6
 EXT 7,7 425 7,7
-EXT 8,7 425 8,7
-EXT 9,7 425 9,7
-EXT 7,8 425 7,8
-EXT 8,8 425 8,8
-EXT 9,8 425 9,8
-EXT 6,9 427 6,9
-EXT 8,9 426 8,9
-EXT 9,9 425 9,9
 PAL 0
 
 ROOM 429
@@ -13851,19 +10109,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,4) crates (2,4),(4,4)
 EXT 7,9 465 7,9
-EXT 6,6 429 6,6
-EXT 7,6 429 7,6
-EXT 8,6 429 8,6
-EXT 9,6 429 9,6
-EXT 6,7 429 6,7
-EXT 7,7 429 7,7
-EXT 8,7 429 8,7
-EXT 9,7 429 9,7
-EXT 6,8 429 6,8
-EXT 7,8 429 7,8
 EXT 8,8 429 8,8
-EXT 9,8 429 9,8
-EXT 6,9 431 6,9
 PAL 0
 
 ROOM 431
@@ -13885,19 +10131,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (2,4),(4,4)
 EXT 7,9 468 7,9
-EXT 6,6 429 6,6
-EXT 7,6 429 7,6
-EXT 8,6 429 8,6
-EXT 9,6 429 9,6
-EXT 6,7 429 6,7
-EXT 7,7 429 7,7
-EXT 8,7 429 8,7
-EXT 9,7 429 9,7
 EXT 6,8 429 6,8
-EXT 7,8 429 7,8
-EXT 8,8 429 8,8
-EXT 9,8 429 9,8
-EXT 8,9 430 8,9
 PAL 0
 
 ROOM 432
@@ -13941,19 +10175,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(1,4)
 EXT 6,7 462 6,7
-EXT 6,6 434 6,6
-EXT 7,6 432 7,6
-EXT 8,6 432 8,6
-EXT 9,6 432 9,6
-EXT 7,7 432 7,7
-EXT 8,7 432 8,7
-EXT 9,7 432 9,7
 EXT 7,8 432 7,8
-EXT 8,8 432 8,8
-EXT 9,8 432 9,8
-EXT 7,9 432 7,9
-EXT 8,9 432 8,9
-EXT 9,9 432 9,9
 PAL 0
 
 ROOM 434
@@ -13976,18 +10198,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(1,4)
 EXT 6,7 466 6,7
 EXT 7,6 432 7,6
-EXT 8,6 432 8,6
-EXT 9,6 432 9,6
-EXT 7,7 432 7,7
-EXT 8,7 432 8,7
-EXT 9,7 432 9,7
-EXT 6,8 433 6,8
-EXT 7,8 432 7,8
-EXT 8,8 432 8,8
-EXT 9,8 432 9,8
-EXT 7,9 432 7,9
-EXT 8,9 432 8,9
-EXT 9,9 432 9,9
 PAL 0
 
 ROOM 435
@@ -14008,21 +10218,13 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (4,2),(4,4)
-END win 6,6
-END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
 END win 7,7
-END win 8,7
-END win 9,7
-END win 6,8
-END win 7,8
-END win 8,8
-END win 9,8
-END win 6,9
 END win 7,9
+END win 8,6
+END win 8,7
+END win 8,8
 END win 8,9
+END win 9,7
 END win 9,9
 PAL 0
 
@@ -14067,19 +10269,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,1),(1,3)
 EXT 6,8 446 6,8
-EXT 7,6 436 7,6
-EXT 8,6 436 8,6
-EXT 9,6 436 9,6
-EXT 6,7 438 6,7
-EXT 7,7 436 7,7
-EXT 8,7 436 8,7
-EXT 9,7 436 9,7
-EXT 7,8 436 7,8
-EXT 8,8 436 8,8
-EXT 9,8 436 9,8
 EXT 7,9 436 7,9
-EXT 8,9 436 8,9
-EXT 9,9 436 9,9
 PAL 0
 
 ROOM 438
@@ -14101,19 +10291,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,1),(1,3)
 EXT 6,8 462 6,8
-EXT 7,6 436 7,6
-EXT 8,6 436 8,6
-EXT 9,6 436 9,6
 EXT 7,7 436 7,7
-EXT 8,7 436 8,7
-EXT 9,7 436 9,7
-EXT 7,8 436 7,8
-EXT 8,8 436 8,8
-EXT 9,8 436 9,8
-EXT 6,9 437 6,9
-EXT 7,9 436 7,9
-EXT 8,9 436 8,9
-EXT 9,9 436 9,9
 PAL 0
 
 ROOM 439
@@ -14157,19 +10335,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,4) crates (1,3),(4,4)
 EXT 6,8 454 6,8
-EXT 6,6 439 6,6
-EXT 7,6 439 7,6
-EXT 8,6 439 8,6
-EXT 9,6 439 9,6
-EXT 6,7 441 6,7
-EXT 7,7 439 7,7
-EXT 8,7 439 8,7
-EXT 9,7 439 9,7
-EXT 7,8 439 7,8
-EXT 8,8 439 8,8
-EXT 9,8 439 9,8
 EXT 7,9 439 7,9
-EXT 8,9 439 8,9
 PAL 0
 
 ROOM 441
@@ -14192,18 +10358,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,2) crates (1,3),(4,4)
 EXT 6,8 465 6,8
 EXT 6,6 439 6,6
-EXT 7,6 439 7,6
-EXT 8,6 439 8,6
-EXT 9,6 439 9,6
 EXT 7,7 439 7,7
-EXT 8,7 439 8,7
-EXT 9,7 439 9,7
-EXT 7,8 439 7,8
-EXT 8,8 439 8,8
-EXT 9,8 439 9,8
-EXT 6,9 440 6,9
-EXT 7,9 439 7,9
-EXT 8,9 439 8,9
 PAL 0
 
 ROOM 442
@@ -14247,18 +10402,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (4,1),(4,3)
 EXT 9,8 449 9,8
-EXT 6,6 442 6,6
-EXT 7,6 442 7,6
-EXT 8,6 442 8,6
-EXT 6,7 442 6,7
-EXT 7,7 442 7,7
-EXT 8,7 442 8,7
-EXT 9,7 444 9,7
-EXT 6,8 442 6,8
-EXT 7,8 442 7,8
-EXT 8,8 442 8,8
-EXT 6,9 442 6,9
-EXT 7,9 442 7,9
 EXT 8,9 442 8,9
 PAL 0
 
@@ -14281,19 +10424,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (4,1),(4,3)
 EXT 9,8 463 9,8
-EXT 6,6 442 6,6
-EXT 7,6 442 7,6
-EXT 8,6 442 8,6
-EXT 6,7 442 6,7
-EXT 7,7 442 7,7
 EXT 8,7 442 8,7
-EXT 6,8 442 6,8
-EXT 7,8 442 7,8
-EXT 8,8 442 8,8
-EXT 6,9 442 6,9
-EXT 7,9 442 7,9
-EXT 8,9 442 8,9
-EXT 9,9 443 9,9
 PAL 0
 
 ROOM 445
@@ -14394,21 +10525,14 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (4,1),(4,2)
-END win 6,6
 END win 7,6
-END win 8,6
-END win 9,6
-END win 6,7
 END win 7,7
+END win 8,6
 END win 8,7
-END win 9,7
-END win 6,8
-END win 7,8
 END win 8,8
+END win 9,6
+END win 9,7
 END win 9,8
-END win 6,9
-END win 7,9
-END win 8,9
 END win 9,9
 PAL 0
 
@@ -14453,19 +10577,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (3,1) crates (2,1),(4,4)
 EXT 7,6 469 7,6
-EXT 6,6 452 6,6
-EXT 9,6 450 9,6
-EXT 6,7 450 6,7
-EXT 7,7 450 7,7
 EXT 8,7 450 8,7
-EXT 9,7 450 9,7
-EXT 6,8 450 6,8
-EXT 7,8 450 7,8
-EXT 8,8 450 8,8
-EXT 9,8 450 9,8
-EXT 6,9 450 6,9
-EXT 7,9 450 7,9
-EXT 8,9 450 8,9
+EXT 9,6 450 9,6
 PAL 0
 
 ROOM 452
@@ -14487,19 +10600,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (2,1),(4,4)
 EXT 7,6 404 7,6
-EXT 8,6 451 8,6
-EXT 9,6 450 9,6
 EXT 6,7 450 6,7
-EXT 7,7 450 7,7
-EXT 8,7 450 8,7
-EXT 9,7 450 9,7
-EXT 6,8 450 6,8
-EXT 7,8 450 7,8
-EXT 8,8 450 8,8
-EXT 9,8 450 9,8
-EXT 6,9 450 6,9
-EXT 7,9 450 7,9
-EXT 8,9 450 8,9
 PAL 0
 
 ROOM 453
@@ -14543,19 +10644,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,3) crates (1,2),(4,4)
 EXT 6,7 469 6,7
-EXT 6,6 455 6,6
-EXT 7,6 453 7,6
-EXT 8,6 453 8,6
-EXT 9,6 453 9,6
-EXT 7,7 453 7,7
-EXT 8,7 453 8,7
-EXT 9,7 453 9,7
-EXT 7,8 453 7,8
-EXT 8,8 453 8,8
-EXT 9,8 453 9,8
 EXT 6,9 453 6,9
-EXT 7,9 453 7,9
-EXT 8,9 453 8,9
+EXT 7,8 453 7,8
 PAL 0
 
 ROOM 455
@@ -14578,18 +10668,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (1,1) crates (1,2),(4,4)
 EXT 6,7 441 6,7
 EXT 7,6 453 7,6
-EXT 8,6 453 8,6
-EXT 9,6 453 9,6
-EXT 7,7 453 7,7
-EXT 8,7 453 8,7
-EXT 9,7 453 9,7
-EXT 6,8 454 6,8
-EXT 7,8 453 7,8
-EXT 8,8 453 8,8
-EXT 9,8 453 9,8
-EXT 6,9 453 6,9
-EXT 7,9 453 7,9
-EXT 8,9 453 8,9
 PAL 0
 
 ROOM 456
@@ -14633,19 +10711,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,1),(3,4)
 EXT 8,9 396 8,9
-EXT 7,6 456 7,6
-EXT 8,6 456 8,6
-EXT 9,6 456 9,6
-EXT 6,7 456 6,7
-EXT 7,7 456 7,7
-EXT 8,7 456 8,7
-EXT 9,7 456 9,7
-EXT 6,8 456 6,8
-EXT 7,8 456 7,8
-EXT 8,8 456 8,8
 EXT 9,8 456 9,8
-EXT 6,9 456 6,9
-EXT 7,9 458 7,9
 PAL 0
 
 ROOM 458
@@ -14667,19 +10733,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (2,4) crates (1,1),(3,4)
 EXT 8,9 469 8,9
-EXT 7,6 456 7,6
-EXT 8,6 456 8,6
-EXT 9,6 456 9,6
-EXT 6,7 456 6,7
-EXT 7,7 456 7,7
-EXT 8,7 456 8,7
-EXT 9,7 456 9,7
-EXT 6,8 456 6,8
 EXT 7,8 456 7,8
-EXT 8,8 456 8,8
-EXT 9,8 456 9,8
 EXT 6,9 456 6,9
-EXT 9,9 457 9,9
 PAL 0
 
 ROOM 459
@@ -14723,18 +10778,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,4) crates (1,1),(4,3)
 EXT 9,8 391 9,8
-EXT 7,6 459 7,6
-EXT 8,6 459 8,6
-EXT 9,6 459 9,6
-EXT 6,7 459 6,7
-EXT 7,7 459 7,7
-EXT 8,7 459 8,7
-EXT 9,7 461 9,7
-EXT 6,8 459 6,8
-EXT 7,8 459 7,8
-EXT 8,8 459 8,8
-EXT 6,9 459 6,9
-EXT 7,9 459 7,9
 EXT 8,9 459 8,9
 PAL 0
 
@@ -14757,19 +10800,8 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 stand at (4,2) crates (1,1),(4,3)
 EXT 9,8 469 9,8
-EXT 7,6 459 7,6
-EXT 8,6 459 8,6
 EXT 9,6 459 9,6
-EXT 6,7 459 6,7
-EXT 7,7 459 7,7
 EXT 8,7 459 8,7
-EXT 6,8 459 6,8
-EXT 7,8 459 7,8
-EXT 8,8 459 8,8
-EXT 6,9 459 6,9
-EXT 7,9 459 7,9
-EXT 8,9 459 8,9
-EXT 9,9 460 9,9
 PAL 0
 
 ROOM 462
