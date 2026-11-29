@@ -1,21 +1,58 @@
-# puzzleBitsy — PuzzleScript Sokoban, recreated in Bitsy
+# Because we can
 
-A Bitsy game generated from a **normal PuzzleScript file** (`sokoban_basic.txt`, the
-"Simple Block Pushing Game" sokoban example by David Skinner — title, author,
-homepage, both levels, colors, sprites and win behaviour are all taken from the
-file). The game starts with a small intro screen:
+A **[Puzzle Script](https://www.puzzlescript.net/) (sokoban) to [Bitsy](https://bitsy.org/Bitsy) generator**. You hand it a normal PuzzleScript `.txt` file, and it emits a Bitsy game that plays that sokoban: title and author screens, all levels, colors, figures, push sound, and the win condition are all taken from the source file.
+
+You can find some **examples** in `games/` and their output in `output/`. Play some of them directly here:
+
+- [csongorb.github.io/becauseWeCan/output/my_game](csongorb.github.io/becauseWeCan/output/my_game)
+    - the PuzzleScript tutorial game
+    - presumably written by Increpare
+- [csongorb.github.io/becauseWeCan/output/sokoban_basic](csongorb.github.io/becauseWeCan/output/sokoban_basic)
+    - Simple Block Pushing Game
+    - by David Skinner
+
+## Layout
+
+| path | what it is |
+|---|---|
+| `tools/generate.py` | the generator: parses a PuzzleScript file (or the built-in tutorial model) into Bitsy game data |
+| `tools/build_html.js` | wraps a build's game data into a standalone playable HTML (like Bitsy's "export game") |
+| `games/` | example PuzzleScript inputs: `sokoban_basic.txt` (2-level sokoban by David Skinner), `my_game.txt` (PuzzleScript's default editor game) |
+| `output/` | one folder per generated game (`sokoban_basic/`, `my_game/`, …), each with `puzzlebitsy.txt` (upload this to Bitsy), `index.html` (double-click to play) and `summary.json` (the room/state graph + a solution) |
+| `test/` | test suite: `harness.js` (runs the real Bitsy engine headless against a build), `collision_test.js` + `gen_collision.py` (push-collision regression, fixture in `test/fixtures/collision/`), `load_engine.js` (shared engine loader), `build_smoke.js` (real-browser smoke page) |
+| `research/` | vendored Bitsy v8.15 engine, trimmed to the one file the tools load (`bitsy/editor/script/generated/resources.js`) plus the readable engine source |
+| `journal.md` | the design journal: one timestamped entry per iteration, oldest first |
+
+## Usage
+
+```sh
+python3 tools/generate.py games/sokoban_basic.txt   # → output/sokoban_basic/ (puzzlebitsy.txt + summary.json)
+python3 tools/generate.py                           # built-in PuzzleScript tutorial level → output/builtin/
+node tools/build_html.js [output/<game>]            # → output/<game>/index.html (default: sokoban_basic)
+node test/harness.js                                # verify a build (PWB_OUT=output/my_game for another one)
+python3 test/gen_collision.py && node test/collision_test.js   # collision regression
+node test/build_smoke.js                            # rebuild test/browser_smoke.html
+```
+
+To play a generated game: open its `output/<game>/index.html` in a browser (arrow keys / WASD, `Ctrl+R` to restart), or upload `output/<game>/puzzlebitsy.txt` at <https://bitsy.org> → editor → ☰ → "import game data" → Load → ▶. The game data is a few MB because every crate combination gets its own rooms — upload the `.txt` file rather than pasting if the dialog is slow.
+
+`tools/generate.py` parses standard PuzzleScript: `title`/`author`/`homepage` metadata, `OBJECTS` (colors + 5×5 art; missing art = solid square of the first color, like the real engine), `LEGEND`, `COLLISIONLAYERS`, the push rule `[ > Player | Crate ] -> [ > Player | > Crate ]`, `WINCONDITIONS` (`all Target on Crate`) and `LEVELS` (ASCII grids: `#` wall, `.` floor, `P` player, `*` crate, `O` target, `@` crate on target — still movable). Levels must fit in 16×16, Bitsy's room size.
+
+### Colors, figures, sound
+
+- **Colors:** the PuzzleScript palette (mastersystem) maps 1:1 onto the Bitsy palette; palette[0] is the PS background color and the screen background. The margin around the level inside each 16×16 room is a solid black void tile, distinct from walls. Walls are exact two-tone PS art: Bitsy tiles render `1`-pixels in `COL` and `0`-pixels in `BGC`, so a 2-color PS object (brown/darkbrown wall) is reproduced precisely.
+- **Figures:** PS 5×5 pixel art is scaled to 8×8 (nearest neighbor). Targets are rings with transparent background (`BGC *`), so no colored plate shows behind them. Crates are hollow (PS crate outline, `BGC *`); the floor is a flat background color, so a crate looks pixel-identical whether it is a sprite in a FREE room or a walkable tile in a STAND room (see below). A crate on a target is two-tone: crate-colored outline over a solid target-colored middle (`BGC`), the same COL/BGC trick as the wall.
+- **Sound:** the PS `Crate move` sfx becomes a Bitsy `BLIP` on an invisible item placed on every walkable crate tile of every STAND room. Stepping onto the crate tile (the push) picks the item up — Bitsy plays the blip *and* still fires the exit, so the sound coincides exactly with the push. Bumping into a crate is silent. Caveat: a picked-up item stays gone for that room instance, so re-pushing from the same STAND room is silent a second time.
+
+### Title & End
+
+Each generated game opens with this start screen:
 
 ```
 Because we can.
-```
 
-followed by the title screen:
-
-```
-Because we can.
-
-Simple Block Pushing Game by David Skinner.
-
+<game title> 
+by <author>.
 A Puzzle Script game
 recreated in Bitsy.
 
@@ -24,254 +61,124 @@ arrow keys to move
 press any key to start
 ```
 
-Winning the last level shows the win screen (same title block, plus
-"By a generator that was / generated by / Mistral Large 4 / and csongorb.")
-and returns to the title screen, like the original.
-
-## Files
-
-| file | what it is |
-|---|---|
-| `puzzlebitsy.txt` | **the Bitsy game data — upload this to Bitsy** (see below) |
-| `puzzlebitsy.html` | standalone playable build — double-click to play in a browser |
-| `sokoban_basic.txt` | the PuzzleScript source file the current build was generated from (a copy of `input.txt`) |
-| `my_game.txt` | the PuzzleScript default editor game ("My Game") — test input, build kept in `out_my_game/` |
-| `generate.py` | generator: parses a PuzzleScript file (or the built-in tutorial-1 model) → Bitsy game data |
-| `build_html.js` | wraps the game data into the standalone HTML (like Bitsy's "export game") |
-| `journal.md` | the story of the project: each challenge, what was tried, what broke, what fixed it |
-| `test/harness.js` | headless test: runs the real Bitsy engine (vendored in `research/bitsy`) against the generated data — 250 702 checks |
-| `test/collision_test.js` | regression test for the multi-crate push-from-tile collision (run `python3 test/gen_collision.py` first) |
-| `test/load_engine.js` | shared headless Bitsy-engine loader used by the tests |
-| `test/build_smoke.js` | builds a browser smoke-test page (verified in a real browser) |
-| `out/` | build artifacts (`puzzlebitsy.txt/.html`, `summary.json` with the room graph + solution) |
-| `research/` | vendored Bitsy engine source (for tests) + PuzzleScript source (reference) |
-
-## Play / import into Bitsy
-
-- **Quick play:** open `puzzlebitsy.html` in a browser. Arrow keys / WASD to
-  move, `Ctrl+R` (or `Cmd+R`) to restart.
-- **Upload to Bitsy:** go to <https://bitsy.org> → open the editor → menu (☰)
-  → **"import game data"** → either upload `puzzlebitsy.txt` or paste its
-  whole contents into the text field → **Load**. Then press ▶ / "run" to play.
-  In the editor you can browse all 5176 rooms, edit art, etc. (The game data
-  is ~5.5 MB because every crate combination gets its own rooms — upload the
-  `.txt` file rather than pasting if the dialog is slow.)
-
-## Usage
-
-```sh
-python3 generate.py sokoban_basic.txt   # any PuzzleScript file → out/puzzlebitsy.txt + out/summary.json
-python3 generate.py             # built-in: PuzzleScript's default tutorial level 1 ("My Game")
-node build_html.js              # → out/puzzlebitsy.html
-node test/harness.js            # full verification against the real Bitsy engine
-python3 test/gen_collision.py && node test/collision_test.js   # collision regression
-node test/build_smoke.js        # rebuild the browser smoke page
-```
-
-Copy `out/puzzlebitsy.txt` / `out/puzzlebitsy.html` to the repo root after a
-build (as done here), or upload the `out/` files directly.
-
-`generate.py` parses standard PuzzleScript: `title`/`author`/`homepage`
-metadata, `OBJECTS` (colors + 5×5 art), `LEGEND`, `COLLISIONLAYERS`, the
-sokoban `rules` (`[ > Player | Crate ] -> [ > Player | > Crate ]`) and
-`WINCONDITIONS` (`all Target on Crate`), and `LEVELS` (ASCII grids, `#` wall,
-`.` floor, `P` player, `*` crate, `O` target, `@` crate **on** a target —
-still a movable crate). Levels must fit in 16×16 (Bitsy's room size).
-
-### Colors, figures, sound
-
-- **Colors:** the PuzzleScript palette (mastersystem) is mapped 1:1 onto the
-  Bitsy palette; palette[0] = the PS background color = the screen background.
-  The margin around the (≤16×16) level inside each room is a solid **black
-  void tile**, distinct from walls. Walls are exact **two-tone** PS art:
-  Bitsy tiles render `1`-pixels in `COL` and `0`-pixels in `BGC`, so a
-  2-color PS object (e.g. brown/darkbrown wall) is reproduced precisely.
-- **Figures:** PS objects are 5×5 pixel art scaled to 8×8 (nearest neighbor).
-  Targets are rings with transparent background (`BGC *`) — no colored plate
-  behind them. **Crates are hollow** (PS crate outline, `BGC *`): the floor is
-  flat background color, so a crate renders pixel-identically whether it's a
-  sprite in a FREE room or a walkable tile in a STAND room (see the note
-  below). A **crate on a target is two-colored**: hollow crate outline in the
-  crate color over a solid target-colored middle (`BGC` fills the art's `0`
-  pixels) — same trick as the two-tone wall.
-- **Sound:** the PS `Crate move` sfx is a Bitsy `BLIP` on an **invisible item**
-  placed on every walkable crate tile of every STAND room. Stepping onto the
-  crate tile (i.e. performing the push) picks the item up — Bitsy plays the
-  item's blip *and* still fires the tile's exit, so the sound coincides with
-  the push. Bumping into a crate is silent (crate sprites carry no blip).
-  Caveat: a picked-up item stays gone for that room instance, so re-pushing
-  from the exact same STAND room is silent the second time.
-
-## How the crate push is faked (no scripting in Bitsy)
-
-Bitsy has no scripting, and its one movement primitive is the **exit**: when a
-keypress moves you (or even *tries* to move you — a blocked move counts too)
-and the move **ends** on a tile that has an exit, you are teleported to the
-exit's destination room/tile. There is no notion of "push this object". So the
-whole sokoban is faked by giving **every crate configuration its own set of
-rooms**, chained together by exits. For the 2-level input file that's 5176
-rooms; every room looks exactly like the level, so the teleports are invisible.
-
-### The sokoban state graph
-
-First the generator plays sokoban *in its head*: from the level grid it builds
-the graph of all reachable **states** = the set of crate positions
-(`frozenset`), with directed edges = pushes `(crate, direction, player-tile,
-new-state)`, and marks the **win states** (`all Target on Crate`, i.e. every
-target cell has a crate — note `@` counts as both). `out/summary.json` dumps
-this graph plus a BFS solution per level.
-
-### Two room kinds per state
-
-For each state `S` and each **push-from tile** `T` (a floor tile adjacent to a
-crate such that pushing from `T` is legal in `S`), the generator emits:
-
-- **one FREE room** `FREE(S)` — you roam the level here; every crate is a
-  solid sprite (sprites block movement);
-- **one STAND room** `STAND(S, T)` per push-from tile `T`.
+and winning the last level shows the win screen (then back to the title screen, like the original):
 
 ```
-FREE(S)  -- walk onto tile T -->  STAND(S,T)      (rooms look identical)
+You win!
+
+<game title>
+by <author>.
+A Puzzle Script game
+recreated in Bitsy.
+By a generator that was
+generated by
+Mistral Large 4
+and csongorb.
+www.csongorb.com
+
+github.com/csongorb/
+becauseWeCan
+
+press any key to play again
 ```
 
-### What happens when you press a direction
+## Documentation
+
+- Read the *Journals* for reflections on the design and development process
+    - [journal/journal_mistral.md](journal/journal_mistral.md)
+    - [journal/journal_csongor.md](journal/journal_csongor.md)
+- Read the [Commit History](https://github.com/csongorb/becauseWeCan/commits/master/) for step-by-step information about how the project was built
+
+## How the push is faked — the core idea
+
+Bitsy has no objects and no scripting. The only thing it can observe is **which tile a move ended on** — and even a *blocked* move (into a wall or a crate) ends on the tile you are standing on. So Bitsy can never ask "did the player press *toward* the crate?" It can only ask "did the move end on tile X?".
+
+That is the whole insight the project is built on: **make "standing next to the crate" and "pushing the crate" end on two different tiles.** The generator does it with lookalike rooms.
+
+Take one crate and no target — just a corridor:
 
 ```
-                        FREE(S)
-   you are on tile T, crate C is next to T in direction d
-        │
-        │  press d  (move blocked by crate sprite, you stay on T,
-        │           but T carries an exit because a push from T exists)
-        ▼
-   STAND(S,T)   -- looks the same as FREE(S)
-        │
-        │  in STAND(S,T) every crate adjacent to T with a legal push
-        │  is a WALKABLE crate tile with its OWN exit:
-        │
-        │     press toward crate C  →  you step ONTO C's tile
-        │        → C's tile exit fires  →  you land in the room of the
-        │          NEW state S′ at C's old tile, and C has moved one
-        │          tile further (it's a sprite in S′'s FREE room)
-        │
-        │     press any other way    →  normal exit back to FREE(S)
-        │          (or to STAND(S,T′) if you walk onto another push-from tile)
-        │
-        │     press into a wall / unpushable crate  →  blocked move,
-        │          no exit on T  →  nothing happens
-        ▼
-   FREE(S′) or STAND(S,T′)
+#####
+#...#
+#P*.#
+#...#
+#####
 ```
 
-In ASCII, one concrete situation (state with crates at `C1` right of you and
-`C2` below you; you stand on `T`):
+A **state** `S` is simply where the crate is. For each state the generator emits:
+
+- a **FREE(S)** room — the normal picture: the crate is a solid sprite, you can walk around it, bump into it, walk past it. Nothing ever moves.
+- a **STAND(S,T)** room for each tile `T` next to the crate — the *identical picture*, except the crate's cell is now a walkable tile.
+
+Now the push, keypress by keypress:
 
 ```
-FREE(S):                     STAND(S,T):                  after pushing C1 right:
-                             (identical look)              FREE(S′):
-  ┌───┬───┬───┐               ┌───┬───┬───┐               ┌───┬───┬───┐
-  │   │   │   │               │   │   │   │               │   │   │   │
-  ├───┼───┼───┤               ├───┼───┼───┤               ├───┼───┼───┤
-  │   │ T │ C1│── you press →   │   │ T │ C1│── onto C1 →   │   │ C1'│   │
-  ├───┼───┼───┤   right         ├───┼───┼───┤               ├───┼───┼───┤
-  │   │ C2│   │               │   │ C2│   │               │   │ C2│   │
-  └───┴───┴───┘               └───┴───┴───┘               └───┴───┴───┘
-   crates are sprites          C1,C2 are walkable tiles     C1 moved, sprite again
-   (block you)                 (each with its own exit)
+FREE(S):   [ T | C ]      C = crate sprite. You step onto T: harmless, you are
+                          just "standing next to the crate" now
+                          |
+                          v   (rooms look identical, so you don't notice)
+STAND(S,T): [ T | C ]     same picture, but C is a walkable tile.
+                          You press toward C and step ONTO C's tile:
+                          that IS the push
+                          |
+                          v
+FREE(S'):  [ . | T ]      you land on C's old tile; in this room the crate
+                          sprite is one tile further — the crate moved
 ```
 
-### Why the STAND rooms are needed (the two bugs they fix)
+Walking away instead? In STAND(S,T) any other direction just takes you back to FREE(S) — nothing moved. Pressing into a wall? A blocked move that ends on a tile with no special meaning — nothing happens. So all the normal sokoban behaviour — walk by a crate, stand next to it, leave again — is free, and only one specific keypress sequence moves the crate.
 
-1. **"Walk past a crate" must not push it.** If the exit sat on the tile
-   *behind* the crate, then merely *standing next to* the crate and pressing
-   toward it would teleport you — a push. Worse, a blocked move also fires
-   exits, so walking up to a crate from any side would already fire things.
-   With the two-room trick, stepping onto `T` only means "I'm standing next
-   to a crate"; nothing moves until you actually step *onto* the crate tile
-   inside the STAND room.
-2. **Several crates can share one push-from tile** (`xxpcx` / `xxcxx`). A
-   single exit on `T` cannot know which crate you meant, and the old design
-   pushed the wrong one (pressing right pushed the *bottom* crate down). In
-   `STAND(S,T)` each adjacent crate is its own walkable tile with its own
-   exit, so the direction you press selects the crate — regression-tested in
-   `test/collision_test.js`.
+And when two crates touch the same tile `T` (the `xxpcx`/`xxcxx` case), each crate cell in STAND(S,T) is its own tile, so the direction you press picks which crate moves (regression-tested in `test/collision_test.js`).
+
+Room count: per state, 1 FREE room + 1 STAND room per push-from tile. The generator enumerates every reachable crate position, so rooms add up fast — the 2-level example game has 5176 of them. `output/<game>/summary.json` lists them all. (Winning is a separate, tiny matter: a room where every crate is on its target just shows the win screen on the next keypress — see "Winning and level flow" below.)
+
+### Why the floor is flat and crates are hollow
+
+In FREE rooms a crate is a sprite drawn over the floor tile; in STAND rooms the pushable crate must be a walkable *tile*, and a tile replaces the floor cell (Bitsy rooms have a single tile layer). A hollow crate tile showed the flat room background through its middle while the sprite showed the floor tile — standing next to a crate made it visibly change sprite. The fix: flat floor + identical hollow art with transparent background (`BGC *`) on both the crate tile and the crate sprite, so both room kinds render the crate pixel-identically. The harness asserts art+col+bgc equality between crate tile and crate sprite.
 
 ### Winning and level flow
 
-- A **win state** gets no exits; instead every floor tile of its FREE room
-  carries an **ending** (`END`) on the last level, so the win screen appears
-  on the next keypress — like PuzzleScript's `all Target on Crate`. On
-  non-final levels the win room instead has exits on every floor tile
-  linking to the **next level's start room**, so winning level N drops you
-  into level N+1. Winning the last level shows the PS-style win dialog and
-  returns to the title screen.
+A win state's FREE room has no push behaviour left; on the last level every floor tile carries an ending (`END`), so the win screen appears on the next keypress — like `all Target on Crate`. On non-final levels the win room's floor tiles link to the next level's start room, so winning level N drops you into level N+1. Winning the last level shows the win screen and returns to the title.
 
-### Why the floor is flat and crates are hollow (the sprite bug, revisited)
 
-In FREE rooms a crate is a **sprite** (it must block you), drawn over the
-floor tile; in STAND rooms the pushable crates must be **walkable tiles** (so
-the exit can fire when you step onto them). Bitsy rooms have a single tile
-layer, so a tile *replaces* the floor cell: a hollow crate **tile** showed the
-flat room background through its middle, while the hollow crate **sprite** in
-a FREE room showed the (then speckled) floor tile — standing next to a crate
-made it visibly change into "another sprite with a light-green middle".
-The fix keeps crates hollow but makes the two room kinds pixel-identical:
-the floor tile is **flat** background color and both the crate tile and the
-crate sprite use the **same hollow art + color with transparent background
-(`BGC *`)** — the middle shows the same flat color in both room kinds. The
-harness asserts this: crate tile art+col+bgc must equal crate sprite
-art+col+bgc (likewise for crate-on-target).
+## Adding another game
 
-## Add more levels
-
-Just point the generator at another PuzzleScript file:
-`python3 generate.py mygame.txt`. Any number of levels works — win rooms of
-level N link to level N+1's start room automatically, room ids are unique
-across levels, and the last level gets the win ending. (The built-in no-arg
-mode is the classic single tutorial level:
-
-```
-#########
-#.......#
-#.....@.#
-#.P.*.O.#
-#.......#
-#.......#
-#########
-```
-
-)
+Drop any sokoban-style PuzzleScript file into `games/` and run `python3 tools/generate.py games/yourfile.txt` — any number of levels works (win rooms of level N link to level N+1's start room automatically; the last level gets the win ending). `output/yourfile/` then holds the playable results.
 
 ## Tests (all passing)
 
-`node test/harness.js` loads the generated game into the actual Bitsy v8.15
-engine (headless, DOM stubbed) and checks (250 702 checks, 0 failures):
+`node test/harness.js` loads a build into the actual Bitsy v8.15 engine (headless, DOM stubbed) and checks, for the sokoban build, 250 702 assertions with 0 failures: the parsed world matches the generator room-by-room (tilemaps, exits, endings, walls, palette, sprite positions, item counts); crate tiles render identically to crate sprites (art+col+bgc) and target/crate backgrounds are transparent; crate sprites carry no blip while the invisible push-sound item exists with `BLIP 1`; a scripted playthrough of all levels' solutions step by step (including level links and the final win ending); the win → restart → title cycle; 300 random keypresses with invariants; and a serialize→parse→reload round-trip solved again. `PWB_OUT=output/my_game node test/harness.js` does the same for the my_game build (313 997 checks).
 
-- the parsed world matches the generator room-by-room (tilemaps, exits,
-  endings, walls, palette, sprite positions);
-- **visual consistency:** the walkable crate tiles (used in STAND rooms)
-  render identically to the crate sprites (used in FREE rooms) — same art,
-  color and background, so crates don't change appearance when you stand next
-  to them; target/crate tiles have transparent backgrounds (`BGC *`), the
-  crate-on-target tile is two-tone (crate outline over target color);
-- **sound placement:** crate sprites carry no blip (bumping is silent), the
-  invisible push-sound item exists with `BLIP 1`, and every STAND room's item
-  count matches the generator;
-- a scripted playthrough of **all levels'** solutions, step by step —
-  room/player/ending after every keypress, including the level-to-level
-  links (winning level N lands you in level N+1's start room) and the final
-  win ending;
-- the win → restart → title cycle;
-- 300 random keypresses with invariants (never inside walls/crates, valid
-  rooms, no crashes);
-- a `serializeWorld() → parseWorld() → reload` round-trip, solved again.
+`test/collision_test.js` (16 checks, fixture regenerated by `python3 test/gen_collision.py` into `test/fixtures/collision/`) covers the case where two crates share one push-from tile: pushing right moves only the right crate, pushing down only the bottom one, and blocked moves never push.
 
-`test/collision_test.js` (16 checks) covers the reported corner case where
-two crates share one push-from tile (`xxpcx` / `xxcxx`): pushing right moves
-only the right crate, pushing down only the bottom one, and blocked moves
-never push.
+A real-browser smoke test (`test/browser_smoke.html`, served over localhost) booted the exported game, dismissed the title, verified walk-by/stand-next-to-crate without pushing, and played the solutions to the win ending via synthetic key events — zero JS errors.
 
-A real-browser smoke test (`test/browser_smoke.html`, served over localhost)
-booted the exported game in an actual browser, dismissed the title, verified
-walk-by/stand-next-to-crate without pushing, played both levels' solutions
-to the win ending (room 0 → 181 → ending) via synthetic key events — zero
-JS errors.
+## Credits
+
+Csongor Baranyai  
+[csongorb.com](https://csongorb.com)
+
+Inspired by / made with:
+- [Puzzle Script](https://www.puzzlescript.net/) by [Increpare](https://www.increpare.com/)
+- [Bitsy](https://bitsy.org/Bitsy) by [adem le doux](https://ledoux.itch.io/)
+
+Without you games would be not the same!
+
+Mistral Large 4
+
+## License
+
+[![Creative Commons License](https://i.creativecommons.org/l/by-nc/4.0/88x31.png)](http://creativecommons.org/licenses/by-nc/4.0/)  
+This work is licensed under a [Creative Commons Attribution-NonCommercial 4.0 International License](http://creativecommons.org/licenses/by-nc/4.0/).
+
+### Third-party components
+
+This project builds on two open-source engines, both MIT-licensed:
+
+- [Bitsy](https://bitsy.org/Bitsy) by adem le doux — MIT License, © 2016-present Bitsy authors.
+  The Bitsy v8.15 engine is vendored in `research/bitsy/` (license text in `research/bitsy/LICENSE.md`)
+  and is embedded in every generated `output/<game>/index.html`.
+- [PuzzleScript](https://www.puzzlescript.net/) by Increpare — MIT License, © Stephen Lavelle (Increpare).
+  The generator parses PuzzleScript game files; the example inputs in `games/` are PuzzleScript games (sokoban_basic by David Skinner, my_game by Increpare).
+
+The MIT license requires retaining the copyright notice — keep the links above and `research/bitsy/LICENSE.md` in the repo. Everything else in this repository (generator, tests, docs, generated game data) is © Csongor Baranyai under the CC BY-NC 4.0 license stated above.

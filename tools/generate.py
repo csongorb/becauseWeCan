@@ -1,0 +1,936 @@
+#!/usr/bin/env python3
+"""
+generate.py -- Recreate a PuzzleScript game (sokoban-style) as a Bitsy game.
+
+Usage:
+    python3 generate.py              # built-in default: PuzzleScript "My Game" level 1
+    python3 generate.py input.txt    # a normal PuzzleScript source file
+
+What is recreated from the PuzzleScript file:
+  * title + author (+homepage) on the Bitsy start screen, preceded by the
+    intro text "Because we can. / Puzzle Script Sokoban recreated in Bitsy."
+  * ALL levels (win rooms of level N link to level N+1, last level ends with
+    a "You win!" screen, then back to the start screen like PuzzleScript)
+  * colors: PuzzleScript named colors (mastersystem palette) become the Bitsy
+    palette; 2-color tiles (background/wall) use COL+BGC, figures keep their
+    dominant color
+  * figures: PuzzleScript 5x5 object art is scaled to Bitsy 8x8 tiles/sprites
+  * sound: the PuzzleScript "Crate move" sound becomes a Bitsy BLIP on crates
+    (plays when you bump a crate you can't push; the exit-based push itself
+    is silent - Bitsy exits have no sound hook)
+  * rules: the sokoban push rule [ > Player | Crate ] -> [ > Player | > Crate ]
+    and win condition "all Target on Crate" are what the room-graph fake
+    implements; any other rules/winconditions are reported as unsupported.
+
+How crate-pushing is faked in Bitsy (which has no scripting), using several
+rooms per crate combination so crates can be accessed from all sides:
+
+For every reachable sokoban STATE S (set of crate positions) there is a
+FREE room: the player roams it freely; crates are solid sprites, so walking
+past or standing next to a crate does nothing.  Each floor tile T next to a
+crate from which a push is possible carries an exit to a STAND room (S,T) --
+stepping onto T just means "standing next to the crate" (rooms look
+identical).  In the STAND room, every crate adjacent to T whose push is valid
+is a WALKABLE crate tile carrying its own push exit: pressing toward that
+crate moves the player onto the crate tile and the exit fires -> the player
+lands in the new state S' at the crate's old tile while the crate has moved
+one tile further.  Each crate tile has its own exit, so several crates around
+the same tile T can each be pushed in their own direction (no collisions).
+Pressing into a wall or an unpushable crate is a blocked move with no exit,
+so nothing happens -- exactly like sokoban.  Win states (all targets
+covered) get an ending on every floor tile, so the level ends on the next
+keypress, like PuzzleScript's "all Target on Crate".
+
+Internal level legend (after conversion from the PS legend):
+  # wall   . floor   P player   * crate   O target   @ crate on target
+"""
+
+import json
+import os
+import re
+import sys
+from collections import deque
+
+HERE = os.path.dirname(os.path.abspath(__file__))   # tools/
+ROOT = os.path.dirname(HERE)                        # repo root
+OUT_DIR = os.path.join(ROOT, "output", "builtin")   # overridden in main()
+
+MAP_SIZE = 16          # Bitsy rooms are fixed 16x16
+DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+# Bitsy tile ids used in room tilemaps
+T_FLOOR = "a"
+T_WALL = "b"
+T_TARGET = "c"
+T_CRATE = "d"            # walkable crate tile (used in STAND rooms)
+T_CRATE_OT = "e"         # walkable crate-on-target tile
+T_VOID = "f"             # solid black margin around the level inside a 16x16 room
+
+INTRO_TEXT = "Because we can."
+
+# PuzzleScript default palette (mastersystem) from PuzzleScript's colors.js
+PS_COLORS = {
+    "black": "#000000", "white": "#FFFFFF", "grey": "#555555", "gray": "#555555",
+    "darkgrey": "#555500", "darkgray": "#555500", "lightgrey": "#AAAAAA", "lightgray": "#AAAAAA",
+    "red": "#FF0000", "darkred": "#AA0000", "lightred": "#FF5555",
+    "brown": "#AA5500", "darkbrown": "#550000", "lightbrown": "#FFAA00",
+    "orange": "#FF5500", "yellow": "#FFFF55",
+    "green": "#55AA00", "darkgreen": "#005500", "lightgreen": "#AAFF00",
+    "blue": "#5555AA", "lightblue": "#AAFFFF", "darkblue": "#000055",
+    "purple": "#550055", "pink": "#FFAAFF",
+}
+
+
+def ps_color_rgb(c):
+    c = c.strip().lower()
+    if c.startswith("#") and len(c) == 7:
+        return (int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16))
+    if c in PS_COLORS:
+        return ps_color_rgb(PS_COLORS[c])
+    raise ValueError("unknown PuzzleScript color %r" % c)
+
+
+# --------------------------------------------------------------------------
+# PuzzleScript file parsing (sokoban subset)
+# --------------------------------------------------------------------------
+class PSObject:
+    def __init__(self, name, colors, art):
+        self.name = name
+        self.colors = colors          # list of color-name strings
+        self.art = art                # 5 rows of 5 chars ('0'-'9' or '.')
+
+
+def _is_eq(line):
+    s = line.strip()
+    return len(s) > 0 and set(s) == {"="}
+
+
+def parse_ps_file(path):
+    text = open(path).read().replace("\r\n", "\n")
+    lines = text.split("\n")
+    eq = [i for i, l in enumerate(lines) if _is_eq(l)]
+    meta = {}
+    if eq:
+        for l in lines[:eq[0]]:
+            l = l.strip()
+            if not l:
+                continue
+            m = re.match(r"(\w+)\s+(.*)", l)
+            if m:
+                meta[m.group(1).lower()] = m.group(2).strip()
+        sections = {}
+        k = 0
+        while k + 1 < len(eq) + 1 and k < len(eq):
+            p0 = eq[k]
+            name = lines[p0 + 1].strip().upper() if p0 + 1 < len(lines) else ""
+            p1 = eq[k + 1] if k + 1 < len(eq) else len(lines)
+            end = eq[k + 2] if k + 2 < len(eq) else len(lines)
+            sections[name] = lines[p1 + 1:end]
+            k += 2
+    else:
+        sections = {}
+
+    objects = {}
+    for block in re.split(r"\n\s*\n", "\n".join(sections.get("OBJECTS", []))):
+        bl = [l for l in block.split("\n") if l.strip() != ""]
+        if len(bl) < 2:
+            continue
+        name = bl[0].strip()
+        colors = bl[1].split()
+        # PuzzleScript default: an object without art is a solid square of
+        # its first color ("00000" x5)
+        art = [bl[2 + i].rstrip() if 2 + i < len(bl) else "00000" for i in range(5)]
+        art = [a.ljust(5, ".")[:5] for a in art]
+        objects[name] = PSObject(name, colors, art)
+
+    legend = {}
+    for l in sections.get("LEGEND", []):
+        if "=" not in l:
+            continue
+        left, right = l.split("=", 1)
+        ch = left.strip()
+        if not ch:
+            continue
+        names = [n.strip() for n in right.split(" and ") if n.strip()]
+        legend[ch[0]] = names
+
+    layers = []
+    for l in sections.get("COLLISIONLAYERS", []):
+        if l.strip():
+            layers.append([n.strip() for n in l.split(",") if n.strip()])
+
+    sounds = []
+    for l in sections.get("SOUNDS", []):
+        if not l.strip():
+            continue
+        toks = l.split()
+        nums = 0
+        while len(toks) > nums + 1 and toks[-1 - nums].isdigit():
+            nums += 1
+        if nums:
+            verb = toks[-1 - nums]
+            name = " ".join(toks[:-1 - nums])
+            sounds.append((name, verb, " ".join(toks[-nums:])))
+
+    rules = [l.strip() for l in sections.get("RULES", []) if l.strip()]
+    winconds = [l.strip() for l in sections.get("WINCONDITIONS", []) if l.strip()]
+
+    level_grids = []
+    cur = []
+    for l in sections.get("LEVELS", []):
+        if l.strip() == "":
+            if cur:
+                level_grids.append(cur)
+                cur = []
+        else:
+            cur.append(l.rstrip("\n"))
+    if cur:
+        level_grids.append(cur)
+
+    return {
+        "meta": meta, "objects": objects, "legend": legend, "layers": layers,
+        "sounds": sounds, "rules": rules, "winconds": winconds,
+        "level_grids": level_grids,
+    }
+
+
+def model_from_ps(ps):
+    """Turn a parsed PS file into our internal model: resolves object roles
+    (background/wall/target/player/crate) and converts level grids to the
+    internal legend (# . P * O @)."""
+    objects = ps["objects"]
+    legend = ps["legend"]
+    layers = ps["layers"]
+
+    # player + crate from the push rule:  [ > Player | Crate ] -> [ > Player | > Crate ]
+    player_name = crate_name = None
+    push_rule = re.compile(r"\[\s*>\s*(\S+)\s*\|\s*(\S+)\s*\]\s*->\s*\[\s*>\s*\1\s*\|\s*>\s*\2\s*\]")
+    other_rules = []
+    for r in ps["rules"]:
+        m = push_rule.search(r)
+        if m and player_name is None:
+            player_name, crate_name = m.group(1), m.group(2)
+        else:
+            other_rules.append(r)
+    target_name = None
+    for w in ps["winconds"]:
+        m = re.match(r"all\s+(\S+)\s+on\s+(\S+)", w)
+        if m:
+            target_name = m.group(1)
+    # fallbacks
+    if player_name is None:
+        player_name = "Player" if "Player" in objects else None
+    if crate_name is None:
+        crate_name = "Crate" if "Crate" in objects else None
+    if target_name is None:
+        target_name = "Target" if "Target" in objects else None
+    bg_names = layers[0] if layers else (["Background"] if "Background" in objects else [])
+    solid_names = [n for layer in layers[2:] for n in layer] if len(layers) > 2 else \
+        [n for n in objects if n not in bg_names and n not in (target_name,)]
+    wall_names = [n for n in solid_names if n not in (player_name, crate_name)]
+    if not wall_names and "Wall" in objects:
+        wall_names = ["Wall"]
+    if not bg_names and "Background" in objects:
+        bg_names = ["Background"]
+
+    for r in other_rules:
+        print("warning: unsupported rule not recreated: %s" % r, file=sys.stderr)
+    if any(not re.match(r"all\s+\S+\s+on\s+\S+", w) for w in ps["winconds"]):
+        print("warning: non-standard winconditions may not be recreated", file=sys.stderr)
+
+    def convert(ch):
+        names = legend.get(ch, [])
+        if any(n in bg_names for n in names):
+            return "."
+        if target_name in names and crate_name in names:
+            return "@"
+        if crate_name in names:
+            return "*"
+        if player_name in names:
+            return "P"
+        if target_name in names:
+            return "O"
+        if any(n in wall_names or n in solid_names for n in names):
+            return "#"
+        return "."
+
+    levels = []
+    for g in ps["level_grids"]:
+        w = max(len(r) for r in g)
+        if w > MAP_SIZE or len(g) > MAP_SIZE:
+            raise ValueError("level bigger than 16x16 not supported (%dx%d)" % (w, len(g)))
+        levels.append(["".join(convert(ch) for ch in row.ljust(w, ".")) for row in g])
+
+    crate_move = any(name == crate_name and verb == "move" for (name, verb, _) in ps["sounds"])
+    return {
+        "title": ps["meta"].get("title", "PuzzleScript Game"),
+        "author": ps["meta"].get("author", ""),
+        "homepage": ps["meta"].get("homepage", ""),
+        "objects": objects,
+        "levels": levels,
+        "bg_name": bg_names[0] if bg_names else None,
+        "wall_name": wall_names[0] if wall_names else None,
+        "target_name": target_name,
+        "player_name": player_name,
+        "crate_name": crate_name,
+        "crate_move_sound": crate_move,
+    }
+
+
+def builtin_model():
+    """The built-in default game: PuzzleScript's default editor level
+    ("My Game"), expressed with simple PS-style objects."""
+    ring = [".....", ".000.", ".0.0.", ".000.", "....."]
+    blob = ["..0..", ".000.", "00000", ".000.", ".0.0."]
+    box = ["00000", "0...0", "0.0.0", "0...0", "00000"]
+    full = ["11111"] * 5
+    objects = {
+        "Background": PSObject("Background", ["green"], full),
+        "Wall": PSObject("Wall", ["brown"], full),
+        "Target": PSObject("Target", ["darkblue"], ring),
+        "Player": PSObject("Player", ["blue"], blob),
+        "Crate": PSObject("Crate", ["orange"], box),
+    }
+    return {
+        "title": "My Game",
+        "author": "PuzzleScript default",
+        "homepage": "www.puzzlescript.net",
+        "objects": objects,
+        "levels": [[
+            "#########",
+            "#.......#",
+            "#.....@.#",
+            "#.P.*.O.#",
+            "#.......#",
+            "#.......#",
+            "#########",
+        ]],
+        "bg_name": "Background", "wall_name": "Wall", "target_name": "Target",
+        "player_name": "Player", "crate_name": "Crate",
+        "crate_move_sound": False,
+    }
+
+
+# --------------------------------------------------------------------------
+# art + palette conversion (PS 5x5 objects -> Bitsy 8x8, PS colors -> palette)
+# --------------------------------------------------------------------------
+def scale_art_5x5_to_8x8(art, zero_digit_to_bgc=False):
+    """nearest-neighbor scale 5x5 -> 8x8.  '.' -> '0' (transparent/BGC pixel),
+    other digits -> '1' (COL pixel); with zero_digit_to_bgc=True a literal '0'
+    digit also maps to '0' so a 2-color PS object keeps its base color in BGC."""
+    out = []
+    for y in range(8):
+        row = ""
+        for x in range(8):
+            ch = art[min(4, y * 5 // 8)][min(4, x * 5 // 8)]
+            if ch == "." or (zero_digit_to_bgc and ch == "0"):
+                row += "0"
+            else:
+                row += "1"
+        out.append(row)
+    return out
+
+
+def majority_color(obj):
+    counts = {}
+    for row in obj.art:
+        for ch in row:
+            if ch != ".":
+                d = int(ch) if ch.isdigit() else 0
+                d = min(d, len(obj.colors) - 1)
+                counts[d] = counts.get(d, 0) + 1
+    if not counts:
+        return obj.colors[0]
+    return obj.colors[max(counts, key=counts.get)]
+
+
+def build_assets(model):
+    """Build the Bitsy palette + tile/sprite definitions from the PS model."""
+    objects = model["objects"]
+    palette = []
+    col_index = {}
+
+    def idx(rgb):
+        if rgb not in col_index:
+            col_index[rgb] = len(palette)
+            palette.append(rgb)
+        return col_index[rgb]
+
+    def obj(name):
+        return objects.get(name)
+
+    bg = obj(model["bg_name"]) or PSObject("Background", ["black"], ["11111"] * 5)
+    bg_colors = [ps_color_rgb(c) for c in bg.colors]
+    idx(bg_colors[0])  # palette[0] = background color = screen bg
+
+    wall = obj(model["wall_name"])
+    target = obj(model["target_name"])
+    player = obj(model["player_name"])
+    crate = obj(model["crate_name"])
+
+    def tile_col(o):
+        cs = [ps_color_rgb(c) for c in o.colors]
+        return idx(cs[1]) if len(cs) > 1 else idx(cs[0])
+
+    tiles = {}
+    # floor: flat in the background base color.  It must be FLAT (not the PS
+    # speckle) so that a hollow crate looks the same in both room kinds:
+    # in FREE rooms the crate sprite (BGC *) shows the floor tile through its
+    # middle, in STAND rooms the crate tile (BGC *) shows the room background
+    # (palette[0] = same base color) through its middle.
+    tiles[T_FLOOR] = {"art": ["11111111"] * 8, "col": idx(bg_colors[0]), "wall": False}
+    # wall: exact two-tone PS art -- Bitsy tiles render '1' pixels in COL and
+    # '0' pixels in BGC, so a 2-color PS object can be reproduced exactly
+    if wall:
+        wcs = [ps_color_rgb(c) for c in wall.colors]
+        tiles[T_WALL] = {"art": scale_art_5x5_to_8x8(wall.art, zero_digit_to_bgc=True),
+                         "col": idx(wcs[1]) if len(wcs) > 1 else idx(wcs[0]),
+                         "bgc": idx(wcs[0]), "wall": True}
+    else:
+        tiles[T_WALL] = {"art": ["11111111"] * 8, "col": idx((0, 0, 0)), "wall": True}
+    # margin around the level: solid black, walled off
+    tiles[T_VOID] = {"art": ["11111111"] * 8, "col": idx((0, 0, 0)), "wall": True}
+    # target: ring in the target color, transparent background (BGC *) --
+    # without it the '0' pixels would render in palette[0] and the ring
+    # would sit on a green square
+    if target:
+        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(target.art), "col": idx(ps_color_rgb(majority_color(target))), "bgc": "*", "wall": False}
+    else:
+        tiles[T_TARGET] = {"art": scale_art_5x5_to_8x8(ring := [".....", ".000.", ".0.0.", ".000.", "....."]), "col": idx((0, 0, 160)), "bgc": "*", "wall": False}
+    crate_col = idx(ps_color_rgb(majority_color(crate))) if crate else idx((255, 140, 0))
+    # crates are HOLLOW again (PS crate art): the crate tile (STAND rooms) and
+    # the crate sprite (FREE rooms) use the SAME hollow art + color with
+    # transparent background, and the floor is flat, so both room kinds render
+    # the crate pixel-identically (hollow middle = flat background color).
+    crate_art = scale_art_5x5_to_8x8(crate.art) if crate else scale_art_5x5_to_8x8(["00000", "0...0", "0...0", "0...0", "00000"])
+    tiles[T_CRATE] = {"art": crate_art, "col": crate_col, "bgc": "*", "wall": False}
+    # crate-on-target in TWO colors: hollow crate outline in the crate color
+    # over a solid target-colored middle (BGC fills the art's '0' pixels).
+    # Tile and sprite use identical art+col+bgc -> no visual jump between
+    # FREE and STAND rooms.
+    if target:
+        target_col = idx(ps_color_rgb(majority_color(target)))
+    else:
+        target_col = idx((255, 60, 60))
+    tiles[T_CRATE_OT] = {"art": crate_art, "col": crate_col, "bgc": target_col, "wall": False}
+
+    sprites = {
+        "player": {"art": scale_art_5x5_to_8x8(player.art) if player else scale_art_5x5_to_8x8(["..0..", ".000.", "00000", ".000.", ".0.0."]), "col": idx(ps_color_rgb(majority_color(player))) if player else idx((48, 48, 255)), "bgc": "*"},
+        "crate": {"art": crate_art, "col": crate_col, "bgc": "*"},
+        "crate_on_target": {"art": crate_art, "col": crate_col, "bgc": target_col},
+    }
+
+    return {
+        "palette": palette,
+        "tiles": tiles,
+        "sprites": sprites,
+        "blip": model.get("crate_move_sound", False),
+    }
+
+
+# --------------------------------------------------------------------------
+# level parsing + sokoban state graph (internal legend: # . P * O @)
+# --------------------------------------------------------------------------
+class Level:
+    def __init__(self, name, grid):
+        self.name = name
+        self.grid = grid
+        self.h = len(grid)
+        self.w = max(len(r) for r in grid)
+        for r in grid:
+            if len(r) != self.w:
+                raise ValueError("ragged level grid in %s" % name)
+        self.walls = set()
+        self.targets = set()
+        self.crates = []
+        self.player = None
+        for y, row in enumerate(grid):
+            for x, ch in enumerate(row):
+                if ch == "#":
+                    self.walls.add((x, y))
+                elif ch == ".":
+                    pass
+                elif ch == "P":
+                    if self.player:
+                        raise ValueError("multiple players in %s" % name)
+                    self.player = (x, y)
+                elif ch == "*":
+                    self.crates.append((x, y))
+                elif ch == "O":
+                    self.targets.add((x, y))
+                elif ch == "@":
+                    self.targets.add((x, y))
+                    self.crates.append((x, y))
+                else:
+                    raise ValueError("bad char %r in %s" % (ch, name))
+        if not self.player:
+            raise ValueError("no player in %s" % name)
+        self.start_state = frozenset(self.crates)
+
+    def in_bounds(self, p):
+        return 0 <= p[0] < self.w and 0 <= p[1] < self.h
+
+    def blocked(self, p, state):
+        return (not self.in_bounds(p)) or p in self.walls or p in state
+
+    def pushes(self, state):
+        out = []
+        for c in state:
+            for dname, (dx, dy) in DIRS.items():
+                p = (c[0] - dx, c[1] - dy)
+                c2 = (c[0] + dx, c[1] + dy)
+                if self.blocked(p, state):
+                    continue
+                if self.blocked(c2, state):
+                    continue
+                out.append((c, dname, p, frozenset((state - {c}) | {c2})))
+        return out
+
+    def is_win(self, state):
+        return self.targets <= set(state)
+
+    def build_graph(self):
+        start = self.start_state
+        order = [start]
+        index = {start: 0}
+        transitions = {}
+        queue = deque([start])
+        while queue:
+            s = queue.popleft()
+            ts = self.pushes(s)
+            transitions[s] = ts
+            for (_, _, _, ns) in ts:
+                if ns not in index:
+                    index[ns] = len(order)
+                    order.append(ns)
+                    queue.append(ns)
+        wins = [s for s in order if self.is_win(s)]
+        solution = None
+        prev = {start: None}
+        q = deque([start])
+        while q:
+            s = q.popleft()
+            if self.is_win(s):
+                path = []
+                while prev[s] is not None:
+                    s, d = prev[s]
+                    path.append(d)
+                solution = path[::-1]
+                break
+            for (_, d, _, ns) in transitions[s]:
+                if ns not in prev:
+                    prev[ns] = (s, d)
+                    q.append(ns)
+        return order, transitions, wins, solution
+
+
+# --------------------------------------------------------------------------
+# room planning: FREE room per state + STAND room per push-from tile
+# --------------------------------------------------------------------------
+def letters(n):
+    out = ""
+    n += 1
+    while n > 0:
+        n, r = divmod(n - 1, 26)
+        out = chr(ord("a") + r) + out
+    return out
+
+
+def plan_level(lv, li, num_levels, counter):
+    states, transitions, wins, solution = lv.build_graph()
+    win_set = set(wins)
+    ox = (MAP_SIZE - lv.w) // 2
+    oy = (MAP_SIZE - lv.h) // 2
+
+    def B(p):
+        return (ox + p[0], oy + p[1])
+
+    pushfrom = {}
+    for S in states:
+        m = {}
+        if S not in win_set:
+            for (c, dname, p, ns) in transitions[S]:
+                m.setdefault(p, []).append((c, dname, ns))
+        pushfrom[S] = m
+
+    room_of = {}
+
+    def nid():
+        r = str(counter[0])
+        counter[0] += 1
+        return r
+
+    for S in states:
+        room_of[("free", S)] = nid()
+        for T in pushfrom[S]:
+            room_of[("stand", S, T)] = nid()
+
+    base_tm = [[T_VOID] * MAP_SIZE for _ in range(MAP_SIZE)]
+    for y in range(lv.h):
+        for x in range(lv.w):
+            ch = lv.grid[y][x]
+            bx, by = B((x, y))
+            if ch == "#":
+                base_tm[by][bx] = T_WALL
+            elif ch in "O@":
+                base_tm[by][bx] = T_TARGET
+            else:
+                base_tm[by][bx] = T_FLOOR
+
+    rooms = {}
+
+    def base_room(rid, kind, S, T):
+        return {"id": rid, "kind": kind, "S": S, "T": T, "tm": [row[:] for row in base_tm],
+                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None,
+                "crates": [B(c) for c in S]}
+
+    for S in states:
+        rid = room_of[("free", S)]
+        room = base_room(rid, "free", S, None)
+        room["sprites"] = [B(c) for c in S]
+        if S in win_set:
+            room["ending"] = (li == num_levels - 1)
+            if li < num_levels - 1:
+                room["link"] = "NEXT"
+        else:
+            for T in pushfrom[S]:
+                room["exits"][B(T)] = (room_of[("stand", S, T)], B(T))
+        rooms[rid] = room
+
+        for T, plist in pushfrom[S].items():
+            rid = room_of[("stand", S, T)]
+            room = base_room(rid, "stand", S, T)
+            Tb = B(T)
+            crate_tiles = {}
+            for (c, dname, ns) in plist:
+                cb = B(c)
+                room["tm"][cb[1]][cb[0]] = T_CRATE_OT if c in lv.targets else T_CRATE
+                crate_tiles[cb] = (c, dname, ns)
+                dest_room = room_of[("stand", ns, c)] if c in pushfrom.get(ns, {}) else room_of[("free", ns)]
+                room["exits"][cb] = (dest_room, cb)
+                # invisible item with the push blip: stepping onto the crate
+                # tile picks it up (plays the sound) AND fires the exit
+                room["items"].append(cb)
+            for c in S:
+                cb = B(c)
+                if cb not in crate_tiles:
+                    room["sprites"].append(cb)
+            for y in range(MAP_SIZE):
+                for x in range(MAP_SIZE):
+                    U = (x, y)
+                    if U == Tb or U in crate_tiles or U in room["sprites"]:
+                        continue
+                    if room["tm"][y][x] in (T_WALL, T_VOID):
+                        continue
+                    lu = (x - ox, y - oy)
+                    if lu in pushfrom[S]:
+                        room["exits"][U] = (room_of[("stand", S, lu)], U)
+                    else:
+                        room["exits"][U] = (room_of[("free", S)], U)
+            rooms[rid] = room
+
+    return {
+        "lv": lv, "li": li, "states": states, "transitions": transitions,
+        "wins": wins, "solution": solution, "pushfrom": pushfrom,
+        "room_of": room_of, "rooms": rooms, "ox": ox, "oy": oy, "B": B,
+        "player_b": B(lv.player),
+        "start_room": room_of[("free", lv.start_state)],
+        "win_rooms": [room_of[("free", S)] for S in wins],
+    }
+
+
+def simulate_level(plan, max_keys=400):
+    lv = plan["lv"]
+    rooms = plan["rooms"]
+
+    def press(rid, pos, dname):
+        dx, dy = DIRS[dname]
+        room = rooms[rid]
+        t = (pos[0] + dx, pos[1] + dy)
+        blocked = room["tm"][t[1]][t[0]] in (T_WALL, T_VOID) or t in room["sprites"]
+        newpos = pos if blocked else t
+        if room["ending"]:
+            return (rid, newpos, True)
+        ext = room["exits"].get(newpos)
+        if ext is not None:
+            # crossing a level-win link counts as "level done"
+            return (ext[0], ext[1], room["link"] is not None)
+        return (rid, newpos, False)
+
+    start = (plan["start_room"], plan["player_b"])
+    prev = {start: None}
+    q = deque([start])
+    goal = None
+    while q:
+        cur = q.popleft()
+        rid, pos = cur
+        if rooms[rid]["ending"] or rooms[rid]["link"]:
+            goal = cur
+            break
+        for dname in DIRS:
+            nrid, npos, ended = press(rid, pos, dname)
+            nxt = (nrid, npos)
+            if nxt not in prev:
+                prev[nxt] = (cur, dname)
+                q.append(nxt)
+    if goal is None:
+        return None, None
+    keys = []
+    cur = goal
+    while prev[cur] is not None:
+        cur, k = prev[cur]
+        keys.append(k)
+    keys = keys[::-1]
+    if len(keys) > max_keys:
+        return None, None
+    trace = []
+    rid, pos = start
+    for k in keys:
+        rid, pos, ended = press(rid, pos, k)
+        trace.append({"key": k, "room": rid, "player": [pos[0], pos[1]], "ending": ended})
+    rid, pos, ended = press(rid, pos, "up")
+    trace.append({"key": "up", "room": rid, "player": [pos[0], pos[1]], "ending": ended})
+    return keys, trace
+
+
+# --------------------------------------------------------------------------
+# emission
+# --------------------------------------------------------------------------
+def start_screen_text(model):
+    lines = [INTRO_TEXT, ""]
+    lines.append(model["title"])
+    if model.get("author"):
+        lines.append("by %s." % model["author"])
+    lines += ["A Puzzle Script game", "recreated in Bitsy."]
+    lines += ["", "arrow keys to move", "", "press any key to start"]
+    return "\n".join(lines)
+
+
+def win_screen_text(model):
+    lines = ["You win!", ""]
+    lines.append(model["title"])
+    if model.get("author"):
+        lines.append("by %s." % model["author"])
+    lines += ["A Puzzle Script game", "recreated in Bitsy."]
+    lines += ["By a generator that was", "generated by", "Mistral Large 4", "and csongorb."]
+    lines += ["www.csongorb.com", "", "github.com/csongorb/", "becauseWeCan", ""]
+    lines += ["press any key to play again"]
+    return "\n".join(lines)
+
+
+def emit(model):
+    parsed = [Level("Level %d" % (i + 1), g) for i, g in enumerate(model["levels"])]
+    assets = build_assets(model)
+    num_levels = len(parsed)
+    counter = [0]
+    plans = [plan_level(lv, li, num_levels, counter) for li, lv in enumerate(parsed)]
+
+    # resolve win-room links to the next level's start room (as exits on every
+    # floor tile, so any keypress in a won level advances to the next level)
+    for li, plan in enumerate(plans):
+        if li + 1 < num_levels:
+            nxt = plans[li + 1]
+            for rid, room in plan["rooms"].items():
+                if room["link"] == "NEXT":
+                    room["link"] = (nxt["start_room"], nxt["player_b"])
+                    drid, dpos = room["link"]
+                    for y in range(MAP_SIZE):
+                        for x in range(MAP_SIZE):
+                            if room["tm"][y][x] not in (T_WALL, T_VOID):
+                                room["exits"][(x, y)] = (drid, dpos)
+
+    sprite_counter = [0]
+
+    def next_sprite_id():
+        sid = letters(sprite_counter[0])
+        sprite_counter[0] += 1
+        return sid
+
+    out = []
+    # multi-line title (start screen)
+    out.append('"""')
+    out.append(start_screen_text(model))
+    out.append('"""')
+    out.append("")
+    out.append("# BITSY VERSION 8.15")
+    out.append("")
+    out.append("! VER_MAJ 8")
+    out.append("! VER_MIN 15")
+    out.append("! ROOM_FORMAT 1")
+    out.append("! DLG_COMPAT 0")
+    out.append("! TXT_MODE 0")
+    out.append("")
+    out.append("PAL 0")
+    for (r, g_, b) in assets["palette"]:
+        out.append("%d,%d,%d" % (r, g_, b))
+    out.append("NAME ps palette")
+    out.append("")
+
+    room_dump = {}
+    for plan in plans:
+        lv = plan["lv"]
+        for rid, room in plan["rooms"].items():
+            S = room["S"]
+            props = []
+            label = "free" if room["kind"] == "free" else "stand at (%d,%d)" % room["T"]
+            crate_desc = ",".join("(%d,%d)" % c for c in sorted(S))
+            props.append("NAME %s %s crates %s" % (lv.name, label, crate_desc))
+            if room["ending"]:
+                for y in range(MAP_SIZE):
+                    for x in range(MAP_SIZE):
+                        if room["tm"][y][x] not in (T_WALL, T_VOID):
+                            props.append("END win %d,%d" % (x, y))
+            else:
+                for (x, y), (drid, (dx, dy)) in room["exits"].items():
+                    props.append("EXT %d,%d %s %d,%d" % (x, y, drid, dx, dy))
+            if assets["blip"]:
+                for (ix, iy) in room["items"]:
+                    props.append("ITM P %d,%d" % (ix, iy))
+            props.append("PAL 0")
+            room_dump[rid] = {
+                "kind": room["kind"], "T": room["T"], "level": plan["li"],
+                "crates": [list(c) for c in room["crates"]],
+                "sprites": [list(s) for s in room["sprites"]],
+                "ending": room["ending"],
+                "props": props,
+                "tm_rows": ["".join(row) for row in room["tm"]],
+            }
+            out.append("ROOM %s" % rid)
+            for row in room["tm"]:
+                out.append(",".join(row))
+            out.extend(props)
+            out.append("")
+
+    # tiles
+    names = {T_FLOOR: "floor", T_WALL: "wall", T_VOID: "void (margin)", T_TARGET: "target", T_CRATE: "crate", T_CRATE_OT: "crate on target"}
+    for tid in [T_VOID, T_WALL, T_FLOOR, T_TARGET, T_CRATE, T_CRATE_OT]:
+        t = assets["tiles"][tid]
+        out.append("TIL %s" % tid)
+        out += t["art"]
+        if t["wall"]:
+            out.append("WAL true")
+        out.append("COL %d" % t["col"])
+        if "bgc" in t:
+            out.append("BGC %s" % t["bgc"])
+        out.append("NAME %s" % names[tid])
+        out.append("")
+
+    # avatar
+    plan0 = plans[0]
+    px, py = plan0["player_b"]
+    out.append("SPR A")
+    out += assets["sprites"]["player"]["art"]
+    out.append("POS %s %d,%d" % (plan0["start_room"], px, py))
+    out.append("BGC %s" % assets["sprites"]["player"]["bgc"])
+    out.append("COL %d" % assets["sprites"]["player"]["col"])
+    out.append("NAME player")
+    out.append("")
+
+    # crate sprites (crates in FREE rooms / non-adjacent crates in STAND rooms)
+    # no BLIP here: bumping a crate is silent now, the push sound comes from
+    # the invisible item on the walkable crate tile (see ITM P below)
+    for plan in plans:
+        lv = plan["lv"]
+        for rid, room in plan["rooms"].items():
+            for sp in room["sprites"]:
+                lc = (sp[0] - plan["ox"], sp[1] - plan["oy"])
+                on_target = lc in lv.targets
+                key = "crate_on_target" if on_target else "crate"
+                sid = next_sprite_id()
+                out.append("SPR %s" % sid)
+                out += assets["sprites"][key]["art"]
+                out.append("POS %s %d,%d" % (rid, sp[0], sp[1]))
+                out.append("BGC %s" % assets["sprites"][key]["bgc"])
+                out.append("COL %d" % assets["sprites"][key]["col"])
+                out.append("NAME %s" % key.replace("_", " "))
+                out.append("")
+
+    # invisible item carrying the push sound: placed on every walkable crate
+    # tile of every STAND room; stepping onto the tile = the push -> pickup
+    # plays the blip and the exit still fires
+    if assets["blip"]:
+        out.append("ITM P")
+        out += ["00000000"] * 8
+        out.append("BGC *")
+        out.append("BLIP 1")
+        out.append("NAME push sound")
+        out.append("")
+
+    # sound: one simple blip (plays when bumping an unpushable-side crate)
+    if assets["blip"]:
+        out.append("BLIP 1")
+        out.append("C5,G4,0")
+        out.append("ENV 99 65 6 96 152")
+        out.append("BEAT 95 0")
+        out.append("SQR P4")
+        out.append("NAME crate bump")
+        out.append("")
+
+    out.append("DLG win")
+    out.append('"""')
+    out.append(win_screen_text(model))
+    out.append('"""')
+    out.append("NAME win dialog")
+    out.append("")
+
+    level_info = []
+    for plan in plans:
+        keys, trace = simulate_level(plan)
+        level_info.append({
+            "name": plan["lv"].name,
+            "grid": plan["lv"].grid,
+            "start_room": plan["start_room"],
+            "win_rooms": plan["win_rooms"],
+            "solution_pushes": plan["solution"],
+            "solution_keys": keys,
+            "trace": trace,
+            "player_b": list(plan["player_b"]),
+        })
+
+    meta = {
+        "title": model["title"], "author": model.get("author", ""),
+        "wall_tile": T_WALL, "floor_tile": T_FLOOR, "target_tile": T_TARGET, "void_tile": T_VOID,
+        "palette_size": len(assets["palette"]),
+        "push_sound": bool(assets["blip"]),
+        "builtin": model.get("builtin", False),
+        "num_levels": num_levels,
+    }
+    return "\n".join(out) + "\n", level_info, room_dump, plans, meta
+
+
+def main():
+    global OUT_DIR
+    if len(sys.argv) > 1:
+        ps = parse_ps_file(sys.argv[1])
+        model = model_from_ps(ps)
+        model["builtin"] = False
+        src = sys.argv[1]
+        base = os.path.splitext(os.path.basename(src))[0]
+        OUT_DIR = os.path.join(ROOT, "output", base)
+    else:
+        model = builtin_model()
+        model["builtin"] = True
+        src = "(built-in PuzzleScript default level)"
+        OUT_DIR = os.path.join(ROOT, "output", "builtin")
+
+    data, level_info, room_dump, plans, meta = emit(model)
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    txt_path = os.path.join(OUT_DIR, "puzzlebitsy.txt")
+    with open(txt_path, "w") as f:
+        f.write(data)
+    summary = {"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump), "meta": meta}
+    with open(os.path.join(OUT_DIR, "summary.json"), "w") as f:
+        json.dump(summary, f, indent=1)
+
+    print("source: %s" % src)
+    print("game: %s by %s - %d level(s)" % (model["title"], model.get("author", "?"), len(model["levels"])))
+    print("wrote %s (%d bytes, %d rooms)" % (txt_path, len(data), len(room_dump)))
+    for i, li in enumerate(level_info):
+        print("level %d %-10s start room %s, %d win room(s), pushes %s, keys %s"
+              % (i + 1, li["name"], li["start_room"], len(li["win_rooms"]),
+                 li["solution_pushes"], li["solution_keys"]))
+
+
+if __name__ == "__main__":
+    main()

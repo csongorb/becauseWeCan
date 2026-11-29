@@ -9,7 +9,7 @@
     #####
 
 The player's tile is the push-from tile for TWO pushes (crate right -> push
-right; crate below -> push down).  Writes out_collision/puzzlebitsy.txt +
+right; crate below -> push down).  Writes test/fixtures/collision/puzzlebitsy.txt +
 summary.json for test/collision_test.js.
 """
 import json
@@ -18,7 +18,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 import generate as G
 
 GRID = [
@@ -48,7 +48,7 @@ model = {
 }
 
 data, level_info, room_dump, plans, meta = G.emit(model)
-out = os.path.join(ROOT, "out_collision")
+out = os.path.join(ROOT, "test", "fixtures", "collision")
 os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, "puzzlebitsy.txt"), "w") as f:
     f.write(data)

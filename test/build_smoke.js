@@ -6,13 +6,15 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
+// which game build to test: env PWB_OUT or the default sokoban build
+const OUT = process.env.PWB_OUT || path.join(ROOT, "output", "sokoban_basic");
 const RES = path.join(ROOT, "research", "bitsy", "editor", "script", "generated", "resources.js");
 global.window = {};
 vm.runInThisContext(fs.readFileSync(RES, "utf8"), { filename: "resources.js" });
 const R = (typeof Resources !== "undefined") ? Resources : global.window.Resources;
 
-const gameData = fs.readFileSync(path.join(ROOT, "out", "puzzlebitsy.txt"), "utf8");
-const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "out", "summary.json"), "utf8"));
+const gameData = fs.readFileSync(path.join(OUT, "puzzlebitsy.txt"), "utf8");
+const summary = JSON.parse(fs.readFileSync(path.join(OUT, "summary.json"), "utf8"));
 const LEVELS = summary.levels.map(lv => ({ name: lv.name, start_room: lv.start_room, keys: lv.trace.map(t => t.key) }));
 const KEYCODE = { up: 38, down: 40, left: 37, right: 39 };
 

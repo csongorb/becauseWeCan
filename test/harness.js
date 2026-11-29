@@ -16,11 +16,13 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
+// which game build to test: env PWB_OUT or the default sokoban build
+const OUT = process.env.PWB_OUT || path.join(ROOT, "output", "sokoban_basic");
 require("./load_engine")(ROOT);   // sets up stubs + engine globals + step/pressKey/...
 
 // ------------------------------------------------------------- game data ---
-const gameData = fs.readFileSync(path.join(ROOT, "out", "puzzlebitsy.txt"), "utf8");
-const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "out", "summary.json"), "utf8"));
+const gameData = fs.readFileSync(path.join(OUT, "puzzlebitsy.txt"), "utf8");
+const summary = JSON.parse(fs.readFileSync(path.join(OUT, "summary.json"), "utf8"));
 
 // ------------------------------------------------------------- helpers -----
 let failures = 0;
