@@ -102,8 +102,51 @@ eq(tile["e"].col, tile["d"].col, "crate-on-target outline uses the crate color")
 if (meta.push_sound) {
   ok(item["P"] && item["P"].blip === "1", "push-sound item exists with BLIP 1");
   let crateSpritesWithBlip = 0;
-  for (const id in sprite) if (id !== "A" && sprite[id].blip != null) crateSpritesWithBlip++;
+  for (const id in sprite)
+    if (id !== "A" && (sprite[id].name === "crate" || sprite[id].name === "crate on target") && sprite[id].blip != null)
+      crateSpritesWithBlip++;
   eq(crateSpritesWithBlip, 0, "crate sprites have NO blip (bump is silent, only the push sounds)");
+  // cats: one per room, each with the meow blip and its own "I'm <name>" dialog
+  let catCount = 0, catsWithMeow = 0, catsWithDlg = 0;
+  for (const id in sprite) {
+    if (id === "A") continue;
+    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0) {
+      catCount++;
+      if (sprite[id].blip === "2") catsWithMeow++;
+      catsWithDlg++;
+    }
+  }
+  eq(catCount, roomIds.length, "one cat sprite per room");
+  eq(catsWithMeow, catCount, "every cat has the meow BLIP 2");
+  eq(catsWithDlg, catCount, "every cat has its own dialog");
+  const catCols = new Set(), catNames = new Set();
+  for (const id in sprite) {
+    if (id === "A") continue;
+    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0) {
+      catCols.add(sprite[id].col);
+      catNames.add(sprite[id].name);
+    }
+  }
+  ok(catCols.size > 10, "cats flicker in many different colors (" + catCols.size + " distinct)");
+  eq(catNames.size, catCount, "every cat has a different (randomly shuffled) name");
+  // cats jump around: many distinct wall positions within one level
+  const lvl0 = summary.levels[0];
+  const posSet = new Set();
+  for (const id in sprite)
+    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0 && summary.rooms[sprite[id].room] && summary.rooms[sprite[id].room].level === 0)
+      posSet.add(sprite[id].x + "," + sprite[id].y);
+  ok(posSet.size > 1, "cats sit at different wall positions within a level (" + posSet.size + " distinct in level 1)");
+  // dialog variants: standard "Hallo! / I'm X." and every 5th asks about another cat
+  let standard = 0, asker = 0;
+  for (let i = 0; i < catCount; i++) {
+    const d = dialog["cat" + i];
+    if (!d) continue;
+    const txt = (d.src || "").replace(/"""/g, "").trim();
+    if (txt.indexOf("Have you seen") >= 0) asker++;
+    else if (txt.indexOf("Hallo!") === 0) standard++;
+  }
+  ok(standard + asker === catCount, "every cat dialog is a known variant");
+  ok(asker > 0 && Math.abs(asker - catCount / 3) <= 2, "every 3rd cat asks about another cat (" + asker + " of " + catCount + ")");
 }
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a
@@ -257,6 +300,7 @@ for (let i = 0; i < 300; i++) {
     if (id === "A") continue;
     const s = sprite[id];
     if (s.room !== rid) continue;
+    if (s.dlg != null && String(s.dlg).indexOf("cat") === 0) continue; // cats live ON walls by design
     const st = room[rid].tilemap[s.y][s.x];
     ok(st !== wallTile, "crate sprite not inside wall (sprite " + id + ")");
   }

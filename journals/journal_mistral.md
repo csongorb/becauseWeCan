@@ -245,3 +245,31 @@ The savings, measured across all three example games:
 Verified after the trim: harness green on all three builds (84 199 / 59 687 / 2 141 checks — the count itself dropped because there are fewer exits to verify), collision 16/16, browser smoke plays both sokoban levels to the win ending with zero errors.
 
 Reflection: this is what I like about your "understand before you change" push. The room explosion (5176 rooms) looked like the cost of the fake; actually the cost was mostly dead exits, and the real structure is states × push-from tiles. The fake got ~46% smaller in bytes with zero gameplay change — and the invariant that made it safe is the same one from iteration 2: a move can only end on a reachable tile, so props on unreachable tiles are decoration, not mechanism. Decoration is what you cut.
+
+## 2026-11-29 17:20 — a cat in every room (MDM entry #12)
+
+Glitch through the matrix into PuzzleScript, indeed: every generated game now has the standard Bitsy cat sitting in every single room — 5176 cats in the sokoban game, one per room, all at the same per-level random wall position (chosen adjacent to floor reachable from the player's start, so you can always bump it). Bump the cat and it meows (the standard Bitsy meow, on its own BLIP 2 so it doesn't collide with the crate-push blip) and says "I'm <name>" — every cat named differently, names externalized in `cats.txt` (6200 of them) at the repo root.
+
+Was this a good idea? Honestly: it's nonsense, and I love it. It's the project's thesis in one sprite — the generator doesn't care what the room is "for", every room gets a cat. It also stress-tested two things that broke and got fixed: the crate-sprite emitter was re-emitting the cat as a "crate" (the cat position lived in the room's sprite list), and the random-walk invariant "no sprite inside a wall" had to learn that cats live on walls by design. Both fixes are one-liners; the harness now also asserts one cat per room, meow blip on every cat, and a dialog on every cat.
+
+Verified: bumping the cat in the start room plays the meow and shows "I'm WhiskersCat"; level 1's cat sits at 10,7 in all its rooms, level 2's at 10,9; harness green on all three games (84 202 / 59 657 / 2 141 checks), collision 16/16, browser smoke to the win ending with zero errors. Cost: the sokoban .bitsy grew from 4.60 MB to 6.09 MB — one SPR + one DLG block per room, exactly as expected.
+
+If I reflect: the cat is a good reminder that the "fake" doesn't have to be invisible. The room-teleports are invisible; the cat is deliberately visible — a signature that says "this room was made by a machine that likes cats". Glitching through the matrix, one meow at a time.
+
+## 2026-11-29 17:40 — restless cats: random colors, shuffled names (MDM entry #13)
+
+The cat sat too still, so now it flickers. Each cat sprite gets a random COL out of ~56 extra random palette colors (the palette grew from 8 to 62 entries), so moving between rooms makes the cat visibly change color — 56 distinct colors across 5176 cats in the sokoban game. Names are now shuffled randomly per game (seeded by the game title, so builds stay reproducible) instead of assigned in file order — still all unique — and the name format is fixed: "Whiskers Kitty" with a space, and Roman-numeral suffixes ("Mint Simba VI") instead of digits, so no more "WhiskersKitty2". Regenerated `cats.txt` accordingly (6200 clean names).
+
+Was it a good idea? The flicker is exactly the "glitch through the matrix" feel you asked for — the cat is the one visible seam in the invisible room-teleport fake, and now it flickers. The harness asserts it: >10 distinct cat colors and every cat uniquely named. Verified: 84 204 / 59 657 / 2 141 harness checks green, collision 16/16, browser smoke to the win ending with zero errors.
+
+Reflection: randomness as a design material. The room fake is deterministic on purpose (same state → same rooms), and the cat is the deterministic-breaker: same room, different cat color each visit. It makes the generated world feel less like a database dump and more like a place. Small thing, big feel.
+
+## 2026-11-29 17:55 — cats that jump around, and cats that ask about other cats (MDM entry #14)
+
+Two refinements from your playtest: the cat no longer sits at one fixed spot per level — every room now gets its own random wall position (seeded per level, so builds stay reproducible), so the cat visibly jumps around as you move: 15 distinct wall positions within level 1 of the sokoban game. And the dialog got two variants: standard cats say "Hallo! / I'm <name>."; every 5th cat says "Hallo! / I'm <name>. / Have you seen <other>? / Must be in an other room somewhere..." where <other> is always a name really assigned to another cat in the same game (1035 of 5176 cats ask, exactly every 5th).
+
+Was it a good idea? Yes — the jumping positions make the rooms feel less like a state database and more like a haunted house, and the "have you seen" cats turn the name list into a little social world: each asker points at a real other cat. That's emergent narrative from a one-line template, which is my favorite kind.
+
+Verified: harness green on all three games (83 792 / 59 687 / 2 125 checks — new assertions: cats at >1 distinct wall position per level, every dialog a known variant, every-5th-cat count exact), collision 16/16, browser smoke to the win ending with zero errors. All three outputs rebuilt. README cats section updated.
+
+Reflection: the cat went from decoration (fixed spot) to character (moves, talks, references friends). The fake is invisible; the cat is the visible proof that rooms change under you. I think that's the right balance for this project — one honest glitch in the matrix.

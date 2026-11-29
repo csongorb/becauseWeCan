@@ -14,6 +14,10 @@
     [
      7,
      7
+    ],
+    [
+     5,
+     7
     ]
    ],
    "ending": false,
@@ -55,7 +59,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     7
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 1 stand at (3,1) crates (2,1)",
@@ -95,7 +104,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     8,
+     6
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 1 stand at (1,1) crates (2,1)",
@@ -136,6 +150,10 @@
     [
      6,
      7
+    ],
+    [
+     5,
+     7
     ]
    ],
    "ending": false,
@@ -175,6 +193,10 @@
    "sprites": [
     [
      8,
+     7
+    ],
+    [
+     9,
      7
     ]
    ],
@@ -220,6 +242,10 @@
     [
      7,
      7
+    ],
+    [
+     10,
+     5
     ]
    ],
    "ending": false,
@@ -263,7 +289,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     8
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,3) crates (4,2)",
@@ -304,7 +335,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     8
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,1) crates (4,2)",
@@ -345,7 +381,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,2) crates (4,2)",
@@ -387,7 +428,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     8
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,2) crates (4,2)",
@@ -430,6 +476,10 @@
     [
      7,
      6
+    ],
+    [
+     4,
+     5
     ]
    ],
    "ending": false,
@@ -471,7 +521,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,1) crates (4,1)",
@@ -512,7 +567,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     9,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,1) crates (4,1)",
@@ -554,6 +614,10 @@
     [
      7,
      8
+    ],
+    [
+     3,
+     6
     ]
    ],
    "ending": false,
@@ -595,7 +659,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     11,
+     7
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,3) crates (4,3)",
@@ -636,7 +705,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     6,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,3) crates (4,3)",
@@ -678,6 +752,10 @@
     [
      6,
      7
+    ],
+    [
+     9,
+     9
     ]
    ],
    "ending": false,
@@ -721,7 +799,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     6
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,3) crates (3,2)",
@@ -762,7 +845,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,1) crates (3,2)",
@@ -803,7 +891,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,2) crates (3,2)",
@@ -845,7 +938,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (2,2) crates (3,2)",
@@ -888,6 +986,10 @@
     [
      8,
      7
+    ],
+    [
+     4,
+     9
     ]
    ],
    "ending": false,
@@ -931,7 +1033,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     11,
+     7
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,3) crates (5,2)",
@@ -972,7 +1079,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,1) crates (5,2)",
@@ -1013,7 +1125,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     8,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (6,2) crates (5,2)",
@@ -1055,7 +1172,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     6
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,2) crates (5,2)",
@@ -1098,6 +1220,10 @@
     [
      6,
      6
+    ],
+    [
+     8,
+     5
     ]
    ],
    "ending": false,
@@ -1139,7 +1265,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,1) crates (3,1)",
@@ -1180,7 +1311,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (2,1) crates (3,1)",
@@ -1222,6 +1358,10 @@
     [
      8,
      6
+    ],
+    [
+     5,
+     9
     ]
    ],
    "ending": false,
@@ -1263,7 +1403,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     6,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (6,1) crates (5,1)",
@@ -1304,7 +1449,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,1) crates (5,1)",
@@ -1346,6 +1496,10 @@
     [
      6,
      8
+    ],
+    [
+     8,
+     9
     ]
    ],
    "ending": false,
@@ -1387,7 +1541,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     11,
+     8
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,3) crates (3,3)",
@@ -1428,7 +1587,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (2,3) crates (3,3)",
@@ -1469,6 +1633,10 @@
    "sprites": [
     [
      8,
+     8
+    ],
+    [
+     11,
      8
     ]
    ],
@@ -1511,7 +1679,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (6,3) crates (5,3)",
@@ -1552,7 +1725,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     8,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (4,3) crates (5,3)",
@@ -1594,6 +1772,10 @@
     [
      5,
      7
+    ],
+    [
+     5,
+     9
     ]
    ],
    "ending": false,
@@ -1637,7 +1819,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (2,3) crates (2,2)",
@@ -1678,7 +1865,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     6,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (2,1) crates (2,2)",
@@ -1719,7 +1911,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     6,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,2) crates (2,2)",
@@ -1761,7 +1958,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (1,2) crates (2,2)",
@@ -1803,6 +2005,10 @@
     [
      9,
      7
+    ],
+    [
+     4,
+     9
     ]
    ],
    "ending": true,
@@ -1848,6 +2054,10 @@
     [
      5,
      6
+    ],
+    [
+     8,
+     9
     ]
    ],
    "ending": false,
@@ -1889,7 +2099,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     3,
+     8
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,1) crates (2,1)",
@@ -1930,7 +2145,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     4,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (1,1) crates (2,1)",
@@ -1970,6 +2190,10 @@
    "sprites": [
     [
      9,
+     6
+    ],
+    [
+     3,
      6
     ]
    ],
@@ -2012,7 +2236,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     8,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (7,1) crates (6,1)",
@@ -2052,7 +2281,12 @@
      6
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     10,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,1) crates (6,1)",
@@ -2094,6 +2328,10 @@
     [
      5,
      8
+    ],
+    [
+     4,
+     5
     ]
    ],
    "ending": false,
@@ -2135,7 +2373,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     9,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (3,3) crates (2,3)",
@@ -2176,7 +2419,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (1,3) crates (2,3)",
@@ -2217,6 +2465,10 @@
     [
      9,
      8
+    ],
+    [
+     4,
+     9
     ]
    ],
    "ending": false,
@@ -2258,7 +2510,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (7,3) crates (6,3)",
@@ -2298,7 +2555,12 @@
      8
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     8,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (5,3) crates (6,3)",
@@ -2340,6 +2602,10 @@
     [
      4,
      7
+    ],
+    [
+     11,
+     6
     ]
    ],
    "ending": false,
@@ -2381,7 +2647,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     6,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (1,3) crates (1,2)",
@@ -2421,7 +2692,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     5,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (1,1) crates (1,2)",
@@ -2461,6 +2737,10 @@
    "sprites": [
     [
      10,
+     7
+    ],
+    [
+     3,
      7
     ]
    ],
@@ -2503,7 +2783,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     7,
+     9
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (7,3) crates (7,2)",
@@ -2543,7 +2828,12 @@
      7
     ]
    ],
-   "sprites": [],
+   "sprites": [
+    [
+     9,
+     5
+    ]
+   ],
    "ending": false,
    "props": [
     "NAME Level 2 stand at (7,1) crates (7,2)",
@@ -2584,6 +2874,10 @@
     [
      4,
      6
+    ],
+    [
+     4,
+     5
     ]
    ],
    "ending": false,
@@ -2624,6 +2918,10 @@
     [
      10,
      6
+    ],
+    [
+     6,
+     9
     ]
    ],
    "ending": false,
@@ -2664,6 +2962,10 @@
     [
      4,
      8
+    ],
+    [
+     4,
+     9
     ]
    ],
    "ending": false,
@@ -2704,6 +3006,10 @@
     [
      10,
      8
+    ],
+    [
+     6,
+     5
     ]
    ],
    "ending": false,
@@ -2859,7 +3165,7 @@
   "floor_tile": "a",
   "target_tile": "c",
   "void_tile": "f",
-  "palette_size": 5,
+  "palette_size": 61,
   "push_sound": false,
   "builtin": false,
   "num_levels": 2

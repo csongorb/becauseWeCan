@@ -1,6 +1,7 @@
 # Because we can
 
 > This is not a crate.
+But a lot of cats.
 
 A **[Puzzle Script](https://www.puzzlescript.net/) (sokoban) to [Bitsy](https://bitsy.org/Bitsy) generator**. You hand it a normal PuzzleScript `.txt` file, and it emits a Bitsy game that plays that sokoban: title and author screens, all levels, colors, figures, push sound, and the win condition are all taken from the source file.
 
@@ -26,7 +27,8 @@ You can find some **examples** in `games/` and their output in `output/`. Play s
 | `output/` | one folder per generated game (`sokoban_basic/`, `my_game/`, …), each with `<game name>.bitsy` (the Bitsy game data — upload this to Bitsy), `index.html` (play directly, e.g. on GitHub Pages) and `summary.json` (the room/state graph + a solution) |
 | `test/` | test suite: `harness.js` (runs the real Bitsy engine headless against a build), `collision_test.js` + `gen_collision.py` (push-collision regression, fixture in `test/fixtures/collision/`), `load_engine.js` (shared engine loader), `build_smoke.js` (real-browser smoke page) |
 | `research/` | vendored Bitsy v8.15 engine, trimmed to the one file the tools load (`bitsy/editor/script/generated/resources.js`) plus the readable engine source |
-| `journal.md` | the design journal: one timestamped entry per iteration, oldest first |
+| `journals/` | the design journals (one per author — see README "Documentation") |
+| `tools/cats.txt` | the cat names: one per line, shuffled per game and assigned to the cat in each room (one cat per room, on a wall tile) |
 
 ## Usage
 
@@ -42,6 +44,10 @@ node test/build_smoke.js                            # rebuild test/browser_smoke
 To play a generated game: open its `output/<game>/index.html` in a browser (arrow keys / WASD, `Ctrl+R` to restart), or upload `output/<game>/<game name>.bitsy` at <https://bitsy.org> → editor → ☰ → "import game data" → Load → ▶. The game data is a few MB because every crate combination gets its own rooms — upload the `.bitsy` file rather than pasting if the dialog is slow.
 
 `tools/generate.py` parses standard PuzzleScript: `title`/`author`/`homepage` metadata, `OBJECTS` (colors + 5×5 art; missing art = solid square of the first color, like the real engine), `LEGEND`, `COLLISIONLAYERS`, the push rule `[ > Player | Crate ] -> [ > Player | > Crate ]`, `WINCONDITIONS` (`all Target on Crate`) and `LEVELS` (ASCII grids: `#` wall, `.` floor, `P` player, `*` crate, `O` target, `@` crate on target — still movable). Levels must fit in 16×16, Bitsy's room size.
+
+### Cats
+
+Every generated game has a cat in **every room**: a standard Bitsy cat sprite sitting on a wall tile — a different random wall position in every room (chosen adjacent to floor reachable from the start, so you can always bump it). Bumping into the cat plays the standard Bitsy meow (its own `BLIP 2`, separate from the crate-push blip) and shows its dialog: "Hallo! / I'm <name>." — every 3rd cat instead asks "Have you seen <other cat>? / Must be in an other room..." (the other name is always a cat that really exists in the game). Each cat is named differently; the names come from `tools/cats.txt`, one per line, shuffled randomly per game but still all unique. Each cat also gets a **random color** from ~56 extra random palette entries, so the cats visibly flicker as you move between rooms.
 
 ### Colors, figures, sound
 

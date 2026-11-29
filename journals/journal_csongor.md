@@ -83,3 +83,23 @@ Is this too good? Or too simple?
 Was I really needed to tell you how you could improve your algorithm? I get it, raw power seemed to be enough here, but isn't this also about: thinking?
 
 Is this still Garry Kasparov vs. Deep Blue?
+
+## 2026-11-29d: A lot of cats
+
+### Thinking
+
+Ok, let me think first.
+
+What I want to have is a cat in Bitsy that walks around between the rooms and glitches through the matrix into the PuzzleScript reality? Not sure, the cat in Bitsy is just sits around and doesn't move (that's the main point of this project, that objects in Bitsy don't move).
+
+But then, following this logic: a cat in every room? Makes sense. Lots of cats, as many as they are rooms. With different colors and names? The Bitsy tutorial level just says "I'm a cat". I could have a text file with some cat names in it. 
+
+Where should they be? Always on the same spot, or in a different place in each room? Will need to check if the color change is enough to show the glitch effect.
+
+### After the implementation
+
+Yess, this feels quite right now, the right amount of *glitch*. But also frustrating, that I can't reach some of the cats.
+
+### Is this it?
+
+And this suddenly feels very finished. Lets see. It is very conceptual.

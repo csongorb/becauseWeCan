@@ -25,6 +25,62 @@ PAL 0
 0,0,0
 170,255,255
 255,85,0
+255,255,255
+195,28,248
+47,21,23
+61,18,204
+145,176,238
+55,216,12
+102,78,54
+20,168,15
+57,80,80
+54,4,26
+154,253,215
+18,60,10
+20,209,109
+77,222,91
+26,163,148
+145,61,202
+75,191,151
+90,240,60
+17,251,146
+152,116,53
+44,162,7
+0,30,51
+141,110,247
+249,49,44
+61,152,158
+218,65,100
+45,121,83
+174,29,135
+149,8,102
+53,53,44
+55,226,25
+4,12,223
+201,64,19
+196,67,63
+141,216,187
+198,138,186
+93,105,44
+193,118,245
+229,84,88
+88,91,53
+138,225,168
+50,45,235
+245,217,1
+252,104,217
+185,191,17
+99,64,127
+187,144,185
+12,131,52
+125,245,123
+213,43,56
+53,134,73
+154,24,14
+246,207,129
+63,171,39
+38,231,36
+136,139,224
 NAME ps palette
 
 ROOM 0
@@ -1948,6 +2004,1509 @@ POS 65 10,8
 BGC *
 COL 1
 NAME crate
+
+SPR y
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 0 5,7
+BGC *
+BLIP 2
+DLG cat0
+COL 9
+NAME Plum Felix
+
+SPR z
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 1 5,7
+BGC *
+BLIP 2
+DLG cat1
+COL 51
+NAME Sage Chloe
+
+SPR aa
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 2 8,6
+BGC *
+BLIP 2
+DLG cat2
+COL 33
+NAME Noodle Wiggle
+
+SPR ab
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 3 5,7
+BGC *
+BLIP 2
+DLG cat3
+COL 22
+NAME Dusty Tabby V
+
+SPR ac
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 4 9,7
+BGC *
+BLIP 2
+DLG cat4
+COL 36
+NAME Mango Paws VII
+
+SPR ad
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 5 10,5
+BGC *
+BLIP 2
+DLG cat5
+COL 24
+NAME Inky Moggy
+
+SPR ae
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 6 3,8
+BGC *
+BLIP 2
+DLG cat6
+COL 42
+NAME Ube Cato II
+
+SPR af
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 7 3,8
+BGC *
+BLIP 2
+DLG cat7
+COL 36
+NAME Hazel Potato
+
+SPR ag
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 8 5,9
+BGC *
+BLIP 2
+DLG cat8
+COL 54
+NAME Quince Purr
+
+SPR ah
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 9 3,8
+BGC *
+BLIP 2
+DLG cat9
+COL 51
+NAME Ziggy Loaf
+
+SPR ai
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 10 4,5
+BGC *
+BLIP 2
+DLG cat10
+COL 25
+NAME Fennel Nap VII
+
+SPR aj
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 11 5,9
+BGC *
+BLIP 2
+DLG cat11
+COL 18
+NAME Pickle Sprite
+
+SPR ak
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 12 9,5
+BGC *
+BLIP 2
+DLG cat12
+COL 19
+NAME Maple Moggy III
+
+SPR al
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 13 3,6
+BGC *
+BLIP 2
+DLG cat13
+COL 35
+NAME Ginger Cato
+
+SPR am
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 14 11,7
+BGC *
+BLIP 2
+DLG cat14
+COL 47
+NAME Naan Feline
+
+SPR an
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 15 6,5
+BGC *
+BLIP 2
+DLG cat15
+COL 28
+NAME Onion Tom
+
+SPR ao
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 16 9,9
+BGC *
+BLIP 2
+DLG cat16
+COL 7
+NAME Fig Chonk
+
+SPR ap
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 17 3,6
+BGC *
+BLIP 2
+DLG cat17
+COL 34
+NAME Yuzu Simba
+
+SPR aq
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 18 7,5
+BGC *
+BLIP 2
+DLG cat18
+COL 42
+NAME Ziti Oliver
+
+SPR ar
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 19 5,9
+BGC *
+BLIP 2
+DLG cat19
+COL 8
+NAME Gnocchi Nap
+
+SPR as
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 20 4,5
+BGC *
+BLIP 2
+DLG cat20
+COL 28
+NAME Ash Garfield VI
+
+SPR at
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 21 4,9
+BGC *
+BLIP 2
+DLG cat21
+COL 25
+NAME Pesto Puss
+
+SPR au
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 22 11,7
+BGC *
+BLIP 2
+DLG cat22
+COL 12
+NAME Noodle Oliver
+
+SPR av
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 23 7,9
+BGC *
+BLIP 2
+DLG cat23
+COL 45
+NAME Dill Goblin VII
+
+SPR aw
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 24 8,9
+BGC *
+BLIP 2
+DLG cat24
+COL 8
+NAME Quinoa Claw
+
+SPR ax
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 25 3,6
+BGC *
+BLIP 2
+DLG cat25
+COL 33
+NAME Vesper Tabby
+
+SPR ay
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 26 8,5
+BGC *
+BLIP 2
+DLG cat26
+COL 59
+NAME Beans Smokey
+
+SPR az
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 27 4,9
+BGC *
+BLIP 2
+DLG cat27
+COL 37
+NAME Inky Milo VIII
+
+SPR ba
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 28 4,5
+BGC *
+BLIP 2
+DLG cat28
+COL 15
+NAME Keks Leo
+
+SPR bb
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 29 5,9
+BGC *
+BLIP 2
+DLG cat29
+COL 51
+NAME Cocoa Mittens VIII
+
+SPR bc
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 30 6,5
+BGC *
+BLIP 2
+DLG cat30
+COL 18
+NAME Mochi Furball VII
+
+SPR bd
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 31 4,5
+BGC *
+BLIP 2
+DLG cat31
+COL 55
+NAME Udon Snoot
+
+SPR be
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 32 8,9
+BGC *
+BLIP 2
+DLG cat32
+COL 40
+NAME Zest Wiggle
+
+SPR bf
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 33 11,8
+BGC *
+BLIP 2
+DLG cat33
+COL 30
+NAME Gumbo Kitty V
+
+SPR bg
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 34 4,9
+BGC *
+BLIP 2
+DLG cat34
+COL 30
+NAME Taco Luna
+
+SPR bh
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 35 11,8
+BGC *
+BLIP 2
+DLG cat35
+COL 53
+NAME Naan Leo
+
+SPR bi
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 36 7,5
+BGC *
+BLIP 2
+DLG cat36
+COL 10
+NAME Latke Simba
+
+SPR bj
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 37 8,5
+BGC *
+BLIP 2
+DLG cat37
+COL 34
+NAME Danish Claw
+
+SPR bk
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 38 5,9
+BGC *
+BLIP 2
+DLG cat38
+COL 44
+NAME Mint Boop III
+
+SPR bl
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 39 5,5
+BGC *
+BLIP 2
+DLG cat39
+COL 34
+NAME Ginger Goblin IV
+
+SPR bm
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 40 6,5
+BGC *
+BLIP 2
+DLG cat40
+COL 13
+NAME Otis Felix VIII
+
+SPR bn
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 41 6,5
+BGC *
+BLIP 2
+DLG cat41
+COL 28
+NAME Muesli Salem
+
+SPR bo
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 42 7,5
+BGC *
+BLIP 2
+DLG cat42
+COL 58
+NAME Plum Luna
+
+SPR bp
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 43 4,9
+BGC *
+BLIP 2
+DLG cat43
+COL 35
+NAME Dill Simba VI
+
+SPR bq
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 44 8,9
+BGC *
+BLIP 2
+DLG cat44
+COL 17
+NAME Sesame Tom X
+
+SPR br
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 45 3,8
+BGC *
+BLIP 2
+DLG cat45
+COL 37
+NAME Misty Meow II
+
+SPR bs
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 46 4,5
+BGC *
+BLIP 2
+DLG cat46
+COL 35
+NAME Umami Cat
+
+SPR bt
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 47 3,6
+BGC *
+BLIP 2
+DLG cat47
+COL 34
+NAME Muesli Snoot
+
+SPR bu
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 48 8,9
+BGC *
+BLIP 2
+DLG cat48
+COL 6
+NAME Beans Smokey VII
+
+SPR bv
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 49 10,5
+BGC *
+BLIP 2
+DLG cat49
+COL 35
+NAME Idli Feline
+
+SPR bw
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 50 4,5
+BGC *
+BLIP 2
+DLG cat50
+COL 53
+NAME Pickle Tom
+
+SPR bx
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 51 9,9
+BGC *
+BLIP 2
+DLG cat51
+COL 45
+NAME Tansy Imp VII
+
+SPR by
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 52 5,5
+BGC *
+BLIP 2
+DLG cat52
+COL 27
+NAME Mochi Mouser
+
+SPR bz
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 53 4,9
+BGC *
+BLIP 2
+DLG cat53
+COL 6
+NAME Lemon Tabby
+
+SPR ca
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 54 7,9
+BGC *
+BLIP 2
+DLG cat54
+COL 14
+NAME Pesto Mittens VI
+
+SPR cb
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 55 8,9
+BGC *
+BLIP 2
+DLG cat55
+COL 23
+NAME Gnocchi Tiger
+
+SPR cc
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 56 11,6
+BGC *
+BLIP 2
+DLG cat56
+COL 51
+NAME Pesto Tabby IX
+
+SPR cd
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 57 6,5
+BGC *
+BLIP 2
+DLG cat57
+COL 33
+NAME Mango Leo
+
+SPR ce
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 58 5,9
+BGC *
+BLIP 2
+DLG cat58
+COL 21
+NAME Beans Tom VI
+
+SPR cf
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 59 3,7
+BGC *
+BLIP 2
+DLG cat59
+COL 43
+NAME Mochi Puss IX
+
+SPR cg
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 60 7,9
+BGC *
+BLIP 2
+DLG cat60
+COL 50
+NAME Pepper Oliver
+
+SPR ch
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 61 9,5
+BGC *
+BLIP 2
+DLG cat61
+COL 14
+NAME Vanilla Katt
+
+SPR ci
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 62 4,5
+BGC *
+BLIP 2
+DLG cat62
+COL 47
+NAME Lumen Loaf
+
+SPR cj
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 63 6,9
+BGC *
+BLIP 2
+DLG cat63
+COL 16
+NAME Mango Mouser VI
+
+SPR ck
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 64 4,9
+BGC *
+BLIP 2
+DLG cat64
+COL 45
+NAME Misty Tiger VI
+
+SPR cl
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 65 6,5
+BGC *
+BLIP 2
+DLG cat65
+COL 33
+NAME Smudge Mittens VII
+
+DLG cat0
+"""
+Hallo!
+I'm Plum Felix.
+"""
+
+DLG cat1
+"""
+Hallo!
+I'm Sage Chloe.
+"""
+
+DLG cat2
+"""
+Hallo!
+I'm Noodle Wiggle.
+Have you seen Ube Cato II?
+Must be in an other room...
+"""
+
+DLG cat3
+"""
+Hallo!
+I'm Dusty Tabby V.
+"""
+
+DLG cat4
+"""
+Hallo!
+I'm Mango Paws VII.
+"""
+
+DLG cat5
+"""
+Hallo!
+I'm Inky Moggy.
+Have you seen Ziggy Loaf?
+Must be in an other room...
+"""
+
+DLG cat6
+"""
+Hallo!
+I'm Ube Cato II.
+"""
+
+DLG cat7
+"""
+Hallo!
+I'm Hazel Potato.
+"""
+
+DLG cat8
+"""
+Hallo!
+I'm Quince Purr.
+Have you seen Maple Moggy III?
+Must be in an other room...
+"""
+
+DLG cat9
+"""
+Hallo!
+I'm Ziggy Loaf.
+"""
+
+DLG cat10
+"""
+Hallo!
+I'm Fennel Nap VII.
+"""
+
+DLG cat11
+"""
+Hallo!
+I'm Pickle Sprite.
+Have you seen Onion Tom?
+Must be in an other room...
+"""
+
+DLG cat12
+"""
+Hallo!
+I'm Maple Moggy III.
+"""
+
+DLG cat13
+"""
+Hallo!
+I'm Ginger Cato.
+"""
+
+DLG cat14
+"""
+Hallo!
+I'm Naan Feline.
+Have you seen Ziti Oliver?
+Must be in an other room...
+"""
+
+DLG cat15
+"""
+Hallo!
+I'm Onion Tom.
+"""
+
+DLG cat16
+"""
+Hallo!
+I'm Fig Chonk.
+"""
+
+DLG cat17
+"""
+Hallo!
+I'm Yuzu Simba.
+Have you seen Pesto Puss?
+Must be in an other room...
+"""
+
+DLG cat18
+"""
+Hallo!
+I'm Ziti Oliver.
+"""
+
+DLG cat19
+"""
+Hallo!
+I'm Gnocchi Nap.
+"""
+
+DLG cat20
+"""
+Hallo!
+I'm Ash Garfield VI.
+Have you seen Quinoa Claw?
+Must be in an other room...
+"""
+
+DLG cat21
+"""
+Hallo!
+I'm Pesto Puss.
+"""
+
+DLG cat22
+"""
+Hallo!
+I'm Noodle Oliver.
+"""
+
+DLG cat23
+"""
+Hallo!
+I'm Dill Goblin VII.
+Have you seen Inky Milo VIII?
+Must be in an other room...
+"""
+
+DLG cat24
+"""
+Hallo!
+I'm Quinoa Claw.
+"""
+
+DLG cat25
+"""
+Hallo!
+I'm Vesper Tabby.
+"""
+
+DLG cat26
+"""
+Hallo!
+I'm Beans Smokey.
+Have you seen Mochi Furball VII?
+Must be in an other room...
+"""
+
+DLG cat27
+"""
+Hallo!
+I'm Inky Milo VIII.
+"""
+
+DLG cat28
+"""
+Hallo!
+I'm Keks Leo.
+"""
+
+DLG cat29
+"""
+Hallo!
+I'm Cocoa Mittens VIII.
+Have you seen Gumbo Kitty V?
+Must be in an other room...
+"""
+
+DLG cat30
+"""
+Hallo!
+I'm Mochi Furball VII.
+"""
+
+DLG cat31
+"""
+Hallo!
+I'm Udon Snoot.
+"""
+
+DLG cat32
+"""
+Hallo!
+I'm Zest Wiggle.
+Have you seen Latke Simba?
+Must be in an other room...
+"""
+
+DLG cat33
+"""
+Hallo!
+I'm Gumbo Kitty V.
+"""
+
+DLG cat34
+"""
+Hallo!
+I'm Taco Luna.
+"""
+
+DLG cat35
+"""
+Hallo!
+I'm Naan Leo.
+Have you seen Ginger Goblin IV?
+Must be in an other room...
+"""
+
+DLG cat36
+"""
+Hallo!
+I'm Latke Simba.
+"""
+
+DLG cat37
+"""
+Hallo!
+I'm Danish Claw.
+"""
+
+DLG cat38
+"""
+Hallo!
+I'm Mint Boop III.
+Have you seen Plum Luna?
+Must be in an other room...
+"""
+
+DLG cat39
+"""
+Hallo!
+I'm Ginger Goblin IV.
+"""
+
+DLG cat40
+"""
+Hallo!
+I'm Otis Felix VIII.
+"""
+
+DLG cat41
+"""
+Hallo!
+I'm Muesli Salem.
+Have you seen Misty Meow II?
+Must be in an other room...
+"""
+
+DLG cat42
+"""
+Hallo!
+I'm Plum Luna.
+"""
+
+DLG cat43
+"""
+Hallo!
+I'm Dill Simba VI.
+"""
+
+DLG cat44
+"""
+Hallo!
+I'm Sesame Tom X.
+Have you seen Beans Smokey VII?
+Must be in an other room...
+"""
+
+DLG cat45
+"""
+Hallo!
+I'm Misty Meow II.
+"""
+
+DLG cat46
+"""
+Hallo!
+I'm Umami Cat.
+"""
+
+DLG cat47
+"""
+Hallo!
+I'm Muesli Snoot.
+Have you seen Tansy Imp VII?
+Must be in an other room...
+"""
+
+DLG cat48
+"""
+Hallo!
+I'm Beans Smokey VII.
+"""
+
+DLG cat49
+"""
+Hallo!
+I'm Idli Feline.
+"""
+
+DLG cat50
+"""
+Hallo!
+I'm Pickle Tom.
+Have you seen Pesto Mittens VI?
+Must be in an other room...
+"""
+
+DLG cat51
+"""
+Hallo!
+I'm Tansy Imp VII.
+"""
+
+DLG cat52
+"""
+Hallo!
+I'm Mochi Mouser.
+"""
+
+DLG cat53
+"""
+Hallo!
+I'm Lemon Tabby.
+Have you seen Mango Leo?
+Must be in an other room...
+"""
+
+DLG cat54
+"""
+Hallo!
+I'm Pesto Mittens VI.
+"""
+
+DLG cat55
+"""
+Hallo!
+I'm Gnocchi Tiger.
+"""
+
+DLG cat56
+"""
+Hallo!
+I'm Pesto Tabby IX.
+Have you seen Pepper Oliver?
+Must be in an other room...
+"""
+
+DLG cat57
+"""
+Hallo!
+I'm Mango Leo.
+"""
+
+DLG cat58
+"""
+Hallo!
+I'm Beans Tom VI.
+"""
+
+DLG cat59
+"""
+Hallo!
+I'm Mochi Puss IX.
+Have you seen Mango Mouser VI?
+Must be in an other room...
+"""
+
+DLG cat60
+"""
+Hallo!
+I'm Pepper Oliver.
+"""
+
+DLG cat61
+"""
+Hallo!
+I'm Vanilla Katt.
+"""
+
+DLG cat62
+"""
+Hallo!
+I'm Lumen Loaf.
+Have you seen Whiskers Chloe?
+Must be in an other room...
+"""
+
+DLG cat63
+"""
+Hallo!
+I'm Mango Mouser VI.
+"""
+
+DLG cat64
+"""
+Hallo!
+I'm Misty Tiger VI.
+"""
+
+DLG cat65
+"""
+Hallo!
+I'm Smudge Mittens VII.
+Have you seen Quinoa Furball?
+Must be in an other room...
+"""
+
+BLIP 2
+E5,B5,B5
+ENV 40 99 4 185 138
+BEAT 61 115
+SQR P2
+NAME meow
 
 DLG win
 """

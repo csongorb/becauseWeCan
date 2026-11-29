@@ -47,6 +47,7 @@ Internal level legend (after conversion from the PS legend):
 
 import json
 import os
+import random
 import re
 import sys
 from collections import deque
@@ -67,6 +68,63 @@ T_CRATE_OT = "e"         # walkable crate-on-target tile
 T_VOID = "f"             # solid black margin around the level inside a 16x16 room
 
 INTRO_TEXT = "Because we can."
+
+# every room gets a cat sprite on a wall tile; names come from cats.txt
+CATS_FILE = os.path.join(HERE, "cats.txt")  # tools/cats.txt
+CAT_ART = [
+    "00000000",
+    "00000000",
+    "01010001",
+    "01110001",
+    "01110010",
+    "01111100",
+    "00111100",
+    "00100100",
+]
+MEOW_BLIP = 2  # BLIP 1 is the crate-push sound; the meow gets its own blip
+
+
+def roman(n):
+    vals = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    out = ""
+    for v, s in vals:
+        while n >= v:
+            out += s
+            n -= v
+    return out
+
+
+def load_cat_names():
+    with open(CATS_FILE) as f:
+        names = [l.strip() for l in f if l.strip()]
+    if not names:
+        names = ["Cat"]
+    return names
+
+
+def pick_cat_candidates(lv):
+    """All wall tiles of the level adjacent to a floor tile reachable from the
+    player's start position -- candidate cat spots (the player can bump them)."""
+    start = lv.start_state
+    seen = {lv.player}
+    q = deque([lv.player])
+    while q:
+        x, y = q.popleft()
+        for dx, dy in DIRS.values():
+            n = (x + dx, y + dy)
+            if n in seen or not lv.in_bounds(n) or n in lv.walls or n in start:
+                continue
+            seen.add(n)
+            q.append(n)
+    cands = []
+    for w in lv.walls:
+        for dx, dy in DIRS.values():
+            if (w[0] + dx, w[1] + dy) in seen:
+                cands.append(w)
+                break
+    if not cands:
+        cands = list(lv.walls)
+    return cands
 
 # PuzzleScript default palette (mastersystem) from PuzzleScript's colors.js
 PS_COLORS = {
@@ -420,8 +478,19 @@ def build_assets(model):
         "crate_on_target": {"art": crate_art, "col": crate_col, "bgc": target_col},
     }
 
+    cat_col = idx((255, 255, 255))
+    # many random extra colors so every cat can flicker in its own color
+    rng = random.Random("catpalette:%s" % (model.get("title", "")))
+    cat_colors = [cat_col]
+    while len(cat_colors) < 56:
+        c = idx((rng.randrange(256), rng.randrange(256), rng.randrange(256)))
+        if c not in cat_colors:
+            cat_colors.append(c)
+
     return {
         "palette": palette,
+        "cat_col": cat_col,
+        "cat_colors": cat_colors,
         "tiles": tiles,
         "sprites": sprites,
         "blip": model.get("crate_move_sound", False),
@@ -593,7 +662,7 @@ def plan_level(lv, li, num_levels, counter):
 
     def base_room(rid, kind, S, T):
         return {"id": rid, "kind": kind, "S": S, "T": T, "tm": [row[:] for row in base_tm],
-                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None, "landing": set(),
+                "exits": {}, "sprites": [], "items": [], "ending": False, "link": None, "landing": set(), "cat": None,
                 "crates": [B(c) for c in S]}
 
     for S in states:
@@ -645,6 +714,14 @@ def plan_level(lv, li, num_levels, counter):
                 else:
                     room["exits"][U] = (room_of[("free", S)], U)
             rooms[rid] = room
+
+    cat_cands = pick_cat_candidates(lv)
+    cat_rng = random.Random("catpos:%s" % lv.name)
+    for room in rooms.values():
+        pos = cat_rng.choice(cat_cands) if cat_cands else None
+        room["cat"] = B(pos) if pos else None
+        if room["cat"]:
+            room["sprites"].append(room["cat"])
 
     return {
         "lv": lv, "li": li, "states": states, "transitions": transitions,
@@ -865,6 +942,8 @@ def emit(model):
         lv = plan["lv"]
         for rid, room in plan["rooms"].items():
             for sp in room["sprites"]:
+                if room.get("cat") and sp == room["cat"]:
+                    continue  # the cat has its own SPR block below
                 lc = (sp[0] - plan["ox"], sp[1] - plan["oy"])
                 on_target = lc in lv.targets
                 key = "crate_on_target" if on_target else "crate"
@@ -876,6 +955,59 @@ def emit(model):
                 out.append("COL %d" % assets["sprites"][key]["col"])
                 out.append("NAME %s" % key.replace("_", " "))
                 out.append("")
+
+    # one cat per room, on the level's cat wall tile; bumping it plays the
+    # meow (BLIP 2) and shows its dialog ("I'm <name>"); names come from cats.txt
+    cat_names = load_cat_names()
+    cat_texts = []
+    name_rng = random.Random("catnames:%s" % (model.get("title", "")))
+    shuffled = cat_names[:]
+    name_rng.shuffle(shuffled)  # random order, still all different
+    col_rng = random.Random("catcolors:%s" % (model.get("title", "")))
+    cat_i = 0
+    for plan in plans:
+        for rid, room in plan["rooms"].items():
+            if not room.get("cat"):
+                continue
+            cx, cy = room["cat"]
+            if cat_i < len(shuffled):
+                name = shuffled[cat_i]
+            else:
+                name = "%s %s" % (shuffled[cat_i % len(shuffled)], roman(cat_i // len(shuffled) + 2))
+            cat_i += 1
+            cat_col_i = col_rng.choice(assets["cat_colors"])
+            if (cat_i - 1) % 3 == 2:  # every 3rd cat asks about another real cat
+                other = shuffled[(cat_i + 3) % len(shuffled)]
+                cat_texts.append("Hallo!\nI'm %s.\nHave you seen %s?\nMust be in an other room..." % (name, other))
+            else:
+                cat_texts.append("Hallo!\nI'm %s." % name)
+            sid = next_sprite_id()
+            out.append("SPR %s" % sid)
+            out += CAT_ART
+            out.append("POS %s %d,%d" % (rid, cx, cy))
+            out.append("BGC *")
+            out.append("BLIP %d" % MEOW_BLIP)
+            out.append("DLG cat%d" % (cat_i - 1))
+            out.append("COL %d" % cat_col_i)
+            out.append("NAME %s" % name)
+            out.append("")
+
+    # each cat's dialog (variant text computed above)
+    for i in range(cat_i):
+        out.append("DLG cat%d" % i)
+        out.append('"""')
+        out.append(cat_texts[i])
+        out.append('"""')
+        out.append("")
+
+    # the meow (standard Bitsy cat sound), separate from the push blip
+    out.append("BLIP %d" % MEOW_BLIP)
+    out.append("E5,B5,B5")
+    out.append("ENV 40 99 4 185 138")
+    out.append("BEAT 61 115")
+    out.append("SQR P2")
+    out.append("NAME meow")
+    out.append("")
 
     # invisible item carrying the push sound: placed on every walkable crate
     # tile of every STAND room; stepping onto the tile = the push -> pickup
