@@ -1,0 +1,87 @@
+title Script-O-Flick-O-Ban
+author csongorb
+homepage www.puzzlescript.net
+
+========
+OBJECTS
+========
+
+Background
+green
+
+Target
+lightblue
+.00..
+0..0.
+0.0..
+0...0
+.000.
+
+Wall
+brown
+
+Player
+orange lightgray
+.000.
+01010
+.000.
+.0.0.
+00.00
+
+Crate
+brown
+.000.
+00000
+00000
+00000
+.000.
+
+=======
+LEGEND
+=======
+
+. = Background
+# = Wall
+P = Player
+* = Crate
+@ = Crate and Target
+O = Target
+
+=======
+SOUNDS
+=======
+
+================
+COLLISIONLAYERS
+================
+
+Background
+Target
+Player, Wall, Crate
+
+======
+RULES
+======
+
+[ > Player | Crate ] -> [ > Player | > Crate ]
+
+==============
+WINCONDITIONS
+==============
+
+all Target on Crate
+
+=======
+LEVELS
+=======
+
+#####
+#P*O#
+#...#
+#####
+
+#########
+#.......#
+#.P.*.O.#
+#.......#
+#########

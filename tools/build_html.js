@@ -15,7 +15,9 @@ vm.runInThisContext(fs.readFileSync(RES, "utf8"), { filename: "resources.js" });
 const R = (typeof Resources !== "undefined") ? Resources : global.window.Resources;
 if (!R) throw new Error("could not load Resources");
 
-const gameData = fs.readFileSync(path.join(OUT, "puzzlebitsy.txt"), "utf8");
+const bitsyFile = fs.readdirSync(OUT).find(f => f.endsWith(".bitsy"));
+if (!bitsyFile) throw new Error("no .bitsy file in " + OUT);
+const gameData = fs.readFileSync(path.join(OUT, bitsyFile), "utf8");
 let title = "PuzzleScript in Bitsy";
 try {
   const meta = JSON.parse(fs.readFileSync(path.join(OUT, "summary.json"), "utf8")).meta;

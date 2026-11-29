@@ -62,3 +62,18 @@ But also, and I mean it really honestly:
 I felt it was a really good idea to credit *Mistral* for its work. I have not done it for *the argument* or something, it really felt like co-working. Somehow.
 
 Sht. What am I talking about?!
+
+## 2026-11-29b: This is not a crate (but a cat)
+
+Have renamed the titles of the generated games.  
+Yes, I like this. It's less a reflection on the power of LLMs, but on the materiality of games. 
+
+Slowly an other idea is taking shape: the cat!
+
+I like this idea more and more, it has many intertextual connections, I need to understand them better first.  
+I want Bitsy to *glitch* through the game. At first, I thought it could be a Bitsy-sign on the wall of each room (that shows the number of the rooms), or a *glitch* on the wall ("Is this a glitch? Do I see Bitsy?").  
+But then: the cat!  
+Is it a perfect match?
+Bitsy has an iconic cat, even in its tutorial. But also: [The Matrix - Déjà Vu (YouTube)](https://www.youtube.com/watch?v=z_KmNZNT5xw).
+
+Is this too good? Or too simple?

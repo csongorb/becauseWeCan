@@ -21,7 +21,9 @@ const OUT = process.env.PWB_OUT || path.join(ROOT, "output", "sokoban_basic");
 require("./load_engine")(ROOT);   // sets up stubs + engine globals + step/pressKey/...
 
 // ------------------------------------------------------------- game data ---
-const gameData = fs.readFileSync(path.join(OUT, "puzzlebitsy.txt"), "utf8");
+const bitsyFile = fs.readdirSync(OUT).find(f => f.endsWith(".bitsy"));
+if (!bitsyFile) throw new Error("no .bitsy file in " + OUT);
+const gameData = fs.readFileSync(path.join(OUT, bitsyFile), "utf8");
 const summary = JSON.parse(fs.readFileSync(path.join(OUT, "summary.json"), "utf8"));
 
 // ------------------------------------------------------------- helpers -----

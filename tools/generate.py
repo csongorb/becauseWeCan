@@ -697,11 +697,12 @@ def simulate_level(plan, max_keys=400):
 # emission
 # --------------------------------------------------------------------------
 def start_screen_text(model):
-    lines = [INTRO_TEXT, ""]
+    # start screen design lives in README.md ("Title & End"); the generator's
+    # own title stays INTRO_TEXT ("Because we can", the repo README H1)
+    lines = ["This is not a crate", "A Bitsy game by csongorb.", "Based on the", "Puzzle Script game:"]
     lines.append(model["title"])
     if model.get("author"):
         lines.append("by %s." % model["author"])
-    lines += ["A Puzzle Script game", "recreated in Bitsy."]
     lines += ["", "arrow keys to move", "", "press any key to start"]
     return "\n".join(lines)
 
@@ -916,16 +917,19 @@ def main():
     data, level_info, room_dump, plans, meta = emit(model)
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    txt_path = os.path.join(OUT_DIR, "puzzlebitsy.txt")
-    with open(txt_path, "w") as f:
+    # the generated game data file is named after the game itself, .bitsy
+    slug = re.sub(r"[^a-z0-9]+", "_", model["title"].lower()).strip("_") or "game"
+    bitsy_path = os.path.join(OUT_DIR, slug + ".bitsy")
+    with open(bitsy_path, "w") as f:
         f.write(data)
     summary = {"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump), "meta": meta}
     with open(os.path.join(OUT_DIR, "summary.json"), "w") as f:
         json.dump(summary, f, indent=1)
 
+    print("generator: %s" % INTRO_TEXT)
     print("source: %s" % src)
     print("game: %s by %s - %d level(s)" % (model["title"], model.get("author", "?"), len(model["levels"])))
-    print("wrote %s (%d bytes, %d rooms)" % (txt_path, len(data), len(room_dump)))
+    print("wrote %s (%d bytes, %d rooms)" % (bitsy_path, len(data), len(room_dump)))
     for i, li in enumerate(level_info):
         print("level %d %-10s start room %s, %d win room(s), pushes %s, keys %s"
               % (i + 1, li["name"], li["start_room"], len(li["win_rooms"]),

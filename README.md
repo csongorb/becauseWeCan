@@ -1,15 +1,20 @@
 # Because we can
 
+> This is not a crate.
+
 A **[Puzzle Script](https://www.puzzlescript.net/) (sokoban) to [Bitsy](https://bitsy.org/Bitsy) generator**. You hand it a normal PuzzleScript `.txt` file, and it emits a Bitsy game that plays that sokoban: title and author screens, all levels, colors, figures, push sound, and the win condition are all taken from the source file.
 
 You can find some **examples** in `games/` and their output in `output/`. Play some of them directly here:
 
-- [csongorb.github.io/becauseWeCan/output/my_game](csongorb.github.io/becauseWeCan/output/my_game)
+- [csongorb.github.io/becauseWeCan/output/my_game](http://csongorb.github.io/becauseWeCan/output/my_game)
     - the PuzzleScript tutorial game
     - presumably written by Increpare
-- [csongorb.github.io/becauseWeCan/output/sokoban_basic](csongorb.github.io/becauseWeCan/output/sokoban_basic)
+- [csongorb.github.io/becauseWeCan/output/sokoban_basic](http://csongorb.github.io/becauseWeCan/output/sokoban_basic)
     - Simple Block Pushing Game
     - by David Skinner
+- [csongorb.github.io/becauseWeCan/output/script_o_flick_o_ban](http://csongorb.github.io/becauseWeCan/output/script_o_flick_o_ban)
+    - Script-O-Flick-O-Ban
+    - by csongorb
 
 ## Layout
 
@@ -17,8 +22,8 @@ You can find some **examples** in `games/` and their output in `output/`. Play s
 |---|---|
 | `tools/generate.py` | the generator: parses a PuzzleScript file (or the built-in tutorial model) into Bitsy game data |
 | `tools/build_html.js` | wraps a build's game data into a standalone playable HTML (like Bitsy's "export game") |
-| `games/` | example PuzzleScript inputs: `sokoban_basic.txt` (2-level sokoban by David Skinner), `my_game.txt` (PuzzleScript's default editor game) |
-| `output/` | one folder per generated game (`sokoban_basic/`, `my_game/`, …), each with `puzzlebitsy.txt` (upload this to Bitsy), `index.html` (double-click to play) and `summary.json` (the room/state graph + a solution) |
+| `games/` | example PuzzleScript inputs: `sokoban_basic.txt` (2-level sokoban by David Skinner), `my_game.txt` (PuzzleScript's default editor game), `script_o_flick_o_ban.txt` (by csongorb) |
+| `output/` | one folder per generated game (`sokoban_basic/`, `my_game/`, …), each with `<game name>.bitsy` (the Bitsy game data — upload this to Bitsy), `index.html` (play directly, e.g. on GitHub Pages) and `summary.json` (the room/state graph + a solution) |
 | `test/` | test suite: `harness.js` (runs the real Bitsy engine headless against a build), `collision_test.js` + `gen_collision.py` (push-collision regression, fixture in `test/fixtures/collision/`), `load_engine.js` (shared engine loader), `build_smoke.js` (real-browser smoke page) |
 | `research/` | vendored Bitsy v8.15 engine, trimmed to the one file the tools load (`bitsy/editor/script/generated/resources.js`) plus the readable engine source |
 | `journal.md` | the design journal: one timestamped entry per iteration, oldest first |
@@ -26,7 +31,7 @@ You can find some **examples** in `games/` and their output in `output/`. Play s
 ## Usage
 
 ```sh
-python3 tools/generate.py games/sokoban_basic.txt   # → output/sokoban_basic/ (puzzlebitsy.txt + summary.json)
+python3 tools/generate.py games/sokoban_basic.txt   # → output/sokoban_basic/ (<game name>.bitsy + summary.json)
 python3 tools/generate.py                           # built-in PuzzleScript tutorial level → output/builtin/
 node tools/build_html.js [output/<game>]            # → output/<game>/index.html (default: sokoban_basic)
 node test/harness.js                                # verify a build (PWB_OUT=output/my_game for another one)
@@ -34,7 +39,7 @@ python3 test/gen_collision.py && node test/collision_test.js   # collision regre
 node test/build_smoke.js                            # rebuild test/browser_smoke.html
 ```
 
-To play a generated game: open its `output/<game>/index.html` in a browser (arrow keys / WASD, `Ctrl+R` to restart), or upload `output/<game>/puzzlebitsy.txt` at <https://bitsy.org> → editor → ☰ → "import game data" → Load → ▶. The game data is a few MB because every crate combination gets its own rooms — upload the `.txt` file rather than pasting if the dialog is slow.
+To play a generated game: open its `output/<game>/index.html` in a browser (arrow keys / WASD, `Ctrl+R` to restart), or upload `output/<game>/<game name>.bitsy` at <https://bitsy.org> → editor → ☰ → "import game data" → Load → ▶. The game data is a few MB because every crate combination gets its own rooms — upload the `.bitsy` file rather than pasting if the dialog is slow.
 
 `tools/generate.py` parses standard PuzzleScript: `title`/`author`/`homepage` metadata, `OBJECTS` (colors + 5×5 art; missing art = solid square of the first color, like the real engine), `LEGEND`, `COLLISIONLAYERS`, the push rule `[ > Player | Crate ] -> [ > Player | > Crate ]`, `WINCONDITIONS` (`all Target on Crate`) and `LEVELS` (ASCII grids: `#` wall, `.` floor, `P` player, `*` crate, `O` target, `@` crate on target — still movable). Levels must fit in 16×16, Bitsy's room size.
 
@@ -49,12 +54,12 @@ To play a generated game: open its `output/<game>/index.html` in a browser (arro
 Each generated game opens with this start screen:
 
 ```
-Because we can.
-
+This is not a crate
+A Bitsy game by csongorb.
+Based on the 
+Puzzle Script game:
 <game title> 
 by <author>.
-A Puzzle Script game
-recreated in Bitsy.
 
 arrow keys to move
 

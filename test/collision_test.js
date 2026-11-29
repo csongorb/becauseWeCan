@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, "..");
 
 require("./load_engine")(ROOT);
 
-const gameData = fs.readFileSync(path.join(ROOT, "test", "fixtures", "collision", "puzzlebitsy.txt"), "utf8");
+const gameData = fs.readFileSync(path.join(ROOT, "test", "fixtures", "collision", "collision.bitsy"), "utf8");
 const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "test", "fixtures", "collision", "summary.json"), "utf8"));
 
 let failures = 0, checks = 0;

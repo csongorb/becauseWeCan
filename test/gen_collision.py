@@ -9,7 +9,7 @@
     #####
 
 The player's tile is the push-from tile for TWO pushes (crate right -> push
-right; crate below -> push down).  Writes test/fixtures/collision/puzzlebitsy.txt +
+right; crate below -> push down).  Writes test/fixtures/collision/collision.bitsy +
 summary.json for test/collision_test.js.
 """
 import json
@@ -50,7 +50,7 @@ model = {
 data, level_info, room_dump, plans, meta = G.emit(model)
 out = os.path.join(ROOT, "test", "fixtures", "collision")
 os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "puzzlebitsy.txt"), "w") as f:
+with open(os.path.join(out, "collision.bitsy"), "w") as f:
     f.write(data)
 with open(os.path.join(out, "summary.json"), "w") as f:
     json.dump({"rooms": room_dump, "levels": level_info, "num_rooms": len(room_dump), "meta": meta}, f, indent=1)

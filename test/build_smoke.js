@@ -13,7 +13,9 @@ global.window = {};
 vm.runInThisContext(fs.readFileSync(RES, "utf8"), { filename: "resources.js" });
 const R = (typeof Resources !== "undefined") ? Resources : global.window.Resources;
 
-const gameData = fs.readFileSync(path.join(OUT, "puzzlebitsy.txt"), "utf8");
+const bitsyFile = fs.readdirSync(OUT).find(f => f.endsWith(".bitsy"));
+if (!bitsyFile) throw new Error("no .bitsy file in " + OUT);
+const gameData = fs.readFileSync(path.join(OUT, bitsyFile), "utf8");
 const summary = JSON.parse(fs.readFileSync(path.join(OUT, "summary.json"), "utf8"));
 const LEVELS = summary.levels.map(lv => ({ name: lv.name, start_room: lv.start_room, keys: lv.trace.map(t => t.key) }));
 const KEYCODE = { up: 38, down: 40, left: 37, right: 39 };
