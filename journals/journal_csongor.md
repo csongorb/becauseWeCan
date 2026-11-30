@@ -8,8 +8,8 @@ For this experiment: I will ignore any AI-shame.
 
 Ok, this was / is awesome. I have started this yesterday with the very explicit idea of letting *Mistral Code* run wild in a folder, with almost no instructions, but an internet connection.
 
-> Make a Bitsy project that recreates the standard first tutorial level of Puzzle Script.
-Feel free to be abstract with the art. Understand Bitsy first, test thoroughly and give me in the end a script, that I can upload to Bitsy and play the first Puzzle Script tutorial level. Be ready to add more levels later.
+> Make a Bitsy project that recreates the standard first tutorial level of Puzzle Script.  
+Feel free to be abstract with the art. Understand Bitsy first, test thoroughly and give me in the end a script, that I can upload to Bitsy and play the first Puzzle Script tutorial level. Be ready to add more levels later.  
 A tip: the pushing of a crate can be faked with the interconnection of several Bitsy-scenes. Go.
 
 I have already tried this a few times 6-7 months ago, but failed. I found out how it could be done, but executing it... was just too crazy room- and room-connection wise. I have already realised, that automation is the solution, obviously, but I was too lazy coding it. Tried Qwen and Cloude (free), but I have failed, because they have just not *understood* the idea of the solution and/or produced bad Bitsy-code and I was too lazy to teach them Bitsy and test all the time.
@@ -24,10 +24,10 @@ Even today, despite the LLM having solved the task somehow, it still cannot unde
 
 The more it's interesting, that the following gentle push / challenge was enough to push it over the edge:
 
-> Aaaaaaalmost.
-The main pushing of the crates does not work...
-Think more in how you need to fake the pushing and all sub-states for each crate position. I think you need to have SEVERAL Bitsy rooms for each crate position, so you can access it from all sides.
-I want to be able to walk by a crate. Step next to a crate. And go away again, all such normal behaviour. 
+> Aaaaaaalmost.  
+The main pushing of the crates does not work...  
+Think more in how you need to fake the pushing and all sub-states for each crate position. I think you need to have SEVERAL Bitsy rooms for each crate position, so you can access it from all sides.  
+I want to be able to walk by a crate. Step next to a crate. And go away again, all such normal behaviour.  
 But you did set up a good test environment, so you just need to think about the faking it part now.
 
 After that, it was solved.  
@@ -103,3 +103,21 @@ Yess, this feels quite right now, the right amount of *glitch*. But also frustra
 ### Is this it?
 
 And this suddenly feels very finished. Lets see. It is very conceptual.
+
+## 2026-11-30: Context?
+
+I showed it to a few people, fast. Nobody *got* it immediately. After a short explanation: better.
+
+This is VERY conceptional. It is not even a game. It's a work of... no, I will not go there. But you sure  need to know Bitsy and Puzzle Script for it... do you?
+
+Yes, this is in *in itself* not really closed. Maybe that's what an *artist statement* is good for? Or does this need to be a *series*, to contextualise each individual piece well (PS in Bitsy, PS in Twine, Twine in Bitsy, etc.)?
+
+By writing to Haniyeh I have just written down:
+
+> Its reality distortion.  
+This is in a way not possible in Bitsy. It's faking Puzzle Script with a LOT of Bitsy rooms. In a way a real glitch game. Two realities. 
+
+I like the *two realities* part. 
+
+And I like the cats.  
+Can you pet the cat? Yes.
