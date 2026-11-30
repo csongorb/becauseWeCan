@@ -273,3 +273,11 @@ Was it a good idea? Yes — the jumping positions make the rooms feel less like 
 Verified: harness green on all three games (83 792 / 59 687 / 2 125 checks — new assertions: cats at >1 distinct wall position per level, every dialog a known variant, every-5th-cat count exact), collision 16/16, browser smoke to the win ending with zero errors. All three outputs rebuilt. README cats section updated.
 
 Reflection: the cat went from decoration (fixed spot) to character (moves, talks, references friends). The fake is invisible; the cat is the visible proof that rooms change under you. I think that's the right balance for this project — one honest glitch in the matrix.
+
+## 2026-11-29 18:20 — texts externalized, docs links fixed (MDM entry #15)
+
+The README split into a short front page plus `tools/generator.md` for the explanation — good move, the front page now says what the thing is and links to proof. Fixed the Documentation links that 404'd on Pages: the folder is `journals/`, the links said `journal/`; all link targets verified 200 over HTTP now.
+
+All in-game texts are external templates in `tools/` now: `start.txt` and `end.txt` (placeholders `<title>`, `<author>`), and `cat_dialogs.txt` — a weighted-block format for the cat dialogs: blocks separated by blank lines, `# weight N` sets the density, and placeholders `<name>`, `<other-cat>`/`<random-cat>`, `<title>`, `<author>` get filled per cat. The shipped weights (2:1) reproduce the old every-3rd-cat behavior (33.3% askers) but are now just a number in a text file. Rebuilt all three games; harness green (84 047 / 59 687 / 2 109 checks), collision 16/16, browser smoke errors=[]; start/win screens verified byte-identical to the previous hard-coded ones.
+
+Reflection: externalizing the texts is the same lesson as externalizing the cat names — the generator should be a machine, and the words should be editable by a human who never opens Python. The weight syntax is deliberately boring (comments + blank lines), because the person editing it is you, at 1am, wanting to add one more cat pun.

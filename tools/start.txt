@@ -1,0 +1,10 @@
+This is not a crate
+A Bitsy game by csongorb.
+Based on the
+Puzzle Script game:
+<title>
+by <author>.
+
+arrow keys to move
+
+press any key to start

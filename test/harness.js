@@ -145,8 +145,8 @@ if (meta.push_sound) {
     if (txt.indexOf("Have you seen") >= 0) asker++;
     else if (txt.indexOf("Hallo!") === 0) standard++;
   }
-  ok(standard + asker === catCount, "every cat dialog is a known variant");
-  ok(asker > 0 && Math.abs(asker - catCount / 3) <= 2, "every 3rd cat asks about another cat (" + asker + " of " + catCount + ")");
+  ok(standard + asker === catCount, "every cat dialog matches a template (" + (standard + asker) + "/" + catCount + ")");
+  ok(asker > 0, "some cats ask about another cat (" + asker + " of " + catCount + ", weighted by tools/cat_dialogs.txt)");
 }
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a

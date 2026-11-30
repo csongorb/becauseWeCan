@@ -1,0 +1,18 @@
+# Cat dialog templates, one block per dialog, blocks separated by blank lines.
+# A block may start with "# weight N" (default 1) — how often this text shows up
+# (weights are relative: weight 2 + weight 1 -> the first shows up 2/3 of the time).
+# Placeholders:
+#   <name>        this cat's own name
+#   <other-cat>   the name of another cat that really exists in this game
+#   <title>       the game's title
+#   <author>      the game's author
+
+# weight 2
+Hallo!
+I'm <name>.
+
+# weight 1
+Hallo!
+I'm <name>.
+Have you seen <other-cat>?
+Must be in an other room...

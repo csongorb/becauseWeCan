@@ -3077,8 +3077,6 @@ DLG cat2
 """
 Hallo!
 I'm Noodle Wiggle.
-Have you seen Ube Cato II?
-Must be in an other room...
 """
 
 DLG cat3
@@ -3091,34 +3089,36 @@ DLG cat4
 """
 Hallo!
 I'm Mango Paws VII.
+Have you seen Quince Purr?
+Must be in an other room...
 """
 
 DLG cat5
 """
 Hallo!
 I'm Inky Moggy.
-Have you seen Ziggy Loaf?
-Must be in an other room...
 """
 
 DLG cat6
 """
 Hallo!
 I'm Ube Cato II.
+Have you seen Fennel Nap VII?
+Must be in an other room...
 """
 
 DLG cat7
 """
 Hallo!
 I'm Hazel Potato.
+Have you seen Pickle Sprite?
+Must be in an other room...
 """
 
 DLG cat8
 """
 Hallo!
 I'm Quince Purr.
-Have you seen Maple Moggy III?
-Must be in an other room...
 """
 
 DLG cat9
@@ -3131,14 +3131,14 @@ DLG cat10
 """
 Hallo!
 I'm Fennel Nap VII.
+Have you seen Naan Feline?
+Must be in an other room...
 """
 
 DLG cat11
 """
 Hallo!
 I'm Pickle Sprite.
-Have you seen Onion Tom?
-Must be in an other room...
 """
 
 DLG cat12
@@ -3151,6 +3151,8 @@ DLG cat13
 """
 Hallo!
 I'm Ginger Cato.
+Have you seen Yuzu Simba?
+Must be in an other room...
 """
 
 DLG cat14
@@ -3171,20 +3173,22 @@ DLG cat16
 """
 Hallo!
 I'm Fig Chonk.
+Have you seen Ash Garfield VI?
+Must be in an other room...
 """
 
 DLG cat17
 """
 Hallo!
 I'm Yuzu Simba.
-Have you seen Pesto Puss?
-Must be in an other room...
 """
 
 DLG cat18
 """
 Hallo!
 I'm Ziti Oliver.
+Have you seen Noodle Oliver?
+Must be in an other room...
 """
 
 DLG cat19
@@ -3197,8 +3201,6 @@ DLG cat20
 """
 Hallo!
 I'm Ash Garfield VI.
-Have you seen Quinoa Claw?
-Must be in an other room...
 """
 
 DLG cat21
@@ -3225,6 +3227,8 @@ DLG cat24
 """
 Hallo!
 I'm Quinoa Claw.
+Have you seen Keks Leo?
+Must be in an other room...
 """
 
 DLG cat25
@@ -3237,8 +3241,6 @@ DLG cat26
 """
 Hallo!
 I'm Beans Smokey.
-Have you seen Mochi Furball VII?
-Must be in an other room...
 """
 
 DLG cat27
@@ -3277,8 +3279,6 @@ DLG cat32
 """
 Hallo!
 I'm Zest Wiggle.
-Have you seen Latke Simba?
-Must be in an other room...
 """
 
 DLG cat33
@@ -3297,8 +3297,6 @@ DLG cat35
 """
 Hallo!
 I'm Naan Leo.
-Have you seen Ginger Goblin IV?
-Must be in an other room...
 """
 
 DLG cat36
@@ -3317,8 +3315,6 @@ DLG cat38
 """
 Hallo!
 I'm Mint Boop III.
-Have you seen Plum Luna?
-Must be in an other room...
 """
 
 DLG cat39
@@ -3331,14 +3327,14 @@ DLG cat40
 """
 Hallo!
 I'm Otis Felix VIII.
+Have you seen Sesame Tom X?
+Must be in an other room...
 """
 
 DLG cat41
 """
 Hallo!
 I'm Muesli Salem.
-Have you seen Misty Meow II?
-Must be in an other room...
 """
 
 DLG cat42
@@ -3351,14 +3347,14 @@ DLG cat43
 """
 Hallo!
 I'm Dill Simba VI.
+Have you seen Muesli Snoot?
+Must be in an other room...
 """
 
 DLG cat44
 """
 Hallo!
 I'm Sesame Tom X.
-Have you seen Beans Smokey VII?
-Must be in an other room...
 """
 
 DLG cat45
@@ -3377,8 +3373,6 @@ DLG cat47
 """
 Hallo!
 I'm Muesli Snoot.
-Have you seen Tansy Imp VII?
-Must be in an other room...
 """
 
 DLG cat48
@@ -3397,8 +3391,6 @@ DLG cat50
 """
 Hallo!
 I'm Pickle Tom.
-Have you seen Pesto Mittens VI?
-Must be in an other room...
 """
 
 DLG cat51
@@ -3425,6 +3417,8 @@ DLG cat54
 """
 Hallo!
 I'm Pesto Mittens VI.
+Have you seen Beans Tom VI?
+Must be in an other room...
 """
 
 DLG cat55
@@ -3437,8 +3431,6 @@ DLG cat56
 """
 Hallo!
 I'm Pesto Tabby IX.
-Have you seen Pepper Oliver?
-Must be in an other room...
 """
 
 DLG cat57
@@ -3477,14 +3469,14 @@ DLG cat62
 """
 Hallo!
 I'm Lumen Loaf.
-Have you seen Whiskers Chloe?
-Must be in an other room...
 """
 
 DLG cat63
 """
 Hallo!
 I'm Mango Mouser VI.
+Have you seen Inky Zoomie VII?
+Must be in an other room...
 """
 
 DLG cat64
