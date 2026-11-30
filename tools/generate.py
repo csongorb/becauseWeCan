@@ -69,7 +69,8 @@ T_VOID = "f"             # solid black margin around the level inside a 16x16 ro
 
 INTRO_TEXT = "Because we can."
 
-# every room gets a cat sprite on a wall tile; names come from cats.txt
+# each room's content (cat / teapot / empty) is a weighted pick from
+# dialogue.txt; cat names come from cats.txt
 CATS_FILE = os.path.join(HERE, "cats.txt")  # tools/cats.txt
 CAT_ART = [
     "00000000",
@@ -80,6 +81,17 @@ CAT_ART = [
     "01111100",
     "00111100",
     "00100100",
+]
+# the original teapot from Bitsy (an item: the player steps on it to pick it up)
+TEA_ART = [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00111100",
+    "01100100",
+    "00100100",
+    "00011000",
+    "00000000",
 ]
 MEOW_BLIP = 2  # BLIP 1 is the crate-push sound; the meow gets its own blip
 
@@ -107,28 +119,36 @@ def render_template(text, mapping):
     return text
 
 
-def load_cat_dialog_templates():
-    """Parse tools/cat_dialogs.txt: blocks separated by blank lines, each with an
-    optional '# weight N' header (default 1). Returns [(weight, text), ...]."""
-    raw = load_template("cat_dialogs.txt")
+def load_dialogue_templates():
+    """Parse tools/dialogue.txt: blocks separated by blank lines. Header lines:
+    '# weight N' (default 1, relative) and '# item X' where X is 'cat'
+    (default), 'teapot' or 'none' (leave the room empty). Returns
+    [(weight, item, text), ...]."""
+    raw = load_template("dialogue.txt")
     blocks = []
     for block in raw.split("\n\n"):
-        lines = [l for l in block.split("\n")]
         weight = 1
+        item = "cat"
         body = []
-        for l in lines:
+        for l in block.split("\n"):
             if l.startswith("# weight"):
                 try:
                     weight = int(l.split()[2])
                 except (ValueError, IndexError):
                     weight = 1
+            elif l.startswith("# item"):
+                parts = l.split()
+                if len(parts) >= 3:
+                    item = parts[2].strip().lower()
             elif l.startswith("#"):
                 continue
             else:
                 body.append(l)
         text = "\n".join(body).strip("\n")
-        if text:
-            blocks.append((weight, text))
+        if item == "none":
+            blocks.append((weight, "none", ""))
+        elif text:
+            blocks.append((weight, item, text))
     return blocks
 
 
@@ -761,6 +781,43 @@ def plan_level(lv, li, num_levels, counter):
         if room["cat"]:
             room["sprites"].append(room["cat"])
 
+    # Candidate floor tiles for a teapot. An ITM must sit on walkable floor the
+    # player can actually step on, and NOT on a tile with an exit/ending or the
+    # push item (stepping there would fire the exit instead). In STAND rooms
+    # every reachable tile carries an exit (by construction), and in win rooms
+    # all reachable tiles are landing tiles/neighbors with END/EXT props -- so
+    # teapots can only live in non-win FREE rooms.
+    incoming = {}
+    for r in rooms.values():
+        for (drid, dpos) in r["exits"].values():
+            incoming.setdefault(drid, set()).add(dpos)
+    start_rid = room_of[("free", lv.start_state)]
+    for rid, room in rooms.items():
+        if room["kind"] == "stand" or room["landing"]:
+            room["tea_cands"] = []
+            continue
+        entries = list(incoming.get(rid, [])) or [B(lv.player)]
+        forbidden = set(room["sprites"]) | set(room["items"]) | set(room["exits"].keys())
+        if rid == start_rid:
+            forbidden.add(B(lv.player))
+        seen = set()
+        q = deque(entries)
+        cands = []
+        while q:
+            p = q.popleft()
+            if p in seen:
+                continue
+            seen.add(p)
+            if not (0 <= p[0] < MAP_SIZE and 0 <= p[1] < MAP_SIZE):
+                continue
+            if room["tm"][p[1]][p[0]] in (T_WALL, T_VOID) or p in room["sprites"]:
+                continue
+            if p not in forbidden:
+                cands.append(p)
+            for dx, dy in DIRS.values():
+                q.append((p[0] + dx, p[1] + dy))
+        room["tea_cands"] = cands
+
     return {
         "lv": lv, "li": li, "states": states, "transitions": transitions,
         "wins": wins, "solution": solution, "pushfrom": pushfrom,
@@ -828,19 +885,21 @@ def simulate_level(plan, max_keys=400):
 # --------------------------------------------------------------------------
 # emission
 # --------------------------------------------------------------------------
-def start_screen_text(model):
-    # start screen text lives in tools/start.txt (placeholders: <title>, <author>)
+def start_screen_text(model, num_rooms=0):
+    # start screen text lives in tools/start.txt (placeholders: <title>, <author>, <rooms>)
     return render_template(load_template("start.txt"), {
         "title": model["title"],
         "author": model.get("author", ""),
+        "rooms": num_rooms,
     })
 
 
-def win_screen_text(model):
-    # win screen text lives in tools/end.txt (placeholders: <title>, <author>)
+def win_screen_text(model, num_rooms=0):
+    # win screen text lives in tools/end.txt (placeholders: <title>, <author>, <rooms>)
     return render_template(load_template("end.txt"), {
         "title": model["title"],
         "author": model.get("author", ""),
+        "rooms": num_rooms,
     })
 
 
@@ -888,10 +947,82 @@ def emit(model):
         sprite_counter[0] += 1
         return sid
 
+    num_rooms = sum(len(p["rooms"]) for p in plans)
+
+    item_counter = [0]  # item ids for the teapots (SPR and ITM ids are separate namespaces)
+
+    # Decide each room's content (cat / teapot / empty) by a weighted pick from
+    # tools/dialogue.txt. Cat names are assigned first so that <other-cat> can
+    # always reference a cat that really exists in this game.
+    dialog_templates = load_dialogue_templates()
+    total_w = sum(w for w, _, _ in dialog_templates) or 1
+    dialog_rng = random.Random("dialogue:%s" % (model.get("title", "")))
+    name_rng = random.Random("catnames:%s" % (model.get("title", "")))
+    col_rng = random.Random("catcolors:%s" % (model.get("title", "")))
+    tea_rng = random.Random("teapots:%s" % (model.get("title", "")))
+    other_rng = random.Random("othercat:%s" % (model.get("title", "")))
+    cat_names = load_cat_names()
+    shuffled = cat_names[:]
+    name_rng.shuffle(shuffled)  # random order, still all different
+    assigned = []  # cat names in emission order
+    for plan in plans:
+        for rid, room in plan["rooms"].items():
+            pick = dialog_rng.randrange(total_w)
+            acc = 0
+            w, item, tpl = dialog_templates[-1]
+            for cand in dialog_templates:
+                acc += cand[0]
+                if pick < acc:
+                    w, item, tpl = cand
+                    break
+            room["dlg_tpl"] = tpl
+            if item == "cat" and room.get("cat"):
+                room["content"] = "cat"
+                i = len(assigned)
+                name = shuffled[i % len(shuffled)]
+                if i >= len(shuffled):
+                    name = "%s %s" % (name, roman(i // len(shuffled) + 2))
+                room["cat_name"] = name
+                room["cat_col"] = col_rng.choice(assets["cat_colors"])
+                assigned.append(name)
+            else:
+                if room.get("cat"):
+                    room["sprites"].remove(room["cat"])
+                    room["cat"] = None
+                if item == "teapot" and room.get("tea_cands"):
+                    room["content"] = "teapot"
+                    room["teapot"] = tea_rng.choice(room["tea_cands"])
+                    room["tea_col"] = col_rng.choice(assets["cat_colors"])
+                    room["tea_id"] = letters(item_counter[0])
+                    item_counter[0] += 1
+                else:
+                    room["content"] = "none"  # weighted empty room (or no safe spot)
+    assigned_names = assigned
+    for plan in plans:
+        for rid, room in plan["rooms"].items():
+            if room.get("content") == "cat":
+                others = [n for n in assigned_names if n != room["cat_name"]]
+                pool = others or assigned_names
+                other = other_rng.choice(pool) if pool else ""
+                room["dlg_text"] = render_template(room["dlg_tpl"], {
+                    "name": room["cat_name"],
+                    "other-cat": other,
+                    "title": model.get("title", ""),
+                    "author": model.get("author", ""),
+                })
+            elif room.get("content") == "teapot":
+                room["dlg_text"] = render_template(room["dlg_tpl"], {
+                    "name": "tea",
+                    "title": model.get("title", ""),
+                    "author": model.get("author", ""),
+                })
+            else:
+                room["dlg_text"] = ""
+
     out = []
     # multi-line title (start screen)
     out.append('"""')
-    out.append(start_screen_text(model))
+    out.append(start_screen_text(model, num_rooms))
     out.append('"""')
     out.append("")
     out.append("# BITSY VERSION 8.15")
@@ -926,12 +1057,18 @@ def emit(model):
             if assets["blip"]:
                 for (ix, iy) in room["items"]:
                     props.append("ITM P %d,%d" % (ix, iy))
+            if room.get("teapot"):
+                # items are placed via a room prop (ITM <id> <x>,<y>), not POS
+                props.append("ITM %s %d,%d" % (room["tea_id"], room["teapot"][0], room["teapot"][1]))
             props.append("PAL 0")
             room_dump[rid] = {
                 "kind": room["kind"], "T": room["T"], "level": plan["li"],
                 "crates": [list(c) for c in room["crates"]],
                 "sprites": [list(s) for s in room["sprites"]],
                 "ending": room["ending"],
+                "content": room.get("content", "none"),
+                "cat_name": room.get("cat_name"),
+                "teapot": list(room["teapot"]) if room.get("teapot") else None,
                 "props": props,
                 "tm_rows": ["".join(row) for row in room["tm"]],
             }
@@ -987,61 +1124,47 @@ def emit(model):
                 out.append("NAME %s" % key.replace("_", " "))
                 out.append("")
 
-    # one cat per room, on the level's cat wall tile; bumping it plays the
-    # meow (BLIP 2) and shows its dialog ("I'm <name>"); names come from cats.txt
-    cat_names = load_cat_names()
-    cat_texts = []
-    dialog_templates = load_cat_dialog_templates()
-    dialog_rng = random.Random("catdialogs:%s" % (model.get("title", "")))
-    name_rng = random.Random("catnames:%s" % (model.get("title", "")))
-    shuffled = cat_names[:]
-    name_rng.shuffle(shuffled)  # random order, still all different
-    col_rng = random.Random("catcolors:%s" % (model.get("title", "")))
-    cat_i = 0
+    # room contents (decided above): a cat sprite on its wall tile (bumping it
+    # plays the meow BLIP 2 and shows its dialog), the original Bitsy teapot as
+    # an item on a safe floor tile (stepping on it picks it up and shows its
+    # dialog), or an empty room
+    dlg_counter = [0]
+    dlg_blocks = []
     for plan in plans:
         for rid, room in plan["rooms"].items():
-            if not room.get("cat"):
+            kind = room.get("content", "none")
+            if kind == "none":
                 continue
-            cx, cy = room["cat"]
-            if cat_i < len(shuffled):
-                name = shuffled[cat_i]
-            else:
-                name = "%s %s" % (shuffled[cat_i % len(shuffled)], roman(cat_i // len(shuffled) + 2))
-            cat_i += 1
-            cat_col_i = col_rng.choice(assets["cat_colors"])
-            # pick a dialog template by weight, then fill its placeholders
-            total_w = sum(w for w, _ in dialog_templates)
-            pick = dialog_rng.randrange(total_w)
-            acc = 0
-            tpl = dialog_templates[-1][1]
-            for w, txt in dialog_templates:
-                acc += w
-                if pick < acc:
-                    tpl = txt
-                    break
-            other = shuffled[(cat_i + 3) % len(shuffled)]
-            cat_texts.append(render_template(tpl, {
-                "name": name,
-                "other-cat": other,
-                "title": model.get("title", ""),
-                "author": model.get("author", ""),
-            }))
-            sid = next_sprite_id()
-            out.append("SPR %s" % sid)
-            out += CAT_ART
-            out.append("POS %s %d,%d" % (rid, cx, cy))
-            out.append("BGC *")
-            out.append("BLIP %d" % MEOW_BLIP)
-            out.append("DLG cat%d" % (cat_i - 1))
-            out.append("COL %d" % cat_col_i)
-            out.append("NAME %s" % name)
-            out.append("")
+            dlg_id = "dlg%d" % dlg_counter[0]
+            dlg_counter[0] += 1
+            dlg_blocks.append((dlg_id, room["dlg_text"]))
+            if kind == "cat":
+                cx, cy = room["cat"]
+                sid = next_sprite_id()
+                out.append("SPR %s" % sid)
+                out += CAT_ART
+                out.append("POS %s %d,%d" % (rid, cx, cy))
+                out.append("BGC *")
+                out.append("BLIP %d" % MEOW_BLIP)
+                out.append("DLG %s" % dlg_id)
+                out.append("COL %d" % room["cat_col"])
+                out.append("NAME %s" % room["cat_name"])
+                out.append("")
+            elif kind == "teapot":
+                # the ITM block itself carries no POS; the room prop above places it
+                out.append("ITM %s" % room["tea_id"])
+                out += TEA_ART
+                out.append("BGC *")
+                out.append("DLG %s" % dlg_id)
+                out.append("COL %d" % room["tea_col"])
+                out.append("NAME tea")
+                out.append("")
 
-    # each cat's dialog (variant text computed above)
-    for i in range(cat_i):
-        out.append("DLG cat%d" % i)
+    # each room content's dialog (variant text computed above)
+    for dlg_id, text in dlg_blocks:
+        out.append("DLG %s" % dlg_id)
         out.append('"""')
-        out.append(cat_texts[i])
+        out.append(text)
         out.append('"""')
         out.append("")
 
@@ -1077,7 +1200,7 @@ def emit(model):
 
     out.append("DLG win")
     out.append('"""')
-    out.append(win_screen_text(model))
+    out.append(win_screen_text(model, num_rooms))
     out.append('"""')
     out.append("NAME win dialog")
     out.append("")

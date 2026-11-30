@@ -1,0 +1,29 @@
+# Room contents and dialogs, one block per variant, blocks separated by blank
+# lines. A block may have header lines:
+#   # weight N   how often this variant shows up (weights are relative,
+#                e.g. weight 2 + weight 1 -> 2/3 of the rooms; default 1)
+#   # item X     what appears in the room: cat (default), teapot, or none
+#                (none = leave the room empty)
+# Placeholders in the text:
+#   <name>       the cat's own name (cat rooms)
+#   <other-cat>  the name of another cat that really exists in this game
+#   <title>      the game's title
+#   <author>     the game's author
+
+# weight 4
+# item cat
+Hallo!
+I'm <name>.
+
+# weight 2
+# item cat
+Hallo!
+I'm <name>.
+Have you seen <other-cat>?
+
+# weight 2
+# item teapot
+You found a nice warm cup of tea.
+
+# weight 1
+# item none

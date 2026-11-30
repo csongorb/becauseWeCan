@@ -34,6 +34,15 @@ function ok(cond, msg) {
   if (!cond) { failures++; console.log("FAIL: " + msg); }
 }
 function eq(a, b, msg) { ok(a === b, msg + " (got " + JSON.stringify(a) + ", want " + JSON.stringify(b) + ")"); }
+// movement key that also closes a dialog opened by the move itself (stepping on
+// a teapot / bumping a cat shows its dialog; the move already happened, one ok
+// press closes the dialog without moving)
+function pressMove(key) {
+  pressKey(key);
+  let guard = 0;
+  while (!isEnding && !isNarrating && typeof dialogBuffer !== "undefined" && dialogBuffer && dialogBuffer.IsActive() && guard++ < 10)
+    press(KEY.ok);
+}
 
 // =================================================================== tests ==
 console.log("== E) embed safety ==");
@@ -106,47 +115,102 @@ if (meta.push_sound) {
     if (id !== "A" && (sprite[id].name === "crate" || sprite[id].name === "crate on target") && sprite[id].blip != null)
       crateSpritesWithBlip++;
   eq(crateSpritesWithBlip, 0, "crate sprites have NO blip (bump is silent, only the push sounds)");
-  // cats: one per room, each with the meow blip and its own "I'm <name>" dialog
-  let catCount = 0, catsWithMeow = 0, catsWithDlg = 0;
-  for (const id in sprite) {
-    if (id === "A") continue;
-    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0) {
-      catCount++;
-      if (sprite[id].blip === "2") catsWithMeow++;
-      catsWithDlg++;
+}
+// room contents: weighted cat / teapot / empty picks from tools/dialogue.txt
+{
+  const raw = fs.readFileSync(path.join(ROOT, "tools", "dialogue.txt"), "utf8").replace(/\n+$/, "");
+  const blocks = [];
+  for (const block of raw.split("\n\n")) {
+    let weight = 1, item = "cat", body = [];
+    for (const l of block.split("\n")) {
+      if (l.indexOf("# weight") === 0) { const p = l.split(/\s+/); if (p[2] !== undefined && !isNaN(+p[2])) weight = +p[2]; }
+      else if (l.indexOf("# item") === 0) { const p = l.split(/\s+/); if (p[2]) item = p[2].toLowerCase(); }
+      else if (l.indexOf("#") === 0) continue;
+      else body.push(l);
+    }
+    const text = body.join("\n").replace(/^\n+|\n+$/g, "");
+    if (item === "none") blocks.push({ weight, item, text: "" });
+    else if (text) blocks.push({ weight, item, text });
+  }
+  ok(blocks.length >= 2, "dialogue.txt parsed into " + blocks.length + " weighted blocks");
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const title = summary.meta.title, author = summary.meta.author || "";
+  const tpls = blocks.map(b => ({
+    block: b,
+    re: new RegExp("^" + escRe(b.text)
+      .replace(/<name>/g, "([\\s\\S]+?)")
+      .replace(/<other-cat>/g, "([\\s\\S]+?)")
+      .replace(/<title>/g, escRe(title))
+      .replace(/<author>/g, escRe(author)) + "$")
+  }));
+  function matchTpl(txt) {
+    for (const t of tpls) { const m = txt.match(t.re); if (m) return { block: t.block, caps: m.slice(1) }; }
+    return null;
+  }
+  const dlgText = id => { const d = dialog[id]; return d ? (d.src || "").replace(/"""/g, "").trim() : ""; };
+  let nCat = 0, nTea = 0, nEmpty = 0;
+  const catNames = new Set(), catCols = new Set(), catPosByLevel = {}, catsPerLevel = {};
+  const askerRefs = [];
+  for (const rid of Object.keys(summary.rooms)) {
+    const d = summary.rooms[rid];
+    if (d.content === "cat") {
+      nCat++;
+      catsPerLevel[d.level] = (catsPerLevel[d.level] || 0) + 1;
+      catNames.add(d.cat_name);
+      let catSpr = null;
+      for (const id in sprite) if (id !== "A" && sprite[id].room === rid && sprite[id].blip === "2") catSpr = sprite[id];
+      ok(!!catSpr, "room " + rid + " has its cat sprite (the only blip-2 sprite)");
+      if (catSpr) {
+        catCols.add(catSpr.col);
+        eq(catSpr.name, d.cat_name, "room " + rid + " cat sprite carries its name");
+        ok(room[rid].tilemap[catSpr.y][catSpr.x] === wallTile, "room " + rid + " cat sits ON a wall tile");
+        (catPosByLevel[d.level] = catPosByLevel[d.level] || new Set()).add(catSpr.x + "," + catSpr.y);
+        const mt = matchTpl(dlgText(String(catSpr.dlg)));
+        ok(!!mt && mt.block.item === "cat", "room " + rid + " cat dialog matches a cat template");
+        if (mt && mt.block.text.indexOf("<other-cat>") >= 0) askerRefs.push(mt.caps);
+      }
+    } else if (d.content === "teapot") {
+      nTea++;
+      const tp = d.teapot;
+      const it = room[rid].items.find(i => i.x === tp[0] && i.y === tp[1] && i.id !== "P");
+      ok(!!it, "room " + rid + " has its teapot item at " + tp);
+      if (it) {
+        ok(item[it.id].blip == null, "room " + rid + " teapot is silent (original Bitsy teapot has no blip)");
+        ok(room[rid].tilemap[tp[1]][tp[0]] !== wallTile, "room " + rid + " teapot on walkable floor");
+        ok(!d.props.some(p => { const m = p.match(/^(EXT|END) (\d+),(\d+)/); return m && +m[2] === tp[0] && +m[3] === tp[1]; }) &&
+             !d.props.some(p => p.indexOf("ITM P " + tp[0] + "," + tp[1]) >= 0),
+           "room " + rid + " teapot tile has no exit/ending/push-item prop (only its own ITM prop)");
+        const mt = matchTpl(dlgText(String(item[it.id].dlg)));
+        ok(!!mt && mt.block.item === "teapot", "room " + rid + " teapot dialog matches a teapot template");
+      }
+    } else {
+      nEmpty++;
+      let hasCat = false, hasTea = false;
+      for (const id in sprite) if (id !== "A" && sprite[id].room === rid && sprite[id].blip === "2") hasCat = true;
+      for (const i of room[rid].items) if (i.id !== "P") hasTea = true;
+      ok(!hasCat && !hasTea, "room " + rid + " is empty (weighted 'none' or no safe spot)");
     }
   }
-  eq(catCount, roomIds.length, "one cat sprite per room");
-  eq(catsWithMeow, catCount, "every cat has the meow BLIP 2");
-  eq(catsWithDlg, catCount, "every cat has its own dialog");
-  const catCols = new Set(), catNames = new Set();
-  for (const id in sprite) {
-    if (id === "A") continue;
-    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0) {
-      catCols.add(sprite[id].col);
-      catNames.add(sprite[id].name);
-    }
-  }
+  eq(nCat + nTea + nEmpty, roomIds.length, "every room classified as cat/teapot/empty");
+  ok(nCat > 0, "some rooms have cats (" + nCat + " of " + roomIds.length + ")");
   ok(catCols.size > 10, "cats flicker in many different colors (" + catCols.size + " distinct)");
-  eq(catNames.size, catCount, "every cat has a different (randomly shuffled) name");
-  // cats jump around: many distinct wall positions within one level
-  const lvl0 = summary.levels[0];
-  const posSet = new Set();
-  for (const id in sprite)
-    if (sprite[id].dlg != null && String(sprite[id].dlg).indexOf("cat") === 0 && summary.rooms[sprite[id].room] && summary.rooms[sprite[id].room].level === 0)
-      posSet.add(sprite[id].x + "," + sprite[id].y);
-  ok(posSet.size > 1, "cats sit at different wall positions within a level (" + posSet.size + " distinct in level 1)");
-  // dialog variants: standard "Hallo! / I'm X." and every 5th asks about another cat
-  let standard = 0, asker = 0;
-  for (let i = 0; i < catCount; i++) {
-    const d = dialog["cat" + i];
-    if (!d) continue;
-    const txt = (d.src || "").replace(/"""/g, "").trim();
-    if (txt.indexOf("Have you seen") >= 0) asker++;
-    else if (txt.indexOf("Hallo!") === 0) standard++;
+  eq(catNames.size, nCat, "every cat has a different (shuffled) name");
+  for (const lvl in catPosByLevel)
+    ok(catPosByLevel[lvl].size > 1 || (catsPerLevel[lvl] || 0) <= 1,
+       "cats at different wall positions within level " + lvl + " (" + catPosByLevel[lvl].size + " distinct, " + (catsPerLevel[lvl] || 0) + " cats)");
+  for (const caps of askerRefs)
+    ok(caps.some(c => catNames.has(c)), "<other-cat> references a cat that really exists (" + caps.join("|") + ")");
+  // weighted distribution: with enough rooms every non-zero-weight variant appears
+  const totalW = blocks.reduce((a, b) => a + b.weight, 0);
+  if (roomIds.length >= totalW * 3) {
+    for (const b of blocks) {
+      const n = b.item === "cat" ? nCat : b.item === "teapot" ? nTea : nEmpty;
+      ok(n > 0, "variant item=" + b.item + " (weight " + b.weight + ") appears at least once (" + n + " rooms)");
+    }
   }
-  ok(standard + asker === catCount, "every cat dialog matches a template (" + (standard + asker) + "/" + catCount + ")");
-  ok(asker > 0, "some cats ask about another cat (" + asker + " of " + catCount + ", weighted by tools/cat_dialogs.txt)");
+  // the win screen references the number of rooms via <rooms>
+  ok(dlgText("win").indexOf(String(summary.num_rooms)) >= 0,
+     "win text mentions the room count <rooms> = " + summary.num_rooms);
 }
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a
@@ -195,7 +259,7 @@ for (let li = 0; li < numLevels; li++) {
   eq(state.room, lvl.start_room, "level " + li + " start room");
   eq(playerPos().join(","), lvl.player_b.join(","), "level " + li + " player start pos");
   for (const t of lvl.trace) {
-    pressKey(t.key);
+    pressMove(t.key);
     if (t.ending) {
       if (li === numLevels - 1) {
         ok(isEnding === true, "after final key of last level, ending triggered (isEnding)");
@@ -221,28 +285,28 @@ console.log("== B2) normal behaviour: stand next to crate, walk away / past, no 
 freshGame(gameData);
 step(); dismissDialogs();
 const freeStart = summary.levels[0].start_room;
-pressKey("right"); // step next to the crate on its left side
+pressMove("right"); // step next to the crate on its left side
 ok(state.room !== freeStart, "stepping next to crate enters STAND room (" + state.room + ")");
 ok(JSON.stringify(summary.rooms[state.room].crates) === JSON.stringify(summary.rooms[freeStart].crates),
    "crate unmoved after stepping next to it");
-pressKey("up");    // walk away
+pressMove("up");    // walk away
 eq(state.room, freeStart, "walked away -> back in FREE room");
-pressKey("down");  // back onto the tile beside the crate
+pressMove("down");  // back onto the tile beside the crate
 ok(state.room !== freeStart, "stepped next to crate again (" + state.room + ")");
-pressKey("down");  // walk past it
+pressMove("down");  // walk past it
 eq(state.room, freeStart, "walked past the crate -> FREE room, no push");
-pressKey("up");    // back next to the crate
+pressMove("up");    // back next to the crate
 ok(state.room !== freeStart, "standing next to crate again (" + state.room + ")");
-pressKey("right"); // press INTO the crate -> push!
+pressMove("right"); // press INTO the crate -> push!
 ok(JSON.stringify(summary.rooms[state.room].crates) !== JSON.stringify(summary.rooms[freeStart].crates),
    "crate moved after pressing into it (room " + state.room + ")");
 
 console.log("== B3) push direction: stand RIGHT of the crate, push LEFT ==");
 freshGame(gameData);
 step(); dismissDialogs();
-for (const k of ["up", "right", "right", "right", "down"]) pressKey(k);
+for (const k of ["up", "right", "right", "right", "down"]) pressMove(k);
 ok(state.room !== freeStart, "standing right of crate (room " + state.room + ")");
-pressKey("left"); // press INTO the crate from the right -> crate must move LEFT
+pressMove("left"); // press INTO the crate from the right -> crate must move LEFT
 eq(playerPos().join(","), "7,7", "after left push player at crate's old tile (7,7)");
 const cratesAfter = summary.rooms[state.room].crates.map(c => c.join(",")).sort();
 eq(JSON.stringify(cratesAfter), JSON.stringify(["6,7", "9,6"]),
@@ -251,8 +315,8 @@ eq(JSON.stringify(cratesAfter), JSON.stringify(["6,7", "9,6"]),
 console.log("== B4) the '@' crate is movable too (push it DOWN off its target) ==");
 freshGame(gameData);
 step(); dismissDialogs();
-for (const k of ["up", "up", "right", "right", "right", "right"]) pressKey(k);
-pressKey("down"); // press INTO the '@' crate -> push it down onto the O target
+for (const k of ["up", "up", "right", "right", "right", "right"]) pressMove(k);
+pressMove("down"); // press INTO the '@' crate -> push it down onto the O target
 eq(playerPos().join(","), "9,6", "after pushing '@' down, player at its old tile (9,6)");
 const cratesAfter2 = summary.rooms[state.room].crates.map(c => c.join(",")).sort();
 eq(JSON.stringify(cratesAfter2), JSON.stringify(["7,7", "9,7"]),
@@ -262,7 +326,7 @@ ok(lastLvl.win_rooms.indexOf(state.room) === -1, "not a win room: target (6,2) i
 
 function playAllLevels() {
   for (let li = 0; li < summary.levels.length; li++)
-    for (const t of summary.levels[li].trace) pressKey(t.key);
+    for (const t of summary.levels[li].trace) pressMove(t.key);
 }
 
 console.log("== win -> restart cycle ==");
@@ -288,7 +352,7 @@ function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 
 const dirs = ["up", "down", "left", "right"];
 for (let i = 0; i < 300; i++) {
   if (isNarrating || isEnding || (dialogBuffer && dialogBuffer.IsActive())) { press(KEY.ok); continue; }
-  pressKey(dirs[Math.floor(rnd() * 4)]);
+  pressMove(dirs[Math.floor(rnd() * 4)]);
   const rid = state.room;
   ok(!!room[rid], "room exists after random step " + i);
   const px = player().x, py = player().y;
@@ -300,7 +364,7 @@ for (let i = 0; i < 300; i++) {
     if (id === "A") continue;
     const s = sprite[id];
     if (s.room !== rid) continue;
-    if (s.dlg != null && String(s.dlg).indexOf("cat") === 0) continue; // cats live ON walls by design
+    if (s.blip === "2") continue; // cats live ON walls by design
     const st = room[rid].tilemap[s.y][s.x];
     ok(st !== wallTile, "crate sprite not inside wall (sprite " + id + ")");
   }
@@ -322,7 +386,7 @@ eq(playerPos().join(","), summary.levels[0].player_b.join(","), "round-tripped p
 for (let li = 0; li < summary.levels.length; li++) {
   const lvl = summary.levels[li];
   for (const t of lvl.trace) {
-    pressKey(t.key);
+    pressMove(t.key);
     if (t.ending && li === summary.levels.length - 1) { ok(isEnding === true, "round-trip: ending triggered"); }
     else { eq(state.room + "@" + playerPos(), t.room + "@" + t.player, "round-trip L" + li + " step " + t.key); }
   }

@@ -32,7 +32,7 @@ To play a generated game: open its `output/<game>/index.html` in a browser (arro
 
 ### Cats
 
-Every generated game has a cat in **every room**: a standard Bitsy cat sprite sitting on a wall tile — a different random wall position in every room (chosen adjacent to floor reachable from the start, so you can always bump it). Bumping into the cat plays the standard Bitsy meow (its own `BLIP 2`, separate from the crate-push blip) and shows one of the dialog templates from `tools/cat_dialogs.txt` — blocks separated by blank lines, each with a `# weight N` header controlling how often it shows up, and placeholders like `<name>` (this cat), `<other-cat>` (another cat that really exists in the game), `<title>`, `<author>`. Each cat is named differently; the names come from `tools/cats.txt`, one per line, shuffled randomly per game but still all unique. Each cat also gets a **random color** from ~56 extra random palette entries, so the cats visibly flicker as you move between rooms.
+Every generated room gets a **content** by a weighted pick from `tools/dialogue.txt` — blocks separated by blank lines, each with a `# weight N` header (relative frequency) and a `# item X` header: `cat` (default) puts a standard Bitsy cat sprite on a wall tile — a different random wall position per room, chosen adjacent to floor reachable from the start, so you can always bump it; bumping plays the standard Bitsy meow (its own `BLIP 2`, separate from the crate-push blip) and shows the block's text. `teapot` places the original Bitsy teapot as an item on a safe reachable floor tile (a tile with no exit/ending on it, so stepping there just picks it up and shows the block's text — in STAND and win rooms every reachable tile carries an exit, so teapots only appear in normal FREE rooms). `none` leaves the room empty. Placeholders in the text: `<name>` (the cat's name), `<other-cat>` (another cat that really exists in the game), `<title>`, `<author>`. Cat names come from `tools/cats.txt`, one per line, shuffled randomly per game but still all unique. Cats and teapots each get a **random color** from ~56 extra random palette entries, so they visibly flicker as you move between rooms.
 
 ### External texts
 
@@ -40,10 +40,12 @@ All in-game texts are external templates in `tools/`, so they can be edited with
 
 | file | used for | placeholders |
 |---|---|---|
-| `tools/start.txt` | the start screen | `<title>`, `<author>` |
-| `tools/end.txt` | the win screen | `<title>`, `<author>` |
-| `tools/cat_dialogs.txt` | cat dialogs (weighted blocks) | `<name>`, `<other-cat>`, `<title>`, `<author>` |
+| `tools/start.txt` | the start screen | `<title>`, `<author>`, `<rooms>` |
+| `tools/end.txt` | the win screen | `<title>`, `<author>`, `<rooms>` |
+| `tools/dialogue.txt` | per-room content + dialog (weighted blocks, `# item cat` / `teapot` / `none`) | `<name>`, `<other-cat>`, `<title>`, `<author>` |
 | `tools/cats.txt` | cat names, one per line | — |
+
+`<rooms>` is the number of Bitsy rooms in the generated game.
 
 ### Colors, figures, sound
 

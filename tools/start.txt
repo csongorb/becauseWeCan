@@ -1,4 +1,4 @@
-This is not a crate
+This is not a crate.
 A Bitsy game by csongorb.
 Based on the
 Puzzle Script game:
