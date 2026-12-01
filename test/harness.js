@@ -208,9 +208,19 @@ if (meta.push_sound) {
       ok(n > 0, "variant item=" + b.item + " (weight " + b.weight + ") appears at least once (" + n + " rooms)");
     }
   }
-  // the win screen references the number of rooms via <rooms>
-  ok(dlgText("win").indexOf(String(summary.num_rooms)) >= 0,
+  // the win screen references the generated counts via <rooms>/<cats>/<teapots>
+  const winTxt = dlgText("win");
+  let nC = 0, nT = 0;
+  for (const rid in summary.rooms) {
+    if (summary.rooms[rid].content === "cat") nC++;
+    if (summary.rooms[rid].content === "teapot") nT++;
+  }
+  ok(winTxt.indexOf("<rooms>") < 0 && winTxt.indexOf("<cats>") < 0 && winTxt.indexOf("<teapots>") < 0,
+     "win text placeholders <rooms>/<cats>/<teapots> all substituted");
+  ok(winTxt.indexOf(String(summary.num_rooms)) >= 0,
      "win text mentions the room count <rooms> = " + summary.num_rooms);
+  ok(winTxt.indexOf(String(nC)) >= 0 && winTxt.indexOf(String(nT)) >= 0,
+     "win text mentions cat/teapot counts <cats>=" + nC + " <teapots>=" + nT);
 }
 // visual consistency: the walkable crate TILES used in STAND rooms must render
 // exactly like the crate SPRITES used in FREE rooms (same art + color), so a

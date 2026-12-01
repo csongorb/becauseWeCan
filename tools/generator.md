@@ -7,7 +7,8 @@ How the generator works.
 | path | what it is |
 |---|---|
 | `tools/generate.py` | the generator: parses a PuzzleScript file (or the built-in tutorial model) into Bitsy game data |
-| `tools/build_html.js` | wraps a build's game data into a standalone playable HTML (like Bitsy's "export game") |
+| `tools/build_html.js` | wraps a build's game data into a standalone playable HTML (like Bitsy's "export game"); run once per output folder: `node tools/build_html.js output/<game>` |
+| `tools/render_map.py` | draws a build's Bitsy room graph as one SVG per level: `output/<game>/map_level<N>.svg` — generative-art style: force-directed layout (positions from connectivity only), fixed-size dots, no room numbers, small level thumbnail in the header. Colors: green = can still reach a win room (drawn over the pale red dead rooms/edges), one straight-segment blue polyline = solution route (start room → win room), gold = win rooms, orange dot = start room. Flags: `--columns` (old BFS-depth layout), `--labels` (add room ids) |
 | `games/` | example PuzzleScript inputs: `sokoban_basic.txt` (2-level sokoban by David Skinner), `my_game.txt` (PuzzleScript's default editor game), `script_o_flick_o_ban.txt` (by csongorb) |
 | `output/` | one folder per generated game (`sokoban_basic/`, `my_game/`, …), each with `<game name>.bitsy` (the Bitsy game data — upload this to Bitsy), `index.html` (play directly, e.g. on GitHub Pages) and `summary.json` (the room/state graph + a solution) |
 | `test/` | test suite: `harness.js` (runs the real Bitsy engine headless against a build), `collision_test.js` + `gen_collision.py` (push-collision regression, fixture in `test/fixtures/collision/`), `load_engine.js` (shared engine loader), `build_smoke.js` (real-browser smoke page) |
@@ -40,12 +41,12 @@ All in-game texts are external templates in `tools/`, so they can be edited with
 
 | file | used for | placeholders |
 |---|---|---|
-| `tools/start.txt` | the start screen | `<title>`, `<author>`, `<rooms>` |
-| `tools/end.txt` | the win screen | `<title>`, `<author>`, `<rooms>` |
+| `tools/start.txt` | the start screen | `<title>`, `<author>`, `<rooms>`, `<cats>`, `<teapots>` |
+| `tools/end.txt` | the win screen | `<title>`, `<author>`, `<rooms>`, `<cats>`, `<teapots>` |
 | `tools/dialogue.txt` | per-room content + dialog (weighted blocks, `# item cat` / `teapot` / `none`) | `<name>`, `<other-cat>`, `<title>`, `<author>` |
 | `tools/cats.txt` | cat names, one per line | — |
 
-`<rooms>` is the number of Bitsy rooms in the generated game.
+`<rooms>`, `<cats>`, `<teapots>` are the counts of rooms, cat-rooms and teapot-rooms in the generated game.
 
 ### Colors, figures, sound
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="573" height="713" viewBox="0 0 573 713">
+<rect width="100%" height="100%" fill="#0d0d12"/>
+<defs><marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4cc96a"/></marker><marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a84848"/></marker></defs>
+<text x="30" y="20" fill="#ffffff" font-family="monospace" font-size="13">script_o_flick_o_ban — level 1 — 5 rooms, 4 alive / 1 dead</text>
+<circle cx="34" cy="36" r="4" fill="#4cc96a"/>
+<text x="58" y="40" fill="#ccccd4" font-family="monospace" font-size="10">alive</text>
+<circle cx="118" cy="36" r="4" fill="#a84848"/>
+<text x="142" y="40" fill="#ccccd4" font-family="monospace" font-size="10">dead</text>
+<circle cx="196" cy="36" r="4" fill="#4da3ff"/>
+<text x="220" y="40" fill="#ccccd4" font-family="monospace" font-size="10">solution</text>
+<circle cx="298" cy="36" r="4" fill="#ffd700"/>
+<text x="322" y="40" fill="#ccccd4" font-family="monospace" font-size="10">win</text>
+<circle cx="370" cy="36" r="4" fill="#ff9f1c"/>
+<text x="394" y="40" fill="#ccccd4" font-family="monospace" font-size="10">start</text>
+<line x1="30" y1="58" x2="52" y2="58" stroke="#4cc96a" stroke-width="1.2"/>
+<text x="58" y="62" fill="#ccccd4" font-family="monospace" font-size="10">connection</text>
+<line x1="145" y1="58" x2="167" y2="58" stroke="#a84848" stroke-width="1.2"/>
+<text x="173" y="62" fill="#ccccd4" font-family="monospace" font-size="10">into dead</text>
+<line x1="253" y1="58" x2="275" y2="58" stroke="#4da3ff" stroke-width="2.4" stroke-linecap="butt"/>
+<text x="281" y="62" fill="#ccccd4" font-family="monospace" font-size="10">solution route</text>
+<rect x="503" y="8" width="8" height="8" fill="#9a9aa5"/>
+<rect x="511" y="8" width="8" height="8" fill="#9a9aa5"/>
+<rect x="519" y="8" width="8" height="8" fill="#9a9aa5"/>
+<rect x="527" y="8" width="8" height="8" fill="#9a9aa5"/>
+<rect x="535" y="8" width="8" height="8" fill="#9a9aa5"/>
+<rect x="503" y="16" width="8" height="8" fill="#9a9aa5"/>
+<rect x="511" y="16" width="8" height="8" fill="#4da3ff"/>
+<rect x="519" y="16" width="8" height="8" fill="#d89a3a"/>
+<rect x="527" y="16" width="8" height="8" fill="#d84a4a"/>
+<rect x="535" y="16" width="8" height="8" fill="#9a9aa5"/>
+<rect x="503" y="24" width="8" height="8" fill="#9a9aa5"/>
+<rect x="511" y="24" width="8" height="8" fill="#1c1c22"/>
+<rect x="519" y="24" width="8" height="8" fill="#1c1c22"/>
+<rect x="527" y="24" width="8" height="8" fill="#1c1c22"/>
+<rect x="535" y="24" width="8" height="8" fill="#9a9aa5"/>
+<rect x="503" y="32" width="8" height="8" fill="#9a9aa5"/>
+<rect x="511" y="32" width="8" height="8" fill="#9a9aa5"/>
+<rect x="519" y="32" width="8" height="8" fill="#9a9aa5"/>
+<rect x="527" y="32" width="8" height="8" fill="#9a9aa5"/>
+<rect x="535" y="32" width="8" height="8" fill="#9a9aa5"/>
+<rect x="503" y="8" width="40" height="32" fill="none" stroke="#3a3a46"/>
+<g transform="translate(0,92)">
+<rect x="36" y="36" width="501" height="525" fill="none" stroke="#23232c"/>
+<line x1="46.3" y1="218.1" x2="261.7" y2="45.9" stroke="#a84848" stroke-width="0.6" stroke-opacity="0.2"/>
+<line x1="274.6" y1="483.7" x2="46.0" y2="222.2" stroke="#4cc96a" stroke-width="0.8" stroke-opacity="0.18"/>
+<circle cx="264.1" cy="44.0" r="3.0" fill="#a84848" fill-opacity="0.45"/>
+<circle cx="529.5" cy="547.1" r="4.5" fill="#ffd700" fill-opacity="0.95"/>
+<circle cx="276.6" cy="486.0" r="4.0" fill="#ff9f1c" fill-opacity="1.0"/>
+<circle cx="44.0" cy="219.9" r="3.0" fill="#4cc96a" fill-opacity="0.95"/>
+<circle cx="404.1" cy="523.6" r="3.0" fill="#4da3ff" fill-opacity="0.95"/>
+<path d="M 276.6 486.0 L 404.1 523.6 L 529.5 547.1" fill="none" stroke="#4da3ff" stroke-width="2.0" stroke-linejoin="miter" stroke-opacity="0.85"/>
+</g>
+</svg>

@@ -1,5 +1,7 @@
-You win!
-You made it through <rooms> rooms.
+You found the exit
+through a maze of <rooms> rooms,
+with <cats> cats 
+and <teapots> teapots.
 
 Based on:
 <title>

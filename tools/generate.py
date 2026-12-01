@@ -885,22 +885,20 @@ def simulate_level(plan, max_keys=400):
 # --------------------------------------------------------------------------
 # emission
 # --------------------------------------------------------------------------
-def start_screen_text(model, num_rooms=0):
-    # start screen text lives in tools/start.txt (placeholders: <title>, <author>, <rooms>)
-    return render_template(load_template("start.txt"), {
-        "title": model["title"],
-        "author": model.get("author", ""),
-        "rooms": num_rooms,
-    })
+def start_screen_text(model, stats=None):
+    # start screen text lives in tools/start.txt
+    # placeholders: <title>, <author>, <rooms>, <cats>, <teapots>
+    m = {"title": model["title"], "author": model.get("author", "")}
+    m.update(stats or {})
+    return render_template(load_template("start.txt"), m)
 
 
-def win_screen_text(model, num_rooms=0):
-    # win screen text lives in tools/end.txt (placeholders: <title>, <author>, <rooms>)
-    return render_template(load_template("end.txt"), {
-        "title": model["title"],
-        "author": model.get("author", ""),
-        "rooms": num_rooms,
-    })
+def win_screen_text(model, stats=None):
+    # win screen text lives in tools/end.txt
+    # placeholders: <title>, <author>, <rooms>, <cats>, <teapots>
+    m = {"title": model["title"], "author": model.get("author", "")}
+    m.update(stats or {})
+    return render_template(load_template("end.txt"), m)
 
 
 def win_prop_tiles(room):
@@ -946,8 +944,6 @@ def emit(model):
         sid = letters(sprite_counter[0])
         sprite_counter[0] += 1
         return sid
-
-    num_rooms = sum(len(p["rooms"]) for p in plans)
 
     item_counter = [0]  # item ids for the teapots (SPR and ITM ids are separate namespaces)
 
@@ -1019,10 +1015,17 @@ def emit(model):
             else:
                 room["dlg_text"] = ""
 
+    # template stats for the start/win screens: counts of rooms, cat rooms, teapot rooms
+    stats = {
+        "rooms": sum(len(p["rooms"]) for p in plans),
+        "cats": sum(1 for p in plans for r in p["rooms"].values() if r.get("content") == "cat"),
+        "teapots": sum(1 for p in plans for r in p["rooms"].values() if r.get("content") == "teapot"),
+    }
+
     out = []
     # multi-line title (start screen)
     out.append('"""')
-    out.append(start_screen_text(model, num_rooms))
+    out.append(start_screen_text(model, stats))
     out.append('"""')
     out.append("")
     out.append("# BITSY VERSION 8.15")
@@ -1200,7 +1203,7 @@ def emit(model):
 
     out.append("DLG win")
     out.append('"""')
-    out.append(win_screen_text(model, num_rooms))
+    out.append(win_screen_text(model, stats))
     out.append('"""')
     out.append("NAME win dialog")
     out.append("")
