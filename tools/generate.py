@@ -818,12 +818,22 @@ def plan_level(lv, li, num_levels, counter):
                 q.append((p[0] + dx, p[1] + dy))
         room["tea_cands"] = cands
 
+    # If the player starts ON a push-from tile (e.g. "#P*O#"), start directly in
+    # the STAND room for that tile: the very first keypress toward the crate then
+    # already pushes it (exactly like in PuzzleScript), instead of a blocked move
+    # that merely steps into the STAND room first.
+    start_S = lv.start_state
+    if start_S not in win_set and lv.player in pushfrom[start_S]:
+        start_room = room_of[("stand", start_S, lv.player)]
+    else:
+        start_room = room_of[("free", start_S)]
+
     return {
         "lv": lv, "li": li, "states": states, "transitions": transitions,
         "wins": wins, "solution": solution, "pushfrom": pushfrom,
         "room_of": room_of, "rooms": rooms, "ox": ox, "oy": oy, "B": B,
         "player_b": B(lv.player),
-        "start_room": room_of[("free", lv.start_state)],
+        "start_room": start_room,
         "win_rooms": [room_of[("free", S)] for S in wins],
     }
 

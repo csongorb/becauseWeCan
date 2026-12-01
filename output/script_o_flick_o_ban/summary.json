@@ -3160,7 +3160,7 @@
     "#...#",
     "#####"
    ],
-   "start_room": "0",
+   "start_room": "2",
    "win_rooms": [
     "4"
    ],
@@ -3168,19 +3168,9 @@
     "right"
    ],
    "solution_keys": [
-    "up",
     "right"
    ],
    "trace": [
-    {
-     "key": "up",
-     "room": "2",
-     "player": [
-      6,
-      7
-     ],
-     "ending": false
-    },
     {
      "key": "right",
      "room": "4",
