@@ -161,6 +161,45 @@ def force_layout(node_ids, width, height, sol_set, iters=130, seed=42):
     return pos
 
 
+def de_overlap(pos, pair_list, width, height, thresh=4.0, passes=3):
+    """Push nodes off foreign edge segments: no dot should sit ON an existing
+    path. Grid-bucketed segment lookup, a few relaxation passes."""
+    cell = 16
+    for _ in range(passes):
+        grid = {}
+        segs = []
+        for a, b in pair_list:
+            if a not in pos or b not in pos:
+                continue
+            x1, y1 = pos[a]
+            x2, y2 = pos[b]
+            segs.append((a, b, x1, y1, x2, y2))
+            for gx in range(int(min(x1, x2)) // cell, int(max(x1, x2)) // cell + 1):
+                for gy in range(int(min(y1, y2)) // cell, int(max(y1, y2)) // cell + 1):
+                    grid.setdefault((gx, gy), []).append(len(segs) - 1)
+        for rid, p in pos.items():
+            x, y = p
+            cx, cy = int(x) // cell, int(y) // cell
+            pushx = pushy = 0.0
+            for gx in (cx - 1, cx, cx + 1):
+                for gy in (cy - 1, cy, cy + 1):
+                    for si in grid.get((gx, gy), ()):
+                        a, b, x1, y1, x2, y2 = segs[si]
+                        if a == rid or b == rid:
+                            continue
+                        dx, dy = x2 - x1, y2 - y1
+                        L2 = dx * dx + dy * dy
+                        t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / L2))
+                        px, py = x1 + t * dx, y1 + t * dy
+                        d = math.sqrt((x - px) ** 2 + (y - py) ** 2)
+                        if 1e-6 < d < thresh:
+                            pushx += (x - px) / d * (thresh - d)
+                            pushy += (y - py) / d * (thresh - d)
+            if pushx or pushy:
+                p[0] = min(max(p[0] + pushx, 1), width - 1)
+                p[1] = min(max(p[1] + pushy, 1), height - 1)
+
+
 def column_layout(node_ids, start):
     depth = {start: 0}
     q = deque([start])
@@ -192,7 +231,8 @@ C_START = "#ff9f1c"     # orange dot
 
 MARGIN, TITLE_H = 30, 30
 NW, NH = 74, 22  # node box for --columns mode
-LEGEND_H = 92
+# header must fit the tallest level thumbnail so it never covers graph paths
+LEGEND_H = max(92, 8 + max(len(lv["grid"]) for lv in levels) * 8 + 16)
 ICON = 8         # px per level cell in the thumbnail
 
 # thumbnail colors for the PuzzleScript level grid
@@ -245,13 +285,12 @@ def render_level(li, lv, pos, w, h, out_path):
         os.path.basename(OUT), li + 1, (name + " ") if name else "", len(pos), len(pos) - n_dead, n_dead)
     S.append('<text x="%d" y="20" fill="#ffffff" font-family="monospace" font-size="13">%s</text>'
              % (MARGIN, esc(title)))
-    legend_row(40, [("dot", C_ALIVE, "alive"), ("dot", C_DEAD, "dead"),
-                    ("dot", C_SOL, "solution"), ("dot", C_WIN, "win"), ("dot", C_START, "start")])
-    legend_row(62, [("line", C_ALIVE, "connection"), ("line", C_DEAD, "into dead"),
-                    ("thickline", C_SOL, "solution route")])
-    # small level thumbnail, top right
+    legend_row(40, [("dot", C_START, "start"), ("dot", C_WIN, "win"),
+                    ("dot", C_ALIVE, "alive"), ("dot", C_DEAD, "dead"), ("dot", C_SOL, "solution")])
+    # small level thumbnail, top right — right edge aligned with the frame's right edge
     if lv.get("grid"):
-        S += draw_level_icon(lv["grid"], total_w - MARGIN - len(lv["grid"][0]) * ICON, 8)
+        gw = len(lv["grid"][0]) * ICON
+        S += draw_level_icon(lv["grid"], w - 6 - gw, 8)
 
     S.append('<g transform="translate(0,%d)">' % LEGEND_H)
     if not COLUMNS:
@@ -333,7 +372,7 @@ def render_level(li, lv, pos, w, h, out_path):
         node_order = sorted(pos.keys(), key=lambda r: (0 if r in dead else 1, r not in win_rooms))
         for rid in node_order:
             x, y = pos[rid]
-            r = 4.5 if rid in win_rooms else 3.0
+            r = 3.0   # win rooms keep the same dot size, only the color differs
             if rid in win_rooms:
                 fill = C_WIN
             elif rid in sol_nodes:
@@ -378,13 +417,16 @@ for li, lv in enumerate(levels):
     else:
         side = min(2600, max(700, int(95 * math.sqrt(n))))
         lp = force_layout(lvl_rooms, side, side, sol_pairs, seed=1000 + li)
+        lvl_set = set(lvl_rooms)
+        de_overlap(lp, [p for p in pairs if p[0] in lvl_set and p[1] in lvl_set], side, side)
         xs = [p[0] for p in lp.values()]
         ys = [p[1] for p in lp.values()]
         x0, y0 = min(xs), min(ys)
         bw, bh = max(max(xs) - x0, 1), max(max(ys) - y0, 1)
         pos = {rid: (MARGIN + 14 + (lp[rid][0] - x0), TITLE_H + 14 + (lp[rid][1] - y0))
                for rid in lvl_rooms}
-        w = MARGIN * 2 + 28 + bw
+        gw = len(lv["grid"][0]) * ICON
+        w = MARGIN * 2 + 28 + max(bw, gw)
         h = TITLE_H + 28 + bh + MARGIN
     out_path = os.path.join(OUT, "map_level%d.svg" % (li + 1))
     tw, th, size = render_level(li, lv, pos, w, h, out_path)

@@ -21,7 +21,7 @@ Hallo!
 I'm <name>.
 Have you seen <other-cat>?
 
-# weight 2
+# weight 3
 # item teapot
 You found a nice warm cup of tea.
 
