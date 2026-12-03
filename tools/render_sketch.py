@@ -323,7 +323,7 @@ with open(os.path.join(SKETCH, "data.js"), "w") as f:
 # per-project entry point: a tiny page that redirects to the ONE shared sketch
 PER_GAME_INDEX = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>%(game)s — room graph</title>
-<meta http-equiv="refresh" content="0; url=../../../sketch/?game=%(game)s">
+<meta http-equiv="refresh" content="0; url=../../../sketch/index.html?game=%(game)s">
 </head><body style="background:#0d0d12;color:#ccccd4;font-family:monospace">
 loading %(game)s — redirecting to the shared sketch…
 </body></html>

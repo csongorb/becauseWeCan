@@ -96,7 +96,7 @@ Walking away instead? In STAND(S,T) any other direction just takes you back to F
 
 And when two crates touch the same tile `T` (the `xxpcx`/`xxcxx` case), each crate cell in STAND(S,T) is its own tile, so the direction you press picks which crate moves (regression-tested in `test/collision_test.js`).
 
-Room count: per state, 1 FREE room + 1 STAND room per push-from tile. The generator enumerates every reachable crate position, so rooms add up fast — the 2-level example game has 5176 of them. `output/<game>/summary.json` lists them all. (Winning is a separate, tiny matter: a room where every crate is on its target just shows the win screen on the next keypress — see "Winning and level flow" below.)
+Room count: per state, 1 FREE room + 1 STAND room per push-from tile. The generator enumerates every reachable crate position, so rooms add up fast — the 2-level example game has 5176 of them before pruning. Since crates are solid sprites in FREE rooms, they can wall off a floor tile, so an exit on that tile could never fire and whole pockets of rooms could be unreachable in Bitsy even though PuzzleScript can reach the state. After planning, the generator therefore runs an engine-accurate BFS over (room, tile) states and prunes everything unreachable — dead rooms AND dead exits — so the emitted graph (and the maps/sketch built from it) contains only what can actually be played; the example game ends up with 4902 rooms. `output/<game>/summary.json` lists them all. (Winning is a separate, tiny matter: a room where every crate is on its target just shows the win screen on the next keypress — see "Winning and level flow" below.)
 
 ### Why the floor is flat and crates are hollow
 

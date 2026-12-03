@@ -4,6 +4,10 @@
 // fixed exit per tile, so pushing RIGHT pushed the bottom crate DOWN.
 // New design: in the STAND room each adjacent crate is a walkable tile with
 // its own exit, so each direction pushes the correct crate.
+//
+// Since the "first push must register" fix, the player STARTS in the STAND
+// room when their tile is a push-from tile (like "#P*O#"), so the very first
+// keypress toward a crate already pushes it -- exactly like PuzzleScript.
 // Run:  python3 test/gen_collision.py && node test/collision_test.js
 const fs = require("fs");
 const path = require("path");
@@ -39,35 +43,31 @@ const downCrate = [pb[0], pb[1] + 1];   // crate below the player
 ok(crates0.some(c => c[0] === rightCrate[0] && c[1] === rightCrate[1]), "there is a crate right of the player");
 ok(crates0.some(c => c[0] === downCrate[0] && c[1] === downCrate[1]), "there is a crate below the player");
 
-console.log("-- push RIGHT: right crate must move right, bottom crate untouched --");
-pressKey("right"); // blocked by crate sprite in FREE -> exit on push-from tile -> STAND room
-eq(playerPos().join(","), pb.join(","), "still on push-from tile after first right (STAND room)");
-pressKey("right"); // enter the right crate's tile -> push right
-eq(playerPos().join(","), rightCrate.join(","), "player at right crate's old tile");
+console.log("-- push RIGHT: the very first right already pushes; right crate must move right, bottom crate untouched --");
+pressKey("right"); // player starts ON the push-from tile (STAND room) -> push fires immediately
+eq(playerPos().join(","), rightCrate.join(","), "player at right crate's old tile after ONE right");
 eq(cratesOf(state.room), withCrateMoved(crates0, rightCrate, [rightCrate[0] + 1, rightCrate[1]]),
    "right crate moved RIGHT, bottom crate untouched");
 
 console.log("-- reload, push DOWN: bottom crate must move down, right crate untouched --");
 freshGame(gameData);
 step(); dismissDialogs();
-pressKey("down");  // -> STAND room
 pressKey("down");  // enter the bottom crate's tile -> push down
-eq(playerPos().join(","), downCrate.join(","), "player at bottom crate's old tile");
+eq(playerPos().join(","), downCrate.join(","), "player at bottom crate's old tile after ONE down");
 eq(cratesOf(state.room), withCrateMoved(crates0, downCrate, [downCrate[0], downCrate[1] + 1]),
    "bottom crate moved DOWN, right crate untouched");
 
-console.log("-- blocked move while on the push-from tile must NOT push (old bug) --");
+console.log("-- walking away from the crates must NOT push (normal behaviour) --");
 freshGame(gameData);
 step(); dismissDialogs();
-// player starts ON the push-from tile (7,7); pressing into the crate below is
-// a blocked move -> in the OLD design this fired the push exit on that tile
-pressKey("down");
-eq(cratesOf(state.room), crates0.map(c => c.join(",")).sort().join("|"), "no crate moved by blocked move on push-from tile");
-eq(playerPos().join(","), pb.join(","), "player unmoved");
-ok(state.room !== start, "blocked move routed to STAND room (standing), not a push: room " + state.room);
-// walking away from the STAND room works and still doesn't push
+// from the STAND room, up is a plain floor neighbor -> exit back to the FREE room, no push
 pressKey("up");
-eq(cratesOf(state.room), crates0.map(c => c.join(",")).sort().join("|"), "still no push after walking away");
+eq(cratesOf(state.room), crates0.map(c => c.join(",")).sort().join("|"), "no crate moved by walking away");
+eq(playerPos().join(","), [pb[0], pb[1] - 1].join(","), "player walked up");
+// step back onto the push-from tile -> STAND room again, still no push
+pressKey("down");
+eq(cratesOf(state.room), crates0.map(c => c.join(",")).sort().join("|"), "no push when stepping next to a crate");
+eq(playerPos().join(","), pb.join(","), "player back on the push-from tile (STAND room)");
 
 console.log("");
 console.log(checks + " checks, " + failures + " failures");

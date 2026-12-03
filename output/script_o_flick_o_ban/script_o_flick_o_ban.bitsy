@@ -187,7 +187,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 1 free crates (3,1)
-EXT 8,7 5 5,7
 EXT 6,7 5 5,7
 EXT 7,7 5 5,7
 EXT 7,8 5 5,7
@@ -470,6 +469,7 @@ EXT 6,8 17 6,8
 EXT 6,6 18 6,6
 EXT 7,7 19 7,7
 EXT 5,7 20 5,7
+ITM b 4,8
 PAL 0
 
 ROOM 17
@@ -840,7 +840,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 2 free crates (3,3)
 EXT 7,8 33 7,8
 EXT 5,8 34 5,8
-ITM b 9,8
+ITM c 8,7
 PAL 0
 
 ROOM 33
@@ -909,7 +909,6 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 2 free crates (5,3)
 EXT 9,8 36 9,8
 EXT 7,8 37 7,8
-ITM c 7,6
 PAL 0
 
 ROOM 36
@@ -1254,6 +1253,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 2 free crates (2,3)
 EXT 6,8 51 6,8
 EXT 4,8 52 4,8
+ITM d 4,7
 PAL 0
 
 ROOM 51
@@ -1434,73 +1434,6 @@ EXT 4,7 64 4,7
 EXT 5,6 56 5,6
 PAL 0
 
-ROOM 59
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,c,a,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-NAME Level 2 free crates (7,2)
-EXT 10,8 60 10,8
-EXT 10,6 61 10,6
-ITM d 9,7
-PAL 0
-
-ROOM 60
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,c,d,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-NAME Level 2 stand at (7,3) crates (7,2)
-EXT 10,7 63 10,7
-EXT 9,8 59 9,8
-PAL 0
-
-ROOM 61
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,c,d,b,f,f,f,f
-f,f,f,b,a,a,a,a,a,a,a,b,f,f,f,f
-f,f,f,b,b,b,b,b,b,b,b,b,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
-NAME Level 2 stand at (7,1) crates (7,2)
-EXT 10,7 65 10,7
-EXT 9,6 59 9,6
-PAL 0
-
 ROOM 62
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
@@ -1579,6 +1512,7 @@ f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f
 NAME Level 2 free crates (7,3)
+ITM e 4,6
 PAL 0
 
 TIL f
@@ -1948,7 +1882,7 @@ SPR t
 11111111
 11111111
 00111110
-POS 59 10,7
+POS 62 4,6
 BGC *
 COL 1
 NAME crate
@@ -1962,7 +1896,7 @@ SPR u
 11111111
 11111111
 00111110
-POS 62 4,6
+POS 63 10,6
 BGC *
 COL 1
 NAME crate
@@ -1976,7 +1910,7 @@ SPR v
 11111111
 11111111
 00111110
-POS 63 10,6
+POS 64 4,8
 BGC *
 COL 1
 NAME crate
@@ -1990,26 +1924,12 @@ SPR w
 11111111
 11111111
 00111110
-POS 64 4,8
-BGC *
-COL 1
-NAME crate
-
-SPR x
-00111110
-00111110
-11111111
-11111111
-11111111
-11111111
-11111111
-00111110
 POS 65 10,8
 BGC *
 COL 1
 NAME crate
 
-SPR y
+SPR x
 00000000
 00000000
 01010001
@@ -2025,22 +1945,6 @@ DLG dlg0
 COL 9
 NAME Plum Felix
 
-SPR z
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 4 9,7
-BGC *
-BLIP 2
-DLG dlg1
-COL 51
-NAME Sage Chloe
-
 ITM a
 00000000
 00000000
@@ -2051,11 +1955,11 @@ ITM a
 00011000
 00000000
 BGC *
-DLG dlg2
-COL 33
+DLG dlg1
+COL 51
 NAME tea
 
-SPR aa
+SPR y
 00000000
 00000000
 01010001
@@ -2067,27 +1971,11 @@ SPR aa
 POS 6 3,8
 BGC *
 BLIP 2
-DLG dlg3
-COL 22
-NAME Noodle Wiggle
+DLG dlg2
+COL 33
+NAME Sage Chloe
 
-SPR ab
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 7 3,8
-BGC *
-BLIP 2
-DLG dlg4
-COL 36
-NAME Dusty Tabby V
-
-SPR ac
+SPR z
 00000000
 00000000
 01010001
@@ -2099,11 +1987,27 @@ SPR ac
 POS 8 5,9
 BGC *
 BLIP 2
-DLG dlg5
-COL 24
-NAME Mango Paws VII
+DLG dlg3
+COL 22
+NAME Noodle Wiggle
 
-SPR ad
+SPR aa
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 9 3,8
+BGC *
+BLIP 2
+DLG dlg4
+COL 36
+NAME Dusty Tabby V
+
+SPR ab
 00000000
 00000000
 01010001
@@ -2115,59 +2019,27 @@ SPR ad
 POS 10 4,5
 BGC *
 BLIP 2
+DLG dlg5
+COL 24
+NAME Mango Paws VII
+
+SPR ac
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 12 9,5
+BGC *
+BLIP 2
 DLG dlg6
 COL 42
 NAME Inky Moggy
 
-SPR ae
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 11 5,9
-BGC *
-BLIP 2
-DLG dlg7
-COL 36
-NAME Ube Cato II
-
-SPR af
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 13 3,6
-BGC *
-BLIP 2
-DLG dlg8
-COL 54
-NAME Hazel Potato
-
-SPR ag
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 14 11,7
-BGC *
-BLIP 2
-DLG dlg9
-COL 51
-NAME Quince Purr
-
-SPR ah
+SPR ad
 00000000
 00000000
 01010001
@@ -2179,169 +2051,9 @@ SPR ah
 POS 15 6,5
 BGC *
 BLIP 2
-DLG dlg10
-COL 25
-NAME Ziggy Loaf
-
-SPR ai
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 17 3,6
-BGC *
-BLIP 2
-DLG dlg11
-COL 18
-NAME Fennel Nap VII
-
-SPR aj
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 19 5,9
-BGC *
-BLIP 2
-DLG dlg12
-COL 19
-NAME Pickle Sprite
-
-SPR ak
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 20 4,5
-BGC *
-BLIP 2
-DLG dlg13
-COL 35
-NAME Maple Moggy III
-
-SPR al
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 21 4,9
-BGC *
-BLIP 2
-DLG dlg14
-COL 47
-NAME Ginger Cato
-
-SPR am
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 22 11,7
-BGC *
-BLIP 2
-DLG dlg15
-COL 28
-NAME Naan Feline
-
-SPR an
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 24 8,9
-BGC *
-BLIP 2
-DLG dlg16
-COL 7
-NAME Onion Tom
-
-SPR ao
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 28 4,5
-BGC *
-BLIP 2
-DLG dlg17
-COL 34
-NAME Fig Chonk
-
-SPR ap
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 29 5,9
-BGC *
-BLIP 2
-DLG dlg18
-COL 42
-NAME Yuzu Simba
-
-SPR aq
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 30 6,5
-BGC *
-BLIP 2
-DLG dlg19
-COL 8
-NAME Ziti Oliver
-
-SPR ar
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 31 4,5
-BGC *
-BLIP 2
-DLG dlg20
-COL 28
-NAME Gnocchi Nap
+DLG dlg7
+COL 36
+NAME Ube Cato II
 
 ITM b
 00000000
@@ -2353,11 +2065,11 @@ ITM b
 00011000
 00000000
 BGC *
-DLG dlg21
-COL 25
+DLG dlg8
+COL 54
 NAME tea
 
-SPR as
+SPR ae
 00000000
 00000000
 01010001
@@ -2366,14 +2078,14 @@ SPR as
 01111100
 00111100
 00100100
-POS 33 11,8
+POS 19 5,9
 BGC *
 BLIP 2
-DLG dlg22
-COL 12
-NAME Ash Garfield VI
+DLG dlg9
+COL 51
+NAME Hazel Potato
 
-SPR at
+SPR af
 00000000
 00000000
 01010001
@@ -2382,12 +2094,124 @@ SPR at
 01111100
 00111100
 00100100
-POS 34 4,9
+POS 20 4,5
 BGC *
 BLIP 2
-DLG dlg23
-COL 45
-NAME Pesto Puss
+DLG dlg10
+COL 25
+NAME Quince Purr
+
+SPR ag
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 21 4,9
+BGC *
+BLIP 2
+DLG dlg11
+COL 18
+NAME Ziggy Loaf
+
+SPR ah
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 23 7,9
+BGC *
+BLIP 2
+DLG dlg12
+COL 19
+NAME Fennel Nap VII
+
+SPR ai
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 26 8,5
+BGC *
+BLIP 2
+DLG dlg13
+COL 35
+NAME Pickle Sprite
+
+SPR aj
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 27 4,9
+BGC *
+BLIP 2
+DLG dlg14
+COL 47
+NAME Maple Moggy III
+
+SPR ak
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 28 4,5
+BGC *
+BLIP 2
+DLG dlg15
+COL 28
+NAME Ginger Cato
+
+SPR al
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 29 5,9
+BGC *
+BLIP 2
+DLG dlg16
+COL 7
+NAME Naan Feline
+
+SPR am
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 31 4,5
+BGC *
+BLIP 2
+DLG dlg17
+COL 34
+NAME Onion Tom
 
 ITM c
 00000000
@@ -2399,11 +2223,43 @@ ITM c
 00011000
 00000000
 BGC *
-DLG dlg24
-COL 8
+DLG dlg18
+COL 42
 NAME tea
 
-SPR au
+SPR an
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 35 11,8
+BGC *
+BLIP 2
+DLG dlg19
+COL 8
+NAME Fig Chonk
+
+SPR ao
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 36 7,5
+BGC *
+BLIP 2
+DLG dlg20
+COL 28
+NAME Yuzu Simba
+
+SPR ap
 00000000
 00000000
 01010001
@@ -2415,11 +2271,11 @@ SPR au
 POS 37 8,5
 BGC *
 BLIP 2
-DLG dlg25
-COL 33
-NAME Noodle Oliver
+DLG dlg21
+COL 25
+NAME Ziti Oliver
 
-SPR av
+SPR aq
 00000000
 00000000
 01010001
@@ -2431,27 +2287,11 @@ SPR av
 POS 38 5,9
 BGC *
 BLIP 2
-DLG dlg26
-COL 59
-NAME Dill Goblin VII
+DLG dlg22
+COL 12
+NAME Gnocchi Nap
 
-SPR aw
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 39 5,5
-BGC *
-BLIP 2
-DLG dlg27
-COL 37
-NAME Quinoa Claw
-
-SPR ax
+SPR ar
 00000000
 00000000
 01010001
@@ -2463,11 +2303,11 @@ SPR ax
 POS 40 6,5
 BGC *
 BLIP 2
-DLG dlg28
-COL 15
-NAME Vesper Tabby
+DLG dlg23
+COL 45
+NAME Ash Garfield VI
 
-SPR ay
+SPR as
 00000000
 00000000
 01010001
@@ -2479,27 +2319,11 @@ SPR ay
 POS 41 6,5
 BGC *
 BLIP 2
-DLG dlg29
-COL 51
-NAME Beans Smokey
+DLG dlg24
+COL 8
+NAME Pesto Puss
 
-SPR az
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 42 7,5
-BGC *
-BLIP 2
-DLG dlg30
-COL 18
-NAME Inky Milo VIII
-
-SPR ba
+SPR at
 00000000
 00000000
 01010001
@@ -2511,11 +2335,27 @@ SPR ba
 POS 44 8,9
 BGC *
 BLIP 2
-DLG dlg31
-COL 55
-NAME Keks Leo
+DLG dlg25
+COL 33
+NAME Noodle Oliver
 
-SPR bb
+SPR au
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 45 3,8
+BGC *
+BLIP 2
+DLG dlg26
+COL 59
+NAME Dill Goblin VII
+
+SPR av
 00000000
 00000000
 01010001
@@ -2527,11 +2367,11 @@ SPR bb
 POS 46 4,5
 BGC *
 BLIP 2
-DLG dlg32
-COL 40
-NAME Cocoa Mittens VIII
+DLG dlg27
+COL 37
+NAME Quinoa Claw
 
-SPR bc
+SPR aw
 00000000
 00000000
 01010001
@@ -2543,11 +2383,11 @@ SPR bc
 POS 47 3,6
 BGC *
 BLIP 2
-DLG dlg33
-COL 30
-NAME Mochi Furball VII
+DLG dlg28
+COL 15
+NAME Vesper Tabby
 
-SPR bd
+SPR ax
 00000000
 00000000
 01010001
@@ -2559,11 +2399,11 @@ SPR bd
 POS 48 8,9
 BGC *
 BLIP 2
-DLG dlg34
-COL 30
-NAME Udon Snoot
+DLG dlg29
+COL 51
+NAME Beans Smokey
 
-SPR be
+SPR ay
 00000000
 00000000
 01010001
@@ -2572,108 +2412,12 @@ SPR be
 01111100
 00111100
 00100100
-POS 50 4,5
+POS 49 10,5
 BGC *
 BLIP 2
-DLG dlg35
-COL 53
-NAME Zest Wiggle
-
-SPR bf
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 51 9,9
-BGC *
-BLIP 2
-DLG dlg36
-COL 10
-NAME Gumbo Kitty V
-
-SPR bg
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 52 5,5
-BGC *
-BLIP 2
-DLG dlg37
-COL 34
-NAME Taco Luna
-
-SPR bh
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 53 4,9
-BGC *
-BLIP 2
-DLG dlg38
-COL 44
-NAME Naan Leo
-
-SPR bi
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 55 8,9
-BGC *
-BLIP 2
-DLG dlg39
-COL 34
-NAME Latke Simba
-
-SPR bj
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 57 6,5
-BGC *
-BLIP 2
-DLG dlg40
-COL 13
-NAME Danish Claw
-
-SPR bk
-00000000
-00000000
-01010001
-01110001
-01110010
-01111100
-00111100
-00100100
-POS 58 5,9
-BGC *
-BLIP 2
-DLG dlg41
-COL 28
-NAME Mint Boop III
+DLG dlg30
+COL 18
+NAME Inky Milo VIII
 
 ITM d
 00000000
@@ -2685,11 +2429,11 @@ ITM d
 00011000
 00000000
 BGC *
-DLG dlg42
-COL 58
+DLG dlg31
+COL 55
 NAME tea
 
-SPR bl
+SPR az
 00000000
 00000000
 01010001
@@ -2698,14 +2442,14 @@ SPR bl
 01111100
 00111100
 00100100
-POS 60 7,9
+POS 51 9,9
 BGC *
 BLIP 2
-DLG dlg43
-COL 35
-NAME Ginger Goblin IV
+DLG dlg32
+COL 40
+NAME Keks Leo
 
-SPR bm
+SPR ba
 00000000
 00000000
 01010001
@@ -2714,14 +2458,62 @@ SPR bm
 01111100
 00111100
 00100100
-POS 61 9,5
+POS 53 4,9
 BGC *
 BLIP 2
-DLG dlg44
-COL 17
-NAME Otis Felix VIII
+DLG dlg33
+COL 30
+NAME Cocoa Mittens VIII
 
-SPR bn
+SPR bb
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 54 7,9
+BGC *
+BLIP 2
+DLG dlg34
+COL 30
+NAME Mochi Furball VII
+
+SPR bc
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 56 11,6
+BGC *
+BLIP 2
+DLG dlg35
+COL 53
+NAME Udon Snoot
+
+SPR bd
+00000000
+00000000
+01010001
+01110001
+01110010
+01111100
+00111100
+00100100
+POS 58 5,9
+BGC *
+BLIP 2
+DLG dlg36
+COL 10
+NAME Zest Wiggle
+
+SPR be
 00000000
 00000000
 01010001
@@ -2733,11 +2525,11 @@ SPR bn
 POS 62 4,5
 BGC *
 BLIP 2
-DLG dlg45
-COL 37
-NAME Muesli Salem
+DLG dlg37
+COL 34
+NAME Gumbo Kitty V
 
-SPR bo
+SPR bf
 00000000
 00000000
 01010001
@@ -2749,11 +2541,11 @@ SPR bo
 POS 63 6,9
 BGC *
 BLIP 2
-DLG dlg46
-COL 35
-NAME Plum Luna
+DLG dlg38
+COL 44
+NAME Taco Luna
 
-SPR bp
+SPR bg
 00000000
 00000000
 01010001
@@ -2762,12 +2554,26 @@ SPR bp
 01111100
 00111100
 00100100
-POS 65 6,5
+POS 64 4,9
 BGC *
 BLIP 2
-DLG dlg47
+DLG dlg39
 COL 34
-NAME Dill Simba VI
+NAME Naan Leo
+
+ITM e
+00000000
+00000000
+00000000
+00111100
+01100100
+00100100
+00011000
+00000000
+BGC *
+DLG dlg40
+COL 13
+NAME tea
 
 DLG dlg0
 """
@@ -2777,13 +2583,13 @@ I'm Plum Felix.
 
 DLG dlg1
 """
-Hallo!
-I'm Sage Chloe.
+You found a nice warm cup of tea.
 """
 
 DLG dlg2
 """
-You found a nice warm cup of tea.
+Hallo!
+I'm Sage Chloe.
 """
 
 DLG dlg3
@@ -2820,114 +2626,114 @@ I'm Ube Cato II.
 
 DLG dlg8
 """
-Hallo!
-I'm Hazel Potato.
+You found a nice warm cup of tea.
 """
 
 DLG dlg9
 """
 Hallo!
-I'm Quince Purr.
-Have you seen Ginger Cato?
+I'm Hazel Potato.
 """
 
 DLG dlg10
 """
 Hallo!
-I'm Ziggy Loaf.
+I'm Quince Purr.
 Have you seen Gnocchi Nap?
 """
 
 DLG dlg11
 """
 Hallo!
-I'm Fennel Nap VII.
+I'm Ziggy Loaf.
+Have you seen Ube Cato II?
 """
 
 DLG dlg12
 """
 Hallo!
-I'm Pickle Sprite.
-Have you seen Muesli Salem?
+I'm Fennel Nap VII.
 """
 
 DLG dlg13
 """
 Hallo!
-I'm Maple Moggy III.
+I'm Pickle Sprite.
+Have you seen Onion Tom?
 """
 
 DLG dlg14
 """
 Hallo!
-I'm Ginger Cato.
-Have you seen Ziggy Loaf?
+I'm Maple Moggy III.
 """
 
 DLG dlg15
 """
 Hallo!
-I'm Naan Feline.
+I'm Ginger Cato.
+Have you seen Pickle Sprite?
 """
 
 DLG dlg16
 """
 Hallo!
-I'm Onion Tom.
+I'm Naan Feline.
 """
 
 DLG dlg17
 """
 Hallo!
-I'm Fig Chonk.
+I'm Onion Tom.
 """
 
 DLG dlg18
 """
-Hallo!
-I'm Yuzu Simba.
+You found a nice warm cup of tea.
 """
 
 DLG dlg19
 """
 Hallo!
-I'm Ziti Oliver.
+I'm Fig Chonk.
 """
 
 DLG dlg20
 """
 Hallo!
-I'm Gnocchi Nap.
+I'm Yuzu Simba.
 """
 
 DLG dlg21
 """
-You found a nice warm cup of tea.
+Hallo!
+I'm Ziti Oliver.
 """
 
 DLG dlg22
 """
 Hallo!
-I'm Ash Garfield VI.
+I'm Gnocchi Nap.
 """
 
 DLG dlg23
 """
 Hallo!
-I'm Pesto Puss.
-Have you seen Pickle Sprite?
+I'm Ash Garfield VI.
 """
 
 DLG dlg24
 """
-You found a nice warm cup of tea.
+Hallo!
+I'm Pesto Puss.
+Have you seen Onion Tom?
 """
 
 DLG dlg25
 """
 Hallo!
 I'm Noodle Oliver.
-Have you seen Otis Felix VIII?
+Have you seen Pesto Puss?
 """
 
 DLG dlg26
@@ -2940,7 +2746,7 @@ DLG dlg27
 """
 Hallo!
 I'm Quinoa Claw.
-Have you seen Fig Chonk?
+Have you seen Plum Felix?
 """
 
 DLG dlg28
@@ -2953,7 +2759,7 @@ DLG dlg29
 """
 Hallo!
 I'm Beans Smokey.
-Have you seen Mint Boop III?
+Have you seen Noodle Wiggle?
 """
 
 DLG dlg30
@@ -2964,110 +2770,65 @@ I'm Inky Milo VIII.
 
 DLG dlg31
 """
-Hallo!
-I'm Keks Leo.
-Have you seen Onion Tom?
+You found a nice warm cup of tea.
 """
 
 DLG dlg32
 """
 Hallo!
-I'm Cocoa Mittens VIII.
+I'm Keks Leo.
+Have you seen Yuzu Simba?
 """
 
 DLG dlg33
 """
 Hallo!
-I'm Mochi Furball VII.
-Have you seen Danish Claw?
+I'm Cocoa Mittens VIII.
 """
 
 DLG dlg34
 """
 Hallo!
-I'm Udon Snoot.
+I'm Mochi Furball VII.
+Have you seen Quinoa Claw?
 """
 
 DLG dlg35
 """
 Hallo!
-I'm Zest Wiggle.
-Have you seen Mochi Furball VII?
+I'm Udon Snoot.
 """
 
 DLG dlg36
 """
 Hallo!
-I'm Gumbo Kitty V.
-Have you seen Plum Felix?
+I'm Zest Wiggle.
+Have you seen Quince Purr?
 """
 
 DLG dlg37
 """
 Hallo!
-I'm Taco Luna.
+I'm Gumbo Kitty V.
+Have you seen Vesper Tabby?
 """
 
 DLG dlg38
 """
 Hallo!
-I'm Naan Leo.
-Have you seen Inky Moggy?
+I'm Taco Luna.
 """
 
 DLG dlg39
 """
 Hallo!
-I'm Latke Simba.
+I'm Naan Leo.
+Have you seen Cocoa Mittens VIII?
 """
 
 DLG dlg40
 """
-Hallo!
-I'm Danish Claw.
-"""
-
-DLG dlg41
-"""
-Hallo!
-I'm Mint Boop III.
-Have you seen Naan Feline?
-"""
-
-DLG dlg42
-"""
 You found a nice warm cup of tea.
-"""
-
-DLG dlg43
-"""
-Hallo!
-I'm Ginger Goblin IV.
-"""
-
-DLG dlg44
-"""
-Hallo!
-I'm Otis Felix VIII.
-Have you seen Sage Chloe?
-"""
-
-DLG dlg45
-"""
-Hallo!
-I'm Muesli Salem.
-"""
-
-DLG dlg46
-"""
-Hallo!
-I'm Plum Luna.
-"""
-
-DLG dlg47
-"""
-Hallo!
-I'm Dill Simba VI.
 """
 
 BLIP 2
@@ -3080,9 +2841,9 @@ NAME meow
 DLG win
 """
 You found the exit
-through a maze of 66 rooms,
-with 44 cats 
-and 4 teapots.
+through a maze of 63 rooms,
+with 36 cats 
+and 5 teapots.
 
 Based on:
 Script-O-Flick-O-Ban

@@ -929,6 +929,77 @@ def win_prop_tiles(room):
     return tiles
 
 
+def prune_unreachable(plans):
+    """Cut rooms (and exits) that can never be reached in the actual game.
+
+    A room exit only fires if the player can actually STAND on its tile, and
+    in a FREE room the crates are solid sprites that can wall off parts of the
+    room -- so a state may be reachable in PuzzleScript but its room not in
+    Bitsy.  We therefore BFS over (room, tile) states exactly like the Bitsy
+    engine does (blocked move = stay put, exit tile = change room), then:
+      * drop every room the BFS never visits (dead states / enclosed areas),
+      * drop every exit on a tile the BFS never stands on (it could never
+        fire; it only showed up as a phantom edge in the room-graph maps).
+    Runs after win-room links are resolved, so cross-level edges count too.
+    """
+    all_rooms = {}
+    for plan in plans:
+        for rid, room in plan["rooms"].items():
+            all_rooms[rid] = room
+    start = (plans[0]["start_room"], plans[0]["player_b"])
+    seen = {start}
+    seen_rooms = {start[0]}
+    fired = {}  # rid -> set of exit tiles that actually fired during the BFS
+    q = deque([start])
+    while q:
+        rid, pos = q.popleft()
+        room = all_rooms[rid]
+        for dname, (dx, dy) in DIRS.items():
+            t = (pos[0] + dx, pos[1] + dy)
+            if not (0 <= t[0] < MAP_SIZE and 0 <= t[1] < MAP_SIZE):
+                continue
+            blocked = room["tm"][t[1]][t[0]] in (T_WALL, T_VOID) or t in room["sprites"]
+            newpos = pos if blocked else t
+            ext = None if room["ending"] else room["exits"].get(newpos)
+            if ext is not None:
+                fired.setdefault(rid, set()).add(newpos)
+                nxt = (ext[0], ext[1])
+            else:
+                nxt = (rid, newpos)
+            if nxt not in seen:
+                seen.add(nxt)
+                seen_rooms.add(nxt[0])
+                q.append(nxt)
+
+    stats = []
+    for plan in plans:
+        ex_before = sum(len(r["exits"]) for r in plan["rooms"].values())
+        removed = []
+        kept = {}
+        ex_after = 0
+        for rid, room in plan["rooms"].items():
+            if rid not in seen_rooms:
+                removed.append(rid)
+                continue
+            # keep only exits that actually fired (i.e. can fire in the game)
+            keep_exits = {t: d for t, d in room["exits"].items() if t in fired.get(rid, set())}
+            if len(keep_exits) != len(room["exits"]):
+                keep_tiles = set(keep_exits)
+                room["items"] = [it for it in room["items"] if it in keep_tiles]
+                room["exits"] = keep_exits
+            ex_after += len(room["exits"])
+            kept[rid] = room
+        plan["rooms"] = kept
+        plan["win_rooms"] = [rid for rid in plan["win_rooms"] if rid in kept]
+        stats.append({
+            "level": plan["li"] + 1, "name": plan["lv"].name,
+            "rooms_before": len(removed) + len(kept), "rooms_after": len(kept),
+            "removed": removed,
+            "exits_before": ex_before, "exits_after": ex_after,
+        })
+    return stats
+
+
 def emit(model):
     parsed = [Level("Level %d" % (i + 1), g) for i, g in enumerate(model["levels"])]
     assets = build_assets(model)
@@ -947,6 +1018,11 @@ def emit(model):
                     drid, dpos = room["link"]
                     for (x, y) in win_prop_tiles(room):
                         room["exits"][(x, y)] = (drid, dpos)
+
+    # cut rooms/exits that can never be reached in the real game (crates as
+    # solid sprites can wall off exit tiles inside a room); also keeps the
+    # room-graph maps truthful, since they are built from the emitted exits
+    prune_stats = prune_unreachable(plans)
 
     sprite_counter = [0]
 
@@ -1239,6 +1315,7 @@ def emit(model):
         "push_sound": bool(assets["blip"]),
         "builtin": model.get("builtin", False),
         "num_levels": num_levels,
+        "prune": prune_stats,
     }
     return "\n".join(out) + "\n", level_info, room_dump, plans, meta
 
@@ -1278,6 +1355,12 @@ def main():
         print("level %d %-10s start room %s, %d win room(s), pushes %s, keys %s"
               % (i + 1, li["name"], li["start_room"], len(li["win_rooms"]),
                  li["solution_pushes"], li["solution_keys"]))
+    for ps in meta.get("prune", []):
+        print("  level %d %-10s pruned %d unreachable room(s) + %d dead exit(s): rooms %d -> %d, exits %d -> %d"
+              % (ps["level"], ps["name"], len(ps["removed"]),
+                 ps["exits_before"] - ps["exits_after"],
+                 ps["rooms_before"], ps["rooms_after"],
+                 ps["exits_before"], ps["exits_after"]))
 
 
 if __name__ == "__main__":

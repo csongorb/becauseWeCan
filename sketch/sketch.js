@@ -136,7 +136,10 @@ function drawRoomMinimap(r, px, py, cs) {
   const bb = r.bbox;                       // [x0, y0, w, h]
   const mw = bb[2] * cs, mh = bb[3] * cs;
   noStroke(); fill(C.white); textSize(12);   // same font size as the "level N …" title
-  text("room " + r.id + " · " + r.kind, px, py - 6);
+  // label in two rows ("room N" / kind), so it stays narrow and does not stick
+  // out past the frame's right edge on small rooms
+  text("room " + r.id, px, py - 18);
+  text(r.kind, px, py - 6);
   fill(C.panel); rect(px - 6, py, mw + 12, mh + 8, 4);
   noFill(); stroke(C.frame); rect(px - 6, py, mw + 12, mh + 8, 4);
   noStroke();

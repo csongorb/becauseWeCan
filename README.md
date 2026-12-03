@@ -10,12 +10,15 @@ You can find some **examples** in `games/` and their output in `output/`. Play s
 - [csongorb.github.io/becauseWeCan/output/my_game](http://csongorb.github.io/becauseWeCan/output/my_game)
     - the PuzzleScript tutorial game
     - presumably written by Increpare
+    - [Bitsy room graph](http://csongorb.github.io/becauseWeCan/output/my_game/sketch/index.html)
 - [csongorb.github.io/becauseWeCan/output/sokoban_basic](http://csongorb.github.io/becauseWeCan/output/sokoban_basic)
     - Simple Block Pushing Game
     - by David Skinner
+    - [Bitsy room graph](http://csongorb.github.io/becauseWeCan/output/sokoban_basic/sketch/index.html)
 - [csongorb.github.io/becauseWeCan/output/script_o_flick_o_ban](http://csongorb.github.io/becauseWeCan/output/script_o_flick_o_ban)
     - Script-O-Flick-O-Ban
     - by csongorb
+    - [Bitsy room graph](http://csongorb.github.io/becauseWeCan/output/script_o_flick_o_ban/sketch/index.html)
 
 You can find more about the **generator** in `tools/` and how it works is explained in [tools/generator.md](tools/generator.md).
 
