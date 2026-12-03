@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>room graph sketch</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  window.onerror = function (msg) {
+    var s = document.getElementById("status");
+    if (s) s.textContent = "error: " + msg;
+  };
+  // which game's data to load: ?game=<output folder name> (default sokoban_basic).
+  // Only the DATA is generated per game (output/<game>/sketch/data.js + data.json);
+  // this sketch itself is shared by all games.
+  var m = /[?&]game=([^&]+)/.exec(location.search);
+  window.GAME = m ? decodeURIComponent(m[1]) : "sokoban_basic";
+  document.title = window.GAME + " — room graph sketch";
+  // relative to THIS page (/sketch/), so ../output/... — works on Pages subpaths too
+  document.write('<script src="../output/' + window.GAME + '/sketch/data.js" ' +
+    'onerror="var s=document.getElementById(\'status\'); if(s) s.textContent=\'no data for game ' +
+    window.GAME + ' — run: python3 tools/render_sketch.py output/' + window.GAME + '\';"><\/script>');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<script>
+  // if the CDN is unreachable, fall back to the local minimal p5-compatible shim
+  if (!window.p5 && !window.__p5shim) {
+    document.write('<script src="p5-fallback.js"><\/script>');
+  }
+</script>
+</head>
+<body>
+<div id="status">loading…</div>
+<main id="wrap"></main>
+<script src="sketch.js"></script>
+</body>
+</html>
+
